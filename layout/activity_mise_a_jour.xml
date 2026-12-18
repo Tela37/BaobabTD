@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/register"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:layout_editor_absoluteX="1dp"
+    tools:layout_editor_absoluteY="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingBottom="120dp"
+        tools:context=".Mise_a_jour_Activity">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbarProfileUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorPrimary"
+            app:title="Modifier mon Profil"
+            app:titleTextColor="@color/white" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/mAj_img_Profile"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/ic_profile"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+        <LinearLayout
+            android:id="@+id/linearLayout_2cp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:inputType="textCapSentences"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/etUpdateLastName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Nom"
+                android:inputType="textCapSentences"
+                android:maxLength="25"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_person_input" />
+
+            <EditText
+                android:id="@+id/etUpdateFirstName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Prénom"
+                android:inputType="textCapSentences"
+                android:maxLength="25"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_person_input" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:orientation="vertical"
+                android:padding="7dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:drawablePadding="1dp"
+                        android:hint="Date de naissance et Sexe"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/grey"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/calendrier" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/etUpdateDob"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+                        android:src="@drawable/person"
+                        android:text="@string/hint_date_format_dmy"
+                        android:textColor="@color/grey"
+                        android:textSize="20dp" />
+
+
+                    <TextView
+                        android:id="@+id/profile_genre_cp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:gravity="center"
+                        android:padding="2dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/grey"
+                        android:textSize="20sp"
+                        android:visibility="gone"/>
+
+                    <Spinner
+                        android:id="@+id/spinner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="20sp"
+                        android:layout_marginEnd="5sp" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/mAj_profession"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Profession"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_prof_input" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:padding="7dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_profile_badge"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:textSize="15sp" />
+
+                <Spinner
+                    android:id="@+id/spinnerBadge"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="5dp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/mAj_bio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Bio ou citation"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_bio_input" />
+
+            <EditText
+                android:id="@+id/mAj_matrimonial_Et"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Situation amoureuse"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_amour_input" />
+
+            <TextView
+                android:id="@+id/update_email_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Email"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_email_input" />
+
+            <EditText
+                android:id="@+id/update_telephone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Téléphone"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableStartCompat="@drawable/bao_custom_phone_input" />
+
+            <EditText
+                android:id="@+id/etUpdateNeighborhood"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Quartier"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableLeftCompat="@drawable/bao_custom_ville_input" />
+
+            <EditText
+                android:id="@+id/etUpdateCity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Ville"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableLeftCompat="@drawable/bao_custom_quartier_input" />
+
+            <EditText
+                android:id="@+id/etUpdateCountry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bg_et"
+                android:drawablePadding="7dp"
+                android:hint="Pays"
+                android:inputType="textCapSentences"
+                android:maxLength="35"
+                android:padding="10sp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColorHint="@color/grey"
+                app:drawableLeftCompat="@drawable/bao_custom_pays_input" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnSaveProfileUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="60sp"
+                android:layout_marginVertical="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/button"
+                android:gravity="center"
+                android:padding="10dp"
+                android:text="@string/btn_save"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/progressBarMiseAJour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginVertical="10dp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

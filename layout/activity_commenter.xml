@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarCommenter"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/colorPrimary"
+        app:title="@string/comments_title"
+        app:titleTextColor="@color/white" />
+
+    <!-- RecyclerView unique pour le Post Header et les commentaires -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCommentScreen"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:itemCount="3"
+        tools:listitem="@layout/item_comment" />
+
+    <!-- Zone d'envoi de commentaire / réponse -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Info réponse à un sous-commentaire -->
+        <LinearLayout
+            android:id="@+id/layoutReplyingTo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvReplyingToUser"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/replying_to_user_hint"
+                android:textColor="@color/color_blue_action"
+                android:textSize="12sp"
+                android:textStyle="italic" />
+
+            <ImageButton
+                android:id="@+id/ibCancelReply"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cancel"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:tint="@color/chat_message_text_secondary" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Aperçu de l'image sélectionnée pour le commentaire -->
+            <RelativeLayout
+                android:id="@+id/layoutCommentImagePreview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/imgCommentImagePreview"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/image_preview_desc"
+                    android:scaleType="centerCrop" />
+
+                <ImageButton
+                    android:id="@+id/ibCancelCommentImage"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignTop="@id/imgCommentImagePreview"
+                    android:layout_alignEnd="@id/imgCommentImagePreview"
+                    android:background="@android:color/black"
+                    android:contentDescription="@string/delete_image"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    app:tint="@color/white" />
+            </RelativeLayout>
+
+            <EditText
+                android:id="@+id/etCommentInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_et"
+                android:gravity="top|start"
+                android:hint="@string/hint_write_comment"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4"
+                android:minHeight="48dp"
+                android:padding="10dp"
+                android:textSize="14sp" />
+
+            <ImageButton
+                android:id="@+id/ibPlusComment"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Plus"
+                android:src="@android:drawable/ic_input_add"
+                app:tint="@color/color_blue_action" />
+
+            <ImageButton
+                android:id="@+id/ibAttachImage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/attach_image"
+                android:src="@android:drawable/ic_menu_gallery"
+                app:tint="@color/color_blue_action" />
+
+            <ImageButton
+                android:id="@+id/btnSendComment"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/send"
+                android:src="@android:drawable/ic_menu_send"
+                app:tint="@color/color_blue_action" />
+
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_overlay_ee000000">
+
+    <!-- Image unique en arrière-plan -->
+    <ImageView
+        android:id="@+id/imgEnlarged"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/cd_enlarged_image"
+        android:scaleType="fitCenter" />
+
+    <!-- ViewPager2 pour swiper entre plusieurs photos (Facebook style) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPagerPreview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Indicateur de page (ex: 1 / 3) -->
+    <TextView
+        android:id="@+id/tvPageIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_toStartOf="@id/ibDownloadPreview"
+        android:background="@drawable/badge_background"
+        android:backgroundTint="@color/color_overlay_80000000"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:elevation="24dp"
+        android:translationZ="24dp"
+        android:visibility="gone" />
+
+    <!-- Bouton Télécharger en premier plan -->
+    <ImageButton
+        android:id="@+id/ibDownloadPreview"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_alignParentTop="true"
+        android:layout_toStartOf="@id/ibSharePreview"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/badge_background"
+        android:backgroundTint="@color/color_overlay_80000000"
+        android:contentDescription="@string/cd_download"
+        android:elevation="24dp"
+        android:padding="12dp"
+        android:src="@android:drawable/stat_sys_download"
+        android:translationZ="24dp"
+        app:tint="@color/white" />
+
+    <!-- Bouton Partager en premier plan -->
+    <ImageButton
+        android:id="@+id/ibSharePreview"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_alignParentTop="true"
+        android:layout_toStartOf="@id/ibClosePreview"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/badge_background"
+        android:backgroundTint="@color/color_overlay_80000000"
+        android:contentDescription="@string/cd_share"
+        android:elevation="24dp"
+        android:padding="12dp"
+        android:src="@android:drawable/ic_menu_share"
+        android:translationZ="24dp"
+        app:tint="@color/white" />
+
+    <!-- Bouton Fermer (X) en premier plan (Z-index supérieur) -->
+    <ImageButton
+        android:id="@+id/ibClosePreview"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/badge_background"
+        android:backgroundTint="@color/color_overlay_80000000"
+        android:contentDescription="@string/param_close"
+        android:elevation="24dp"
+        android:padding="12dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:translationZ="24dp"
+        app:tint="@color/white" />
+
+    <!-- Container inférieur pour les actions rapides et stats -->
+    <LinearLayout
+        android:id="@+id/layoutPreviewBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/color_overlay_99000000"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Ligne d'actions pour les publications (Like, Commenter, Partager - Facebook style) -->
+        <LinearLayout
+            android:id="@+id/layoutPreviewPostActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLikePreview"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="4dp"
+                android:gravity="center"
+                android:text=""
+                android:textAllCaps="false"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                app:icon="@drawable/bao_like_vide"
+                app:iconGravity="textStart"
+                app:iconSize="26dp"
+                app:iconPadding="0dp"
+                app:iconTint="@null"
+                app:strokeWidth="0dp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="8dp" />
+
+            <Button
+                android:id="@+id/btnCommentPreview"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="4dp"
+                android:backgroundTint="@color/colorPrimary"
+                android:text="@string/comment_button"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnSharePreviewAction"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="4dp"
+                android:backgroundTint="@color/colorPrimary"
+                android:text="@string/btn_share_action"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <!-- Ligne inférieure : Auteur/Stats à gauche et Emoji/Réaction à droite -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvPreviewAuthorName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvPreviewStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/grey_dddddd"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvPreviewReaction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/badge_background"
+                android:backgroundTint="@color/color_blue_action"
+                android:padding="8dp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

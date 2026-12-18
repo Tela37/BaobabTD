@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/demande_certificatioon"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/colorPrimary"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etCertFullName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_et"
+        android:hint="@string/cert_hint_full_name"
+        android:inputType="textPersonName"
+        android:layout_marginBottom="8dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginVertical="5dp"
+        android:drawablePadding="7dp"
+        android:padding="15sp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey"/>
+
+    <Spinner
+        android:id="@+id/spinnerDocType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/etCertDocNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/cert_hint_doc_number"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_et"
+        android:inputType="textPersonName"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginVertical="5dp"
+        android:drawablePadding="7dp"
+        android:padding="15sp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey"/>
+
+    <Button
+        android:id="@+id/btnCertRecto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="15dp"
+        android:text="@string/cert_btn_recto"
+        android:layout_marginBottom="4dp"/>
+
+    <Button
+        android:id="@+id/btnCertVerso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="15dp"
+        android:text="@string/cert_btn_verso"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvCertFilesStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cert_files_none"
+        android:textSize="12sp"
+        android:layout_marginHorizontal="40dp"
+        android:textColor="@color/chat_counter_text"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnCertSelfie"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="15dp"
+
+        android:text="@string/cert_btn_selfie"
+        android:layout_marginBottom="8dp"/>
+
+    <ImageView
+        android:id="@+id/imgCertSelfiePreview"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:scaleType="centerCrop"
+        android:layout_marginHorizontal="40dp"
+        android:visibility="gone"
+        android:contentDescription="@string/cert_selfie_preview_desc"/>
+
+</LinearLayout>

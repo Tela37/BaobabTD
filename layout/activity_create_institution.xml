@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:background="?android:attr/windowBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:textAlignment="center"
+        android:orientation="vertical"
+        android:paddingBottom="120dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbarCreateInstitution"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorPrimary"
+            app:title="@string/title_create_institution"
+            app:titleTextColor="@color/white" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgInstitutionLogo"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center"
+            android:background="@drawable/story_border"
+            android:elevation="4dp"
+            android:padding="3dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/baobab"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+
+        <Button
+            android:id="@+id/btnSelectLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="@string/btn_choose_logo" />
+
+        <EditText
+            android:id="@+id/etInstitutionName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/hint_institution_name_ex"
+            android:inputType="text"
+            android:autofillHints="name"
+            android:padding="12dp" />
+
+        <Spinner
+            android:id="@+id/spinnerInstitutionType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/etInstitutionCity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_institution_city_ex"
+            android:inputType="text"
+            android:autofillHints="addressLocality"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/etInstitutionAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_institution_address"
+            android:inputType="text"
+            android:autofillHints="postalAddress"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/etInstitutionPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_institution_phone"
+            android:inputType="phone"
+            android:autofillHints="phone"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/etInstitutionEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_institution_email"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/etInstitutionDescription"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="12dp"
+            android:gravity="top"
+            android:hint="@string/hint_institution_description"
+            android:inputType="textMultiLine"
+            android:autofillHints="description"
+            android:padding="12dp" />
+
+        <Button
+            android:id="@+id/btnSubmitInstitution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_publish_institution"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/colorPrimary"
+            android:padding="14dp" />
+
+    </LinearLayout>
+
+</ScrollView>
