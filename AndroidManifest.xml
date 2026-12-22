@@ -20,6 +20,17 @@
         android:name="android.hardware.camera.autofocus"
         android:required="false" />
 
+    <queries>
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.facebook.katana" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
     <application
         android:name=".BaobabApplication"
         android:allowBackup="false"
@@ -39,6 +50,12 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-8491683016812585~2269519156" />
+        <meta-data
+            android:name="ZEGO_APP_ID"
+            android:value="384411590" />
+        <meta-data
+            android:name="ZEGO_APP_SIGN"
+            android:value="340379f0d83fde2c97552b9fa9cc9f786d1620b53820af62badc99055fd71c67" />
 
         <service
             android:name=".notifications.BaobabFirebaseMessagingService"
@@ -68,6 +85,9 @@
             android:exported="false" />
         <receiver
             android:name=".notifications.CallbackReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".notifications.ChatNotificationHelper$ActionReceiver"
             android:exported="false" />
 
         <activity
@@ -168,15 +188,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <provider
-            android:name="androidx.startup.InitializationProvider"
-            android:authorities="${applicationId}.androidx-startup"
-            android:exported="false"
-            tools:node="merge">
-            <meta-data
-                android:name="com.zegocloud.uikit.prebuilt.call.PrebuiltCallInitializer"
-                tools:node="remove" />
-        </provider>
+
 
         <activity
             android:name=".activities.AcceuilActivity"
