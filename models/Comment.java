@@ -269,4 +269,33 @@ public class Comment {
     public void setParentAuthorName(String parentAuthorName) {
         this.parentAuthorName = parentAuthorName;
     }
+
+    public Comment(Comment other) {
+        if (other == null) return;
+        this.id = other.id;
+        this.postId = other.postId;
+        this.parentId = other.parentId;
+        this.userId = other.userId;
+        this.authorName = other.authorName;
+        this.authorProfileImage = other.authorProfileImage;
+        this.content = other.content;
+        this.imagePath = other.imagePath;
+        this.likesCount = other.likesCount;
+        this.isLikedByCurrentUser = other.isLikedByCurrentUser;
+        this.userReactionType = other.userReactionType;
+        this.createdAt = other.createdAt;
+        this.reportCount = other.reportCount;
+        this.imageIndex = other.imageIndex;
+        this.firebaseUid = other.firebaseUid;
+        this.deleted = other.deleted;
+        this.deletedAt = other.deletedAt;
+        this.lastModifiedAt = other.lastModifiedAt;
+        this.version = other.version;
+        this.edited = other.edited;
+        this.pinned = other.pinned;
+        this.rootCommentId = other.rootCommentId;
+        this.depth = other.depth;
+        this.parentAuthorName = other.parentAuthorName;
+        this.reactionCounts = other.reactionCounts != null ? new HashMap<>(other.reactionCounts) : new HashMap<>();
+    }
 }

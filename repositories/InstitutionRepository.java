@@ -272,6 +272,86 @@ public class InstitutionRepository {
         });
     }
 
+    // Modifications ciblees : les medias et les dates de creation sont preserves.
+    public void updateResult(String institutionId, String resultId, String title,
+                             String details, Runnable onSuccess, Runnable onFailure) {
+        if (invalidContentId(institutionId, resultId) || title == null || title.trim().isEmpty()) {
+            if (onFailure != null) onFailure.run();
+            return;
+        }
+        Map<String, Object> fields = new java.util.HashMap<>();
+        fields.put("title", title.trim());
+        fields.put("details", details != null ? details.trim() : "");
+        institutionContentRef("institution_results", institutionId, resultId)
+                .updateChildren(fields)
+                .addOnSuccessListener(unused -> { if (onSuccess != null) onSuccess.run(); })
+                .addOnFailureListener(error -> {
+                    android.util.Log.e("InstitutionRepository", "updateResult", error);
+                    if (onFailure != null) onFailure.run();
+                });
+    }
+
+    public void deleteResult(String institutionId, String resultId,
+                             Runnable onSuccess, Runnable onFailure) {
+        if (invalidContentId(institutionId, resultId)) {
+            if (onFailure != null) onFailure.run();
+            return;
+        }
+        institutionContentRef("institution_results", institutionId, resultId)
+                .removeValue()
+                .addOnSuccessListener(unused -> { if (onSuccess != null) onSuccess.run(); })
+                .addOnFailureListener(error -> {
+                    android.util.Log.e("InstitutionRepository", "deleteResult", error);
+                    if (onFailure != null) onFailure.run();
+                });
+    }
+
+    public void updateEvent(String institutionId, String eventId, String title,
+                            String description, String date, String location,
+                            Runnable onSuccess, Runnable onFailure) {
+        if (invalidContentId(institutionId, eventId) || title == null || title.trim().isEmpty()) {
+            if (onFailure != null) onFailure.run();
+            return;
+        }
+        Map<String, Object> fields = new java.util.HashMap<>();
+        fields.put("title", title.trim());
+        fields.put("description", description != null ? description.trim() : "");
+        fields.put("date", date != null ? date.trim() : "");
+        fields.put("location", location != null ? location.trim() : "");
+        institutionContentRef("institution_events", institutionId, eventId)
+                .updateChildren(fields)
+                .addOnSuccessListener(unused -> { if (onSuccess != null) onSuccess.run(); })
+                .addOnFailureListener(error -> {
+                    android.util.Log.e("InstitutionRepository", "updateEvent", error);
+                    if (onFailure != null) onFailure.run();
+                });
+    }
+
+    public void deleteEvent(String institutionId, String eventId,
+                            Runnable onSuccess, Runnable onFailure) {
+        if (invalidContentId(institutionId, eventId)) {
+            if (onFailure != null) onFailure.run();
+            return;
+        }
+        institutionContentRef("institution_events", institutionId, eventId)
+                .removeValue()
+                .addOnSuccessListener(unused -> { if (onSuccess != null) onSuccess.run(); })
+                .addOnFailureListener(error -> {
+                    android.util.Log.e("InstitutionRepository", "deleteEvent", error);
+                    if (onFailure != null) onFailure.run();
+                });
+    }
+
+    private static boolean invalidContentId(String institutionId, String contentId) {
+        return institutionId == null || institutionId.trim().isEmpty()
+                || contentId == null || contentId.trim().isEmpty();
+    }
+
+    private DatabaseReference institutionContentRef(String path, String institutionId, String contentId) {
+        return FirebaseHelper.getInstance().getRealtimeDb().getReference(path)
+                .child(institutionId).child(contentId);
+    }
+
     public void deleteNewsComment(String newsId, String commentId, Runnable onComplete) {
         DatabaseReference ref = FirebaseHelper.getInstance().getRealtimeDb().getReference("institution_news_comments").child(newsId).child(commentId);
         ref.removeValue().addOnSuccessListener(v -> {

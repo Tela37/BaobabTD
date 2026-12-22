@@ -359,4 +359,32 @@ public class Post {
     public void setFirebaseUid(String firebaseUid) {
         this.firebaseUid = firebaseUid;
     }
+
+    public Post(Post other) {
+        if (other == null) return;
+        this.id = other.id;
+        this.userId = other.userId;
+        this.authorName = other.authorName;
+        this.authorProfileImage = other.authorProfileImage;
+        this.content = other.content;
+        this.imagePath = other.imagePath;
+        this.videoPath = other.videoPath;
+        this.likesCount = other.likesCount;
+        this.isLikedByCurrentUser = other.isLikedByCurrentUser;
+        this.userReactionType = other.userReactionType;
+        this.commentsCount = other.commentsCount;
+        this.sharesCount = other.sharesCount;
+        this.isSensitive = other.isSensitive;
+        this.isSavedByCurrentUser = other.isSavedByCurrentUser;
+        this.isPinned = other.isPinned;
+        this.pollQuestion = other.pollQuestion;
+        this.pollOptions = other.pollOptions;
+        this.pollVotes = other.pollVotes;
+        this.userVotedOption = other.userVotedOption;
+        this.reportCount = other.reportCount;
+        this.wallUserId = other.wallUserId;
+        this.wallUserName = other.wallUserName;
+        this.createdAt = other.createdAt;
+        this.firebaseUid = other.firebaseUid;
+    }
 }

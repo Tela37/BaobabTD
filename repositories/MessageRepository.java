@@ -26,6 +26,8 @@ import td.teladoum.baobab.utils.TimeUtils;
 public class MessageRepository {
 
     private static final Map<Integer, List<Message>> messageCache = new ConcurrentHashMap<>();
+    private static final java.util.Set<Integer> pendingMessageIds =
+            java.util.Collections.newSetFromMap(new ConcurrentHashMap<Integer, Boolean>());
     private final Context context;
 
     private static final String PREF_OFFLINE_MESSAGES = "baobab_offline_messages_pref";
@@ -169,20 +171,11 @@ public class MessageRepository {
         msg.setFirebaseUid(getSenderFirebaseUid(senderId));
 
         List<Message> list = messageCache.computeIfAbsent(conversationId, k -> Collections.synchronizedList(new ArrayList<>()));
-        list.add(msg);
+        synchronized (list) { list.add(msg); }
         saveMessagesToRoom(context, list);
         saveCachedMessages(context);
 
-        if (isNetworkAvailable(context)) {
-            try {
-                FirebaseHelper.getInstance().syncMessageToRealtimeDb(conversationId, msg);
-            } catch (Exception e) {
-                saveOfflineMessage(context, msg);
-            }
-        } else {
-            saveOfflineMessage(context, msg);
-        }
-
+        queueMessageForUpload(msg);
         return true;
     }
 
@@ -198,7 +191,7 @@ public class MessageRepository {
         msg.setFirebaseUid(getSenderFirebaseUid(senderId));
 
         List<Message> list = messageCache.computeIfAbsent(conversationId, k -> Collections.synchronizedList(new ArrayList<>()));
-        list.add(msg);
+        synchronized (list) { list.add(msg); }
         sortMessagesChronologically(list);
         saveMessagesToRoom(context, list);
         saveCachedMessages(context);
@@ -227,20 +220,11 @@ public class MessageRepository {
         msg.setFirebaseUid(getSenderFirebaseUid(senderId));
 
         List<Message> list = messageCache.computeIfAbsent(conversationId, k -> Collections.synchronizedList(new ArrayList<>()));
-        list.add(msg);
+        synchronized (list) { list.add(msg); }
         saveMessagesToRoom(context, list);
         saveCachedMessages(context);
 
-        if (isNetworkAvailable(context)) {
-            try {
-                FirebaseHelper.getInstance().syncMessageToRealtimeDb(conversationId, msg);
-            } catch (Exception e) {
-                saveOfflineMessage(context, msg);
-            }
-        } else {
-            saveOfflineMessage(context, msg);
-        }
-
+        queueMessageForUpload(msg);
         return true;
     }
 
@@ -265,21 +249,28 @@ public class MessageRepository {
         msg.setFirebaseUid(getSenderFirebaseUid(senderId));
 
         List<Message> list = messageCache.computeIfAbsent(conversationId, k -> Collections.synchronizedList(new ArrayList<>()));
-        list.add(msg);
+        synchronized (list) { list.add(msg); }
         saveMessagesToRoom(context, list);
         saveCachedMessages(context);
 
-        if (isNetworkAvailable(context)) {
-            try {
-                FirebaseHelper.getInstance().syncMessageToRealtimeDb(conversationId, msg);
-            } catch (Exception e) {
-                saveOfflineMessage(context, msg);
-            }
-        } else {
-            saveOfflineMessage(context, msg);
-        }
-
+        queueMessageForUpload(msg);
         return true;
+    }
+
+    /** Suit la confirmation serveur : une mise en cache locale ne veut pas dire livraison. */
+    private void queueMessageForUpload(Message msg) {
+        if (msg == null) return;
+        pendingMessageIds.add(msg.getId());
+        if (!isNetworkAvailable(context)) {
+            saveOfflineMessage(context, msg);
+            return;
+        }
+        FirebaseHelper.getInstance().sendMessageToRealtimeDb(msg.getConversationId(), msg)
+                .addOnSuccessListener(unused -> pendingMessageIds.remove(msg.getId()))
+                .addOnFailureListener(error -> {
+                    android.util.Log.e("MessageRepository", "Envoi Firebase rejete", error);
+                    saveOfflineMessage(context, msg);
+                });
     }
 
     public static void saveOfflineMessage(Context context, Message msg) {
@@ -422,7 +413,8 @@ public class MessageRepository {
         }
     }
 
-    private static final Map<Integer, com.google.firebase.database.ValueEventListener> messageListenersMap = new ConcurrentHashMap<>();
+    private final Map<Integer, com.google.firebase.database.ValueEventListener> messageListenersMap = new ConcurrentHashMap<>();
+    private final Map<Integer, Runnable> messageCallbacks = new ConcurrentHashMap<>();
 
     public static void sortMessagesChronologically(List<Message> messages) {
         if (messages == null || messages.size() < 2) return;
@@ -520,78 +512,66 @@ public class MessageRepository {
         });
     }
 
-    public void loadMessagesFromCloud(int conversationId, Runnable onComplete) {
+    public synchronized void loadMessagesFromCloud(int conversationId, Runnable onComplete) {
         if (conversationId <= 0) {
             if (onComplete != null) onComplete.run();
             return;
         }
-
-        com.google.firebase.database.DatabaseReference ref = FirebaseHelper.getInstance().getRealtimeDb()
-                .getReference("messages")
-                .child(String.valueOf(conversationId));
-
-        if (!messageListenersMap.containsKey(conversationId)) {
-            com.google.firebase.database.ValueEventListener listener = new com.google.firebase.database.ValueEventListener() {
-                @Override
-                public void onDataChange(@androidx.annotation.NonNull com.google.firebase.database.DataSnapshot snapshot) {
-                    List<Message> existingList = messageCache.get(conversationId);
-                    Map<Integer, Message> existingMap = new java.util.HashMap<>();
-                    Map<Integer, Boolean> readStatusMap = new java.util.HashMap<>();
-                    if (existingList != null) {
-                        synchronized (existingList) {
-                            for (Message m : existingList) {
-                                if (m.isRead()) {
-                                    readStatusMap.put(m.getId(), true);
-                                }
-                                existingMap.put(m.getId(), m);
-                            }
-                        }
-                    }
-
-                    List<Message> fetched = Collections.synchronizedList(new ArrayList<>());
-                    for (com.google.firebase.database.DataSnapshot snap : snapshot.getChildren()) {
-                        Message remoteMsg = snap.getValue(Message.class);
-                        if (remoteMsg != null) {
-                            if (Boolean.TRUE.equals(readStatusMap.get(remoteMsg.getId()))) {
-                                remoteMsg.setRead(true);
-                            }
-                            if (remoteMsg.isDeleted()) {
-                                remoteMsg.setReaction(null);
-                            }
-                            Message localMsg = existingMap.get(remoteMsg.getId());
-                            if (localMsg != null) {
-                                Message resolved = resolveConflict(localMsg, remoteMsg);
-                                if (resolved.isDeleted()) {
-                                    resolved.setReaction(null);
-                                }
-                                fetched.add(resolved);
-                            } else {
-                                fetched.add(remoteMsg);
-                            }
-                        }
-                    }
-                    sortMessagesChronologically(fetched);
-                    messageCache.put(conversationId, fetched);
-                    saveMessagesToRoom(context, fetched);
-                    saveCachedMessages(context);
-                    if (onComplete != null) {
-                        onComplete.run();
+        stopListeningToMessages(conversationId);
+        if (onComplete != null) messageCallbacks.put(conversationId, onComplete);
+        com.google.firebase.database.DatabaseReference ref = FirebaseHelper.getInstance()
+                .getRealtimeDb().getReference("messages").child(String.valueOf(conversationId));
+        com.google.firebase.database.ValueEventListener listener = new com.google.firebase.database.ValueEventListener() {
+            @Override public void onDataChange(@androidx.annotation.NonNull com.google.firebase.database.DataSnapshot snapshot) {
+                if (messageListenersMap.get(conversationId) != this) return;
+                List<Message> existing = getMessages(conversationId);
+                Map<Integer, Message> currentById = new java.util.HashMap<>();
+                for (Message m : existing) currentById.put(m.getId(), m);
+                List<Message> refreshed = Collections.synchronizedList(new ArrayList<>());
+                java.util.Set<Integer> seen = new java.util.HashSet<>();
+                for (com.google.firebase.database.DataSnapshot child : snapshot.getChildren()) {
+                    try {
+                        Message remote = child.getValue(Message.class);
+                        if (remote == null || !seen.add(remote.getId())) continue;
+                        Message local = currentById.get(remote.getId());
+                        Message chosen = local == null ? remote : resolveConflict(local, remote);
+                        if (chosen.isDeleted()) chosen.setReaction(null);
+                        refreshed.add(chosen);
+                    } catch (Exception e) {
+                        android.util.Log.e("MessageRepository", "Message Firebase illisible", e);
                     }
                 }
-
-                @Override
-                public void onCancelled(@androidx.annotation.NonNull com.google.firebase.database.DatabaseError error) {
-                    if (onComplete != null) {
-                        onComplete.run();
-                    }
+                // Messages sortants pas encore confirmes par Firebase : conserver temporairement
+                // les messages locaux qui n'apparaissent pas dans le snapshot.
+                for (Message local : existing) {
+                    if (!seen.contains(local.getId()) && pendingMessageIds.contains(local.getId())) refreshed.add(local);
                 }
-            };
-            messageListenersMap.put(conversationId, listener);
-            ref.addValueEventListener(listener);
-        } else {
-            if (onComplete != null) {
-                onComplete.run();
+                sortMessagesChronologically(refreshed);
+                messageCache.put(conversationId, refreshed);
+                saveMessagesToRoom(context, refreshed);
+                saveCachedMessages(context);
+                Runnable callback = messageCallbacks.get(conversationId);
+                if (callback != null) callback.run();
             }
+            @Override public void onCancelled(@androidx.annotation.NonNull com.google.firebase.database.DatabaseError error) {
+                android.util.Log.e("MessageRepository", "Ecoute messages Firebase refusee", error.toException());
+            }
+        };
+        messageListenersMap.put(conversationId, listener);
+        ref.addValueEventListener(listener);
+    }
+
+    public synchronized void stopListeningToMessages(int conversationId) {
+        com.google.firebase.database.ValueEventListener listener = messageListenersMap.remove(conversationId);
+        messageCallbacks.remove(conversationId);
+        if (listener != null) FirebaseHelper.getInstance().getRealtimeDb()
+                .getReference("messages").child(String.valueOf(conversationId))
+                .removeEventListener(listener);
+    }
+
+    public void stopAllMessageListeners() {
+        for (Integer id : new ArrayList<>(messageListenersMap.keySet())) {
+            stopListeningToMessages(id);
         }
     }
 
@@ -740,12 +720,10 @@ public class MessageRepository {
     }
 
     public void markMessagesAsRead(int conversationId, int currentUserId) {
+        boolean syncRemote = true;
         if (context != null) {
             android.content.SharedPreferences prefs = context.getSharedPreferences("ChatSettings", android.content.Context.MODE_PRIVATE);
-            boolean enabled = prefs.getBoolean("read_receipts_enabled_" + conversationId, true);
-            if (!enabled) {
-                return;
-            }
+            syncRemote = prefs.getBoolean("read_receipts_enabled_" + conversationId, true);
         }
         List<Message> list = messageCache.get(conversationId);
         if (list != null) {
@@ -755,7 +733,9 @@ public class MessageRepository {
                     if (msg.getSenderId() != currentUserId && !msg.isRead()) {
                         msg.setRead(true);
                         changed = true;
-                        FirebaseHelper.getInstance().syncMessageToRealtimeDb(conversationId, msg);
+                        if (syncRemote) {
+                            FirebaseHelper.getInstance().syncMessageToRealtimeDb(conversationId, msg);
+                        }
                     }
                 }
             }
@@ -899,7 +879,7 @@ public class MessageRepository {
         /*
          * Sinon dernière modification
          */
-        return local.getLastModifiedAt() >= remote.getLastModifiedAt() ? local : remote;
+        return local.getLastModifiedAt() > remote.getLastModifiedAt() ? local : remote;
     }
 
     public int getUnreadCount(int conversationId, int currentUserId) {
@@ -918,7 +898,7 @@ public class MessageRepository {
 
     public static void clearCaches() {
         messageCache.clear();
-        messageListenersMap.clear();
         oldestMessageKeysMap.clear();
+        pendingMessageIds.clear();
     }
 }

@@ -427,13 +427,23 @@ public class StoryRepository {
 
         String privacy = story.getPrivacy();
         if (privacy == null || "ONLY_ME".equalsIgnoreCase(privacy)) return false;
+
         FriendRepository friendRepo = new FriendRepository(context);
         User owner = userRepository.getUserById(ownerId);
+
         boolean friends = friendRepo.isFriend(ownerId, viewerId);
+        if (!friends && story.getAllowedUserIds() != null && story.getAllowedUserIds().contains(viewerId)) {
+            friends = true;
+        }
+
         if (owner != null && owner.isPrivateProfile() && !friends) return false;
 
         if ("CLOSE_FRIENDS".equalsIgnoreCase(privacy)) {
-            return friends && friendRepo.isCloseFriend(ownerId, viewerId);
+            boolean closeFriend = friendRepo.isCloseFriend(ownerId, viewerId);
+            if (!closeFriend && story.getAllowedUserIds() != null && story.getAllowedUserIds().contains(viewerId)) {
+                closeFriend = true;
+            }
+            return friends && closeFriend;
         }
         if ("FRIENDS".equalsIgnoreCase(privacy)) return friends;
         if ("PUBLIC".equalsIgnoreCase(privacy)) return true;

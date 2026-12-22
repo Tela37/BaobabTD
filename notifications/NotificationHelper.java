@@ -18,6 +18,7 @@ import td.teladoum.baobab.activities.AcceuilActivity;
 import td.teladoum.baobab.activities.AmiActivity;
 import td.teladoum.baobab.activities.CallActivity;
 import td.teladoum.baobab.activities.ChatActivity;
+import td.teladoum.baobab.activities.GroupChatActivity;
 import td.teladoum.baobab.activities.NotificationActivity;
 
 public class NotificationHelper {
@@ -63,7 +64,7 @@ public class NotificationHelper {
         }
 
         Intent intent = new Intent(context, AcceuilActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
                 0,
@@ -115,7 +116,7 @@ public class NotificationHelper {
         Intent intent = new Intent(context, ChatActivity.class);
         intent.putExtra("conversation_id", conversationId);
         intent.putExtra("receiver_name", receiverName);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
         int notifId = conversationId != 0 ? Math.abs(("chat_" + conversationId).hashCode()) : 100;
 
@@ -232,6 +233,75 @@ public class NotificationHelper {
         }
     }
 
+    public static void showGroupChatNotification(Context context,
+                                               String title,
+                                               String body,
+                                               int groupId,
+                                               String groupName,
+                                               String profileImageUrl) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+        }
+
+        createNotificationChannel(context);
+
+        Intent intent = new Intent(context, GroupChatActivity.class);
+        intent.putExtra("group_id", groupId);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+
+        int notifId = groupId != 0 ? Math.abs(("group_" + groupId).hashCode()) : 200;
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                context,
+                notifId,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        androidx.core.app.Person.Builder personBuilder = new androidx.core.app.Person.Builder()
+                .setName(groupName != null && !groupName.isEmpty() ? groupName : title);
+
+        if (profileImageUrl != null && !profileImageUrl.trim().isEmpty() && !profileImageUrl.equalsIgnoreCase("null")) {
+            try {
+                android.graphics.Bitmap bitmap = com.bumptech.glide.Glide.with(context)
+                        .asBitmap()
+                        .load(profileImageUrl)
+                        .submit(120, 120)
+                        .get();
+                if (bitmap != null) {
+                    personBuilder.setIcon(androidx.core.graphics.drawable.IconCompat.createWithBitmap(bitmap));
+                }
+            } catch (Exception e) {
+                android.util.Log.e("NotificationHelper", "Error loading group notification avatar", e);
+            }
+        }
+
+        androidx.core.app.Person sender = personBuilder.build();
+        NotificationCompat.MessagingStyle messagingStyle = new NotificationCompat.MessagingStyle(sender)
+                .addMessage(body, System.currentTimeMillis(), sender);
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.baobab)
+                .setStyle(messagingStyle)
+                .setContentTitle(groupName != null && !groupName.isEmpty() ? groupName : title)
+                .setContentText(body)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+                .setDefaults(NotificationCompat.DEFAULT_ALL)
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent);
+
+        try {
+            NotificationManagerCompat manager = NotificationManagerCompat.from(context);
+            manager.notify(notifId, builder.build());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public static void showFriendRequestNotification(Context context, String title, String body) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
@@ -245,7 +315,7 @@ public class NotificationHelper {
 
         Intent intent = new Intent(context, AmiActivity.class);
         intent.putExtra("open_requests", true);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
@@ -288,7 +358,7 @@ public class NotificationHelper {
         int notifId = Math.abs(("general_" + title + "_" + body).hashCode());
 
         Intent intent = new Intent(context, NotificationActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
@@ -337,7 +407,7 @@ public class NotificationHelper {
         acceptIntent.putExtra("call_id", callId);
         acceptIntent.putExtra("target_id", targetUserId != null ? Integer.parseInt(targetUserId) : 0);
         acceptIntent.putExtra("is_video_call", false);
-        acceptIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        acceptIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
         PendingIntent acceptPendingIntent = PendingIntent.getActivity(
                 context,

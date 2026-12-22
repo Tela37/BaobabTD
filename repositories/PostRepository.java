@@ -522,6 +522,8 @@ public class PostRepository {
                             String reaction = userSnap.getValue(String.class);
                             if (userIdStr != null && reaction != null && !reaction.trim().isEmpty() && !"UNLIKE".equalsIgnoreCase(reaction)) {
                                 freshReactions.put(postIdStr + "_" + userIdStr, reaction);
+                                // Avoid a second numeric alias for the same Firebase UID.
+                                // Otherwise one user's reaction is counted twice.
                             }
                         }
                     }
@@ -638,8 +640,14 @@ public class PostRepository {
             post.setLikedByCurrentUser(false);
             post.setUserReactionType(null);
             if (currentUserId > 0) {
-                String key = post.getId() + "_" + currentUserId;
-                String reaction = userReactionsMap.get(key);
+                String firebaseUid = getAuthorFirebaseUid(currentUserId);
+                String key1 = post.getId() + "_" + currentUserId;
+                String key2 = post.getId() + "_" + firebaseUid;
+                // A local pending UNLIKE takes priority over a stale cloud LIKE.
+                String reaction = pendingReactions.get(key2);
+                if (reaction == null) reaction = pendingReactions.get(key1);
+                if (reaction == null) reaction = userReactionsMap.get(key2);
+                if (reaction == null) reaction = userReactionsMap.get(key1);
                 if (reaction != null && !"UNLIKE".equalsIgnoreCase(reaction)) {
                     post.setLikedByCurrentUser(true);
                     post.setUserReactionType(reaction);
@@ -784,9 +792,20 @@ public class PostRepository {
         return true;
     }
 
+    private String findCurrentReaction(int postId, int userId) {
+        String uid = getAuthorFirebaseUid(userId);
+        String uidKey = postId + "_" + uid;
+        String numericKey = postId + "_" + userId;
+        String value = pendingReactions.get(uidKey);
+        if (value == null) value = pendingReactions.get(numericKey);
+        if (value == null) value = userReactionsMap.get(uidKey);
+        if (value == null) value = userReactionsMap.get(numericKey);
+        return value;
+    }
+
     public boolean toggleLikePost(int postId, int userId) {
         if (postId <= 0 || userId <= 0 || !postsCache.containsKey(postId)) return false;
-        String current = userReactionsMap.get(postId + "_" + userId);
+        String current = findCurrentReaction(postId, userId);
         boolean active = current != null && !current.trim().isEmpty()
                 && !"UNLIKE".equalsIgnoreCase(current);
         applyPostReaction(postId, userId, active ? "UNLIKE" : "LIKE");
@@ -802,14 +821,20 @@ public class PostRepository {
         Post post = postsCache.get(postId);
         if (post == null) return;
         String normalized = reactionType == null || reactionType.trim().isEmpty()
-                ? "UNLIKE" : reactionType.trim();
-        boolean active = !"UNLIKE".equalsIgnoreCase(normalized);
-        String key = postId + "_" + userId;
-        String old = userReactionsMap.get(key);
-        boolean previouslyActive = old != null && !old.trim().isEmpty()
-                && !"UNLIKE".equalsIgnoreCase(old);
-        if (normalized.equals(old)) return;
+                ? "UNLIKE" : reactionType.trim().toUpperCase(java.util.Locale.ROOT);
+        String firebaseUid = getAuthorFirebaseUid(userId);
+        String canonicalIdentity = firebaseUid != null && !firebaseUid.trim().isEmpty()
+                ? firebaseUid : String.valueOf(userId);
+        String key = postId + "_" + canonicalIdentity;
+        String numericKey = postId + "_" + userId;
+        String previous = findCurrentReaction(postId, userId);
+        boolean previouslyActive = previous != null && !previous.trim().isEmpty()
+                && !"UNLIKE".equalsIgnoreCase(previous);
+        if (normalized.equalsIgnoreCase(previous)) return;
+        // Numeric aliases from older versions must not inflate the counter.
+        if (!key.equals(numericKey)) userReactionsMap.remove(numericKey);
         userReactionsMap.put(key, normalized);
+        boolean active = !"UNLIKE".equalsIgnoreCase(normalized);
         post.setLikedByCurrentUser(active);
         post.setUserReactionType(active ? normalized : null);
         post.setLikesCount(getLikesCountForPost(postId));
@@ -869,11 +894,33 @@ public class PostRepository {
             if (!inFlightReactions.add(key)) continue;
             try {
                 int postId = Integer.parseInt(key.substring(0, sep));
-                int userId = Integer.parseInt(key.substring(sep + 1));
+                String userPart = key.substring(sep + 1);
+
+                String firebaseUid = userPart;
+                if (userPart.matches("\\d+")) {
+                    int userId = Integer.parseInt(userPart);
+                    try {
+                        User u = new UserRepository().getUserById(userId);
+                        if (u != null && u.getFirebaseUid() != null && !u.getFirebaseUid().isEmpty()) {
+                            firebaseUid = u.getFirebaseUid();
+                        }
+                    } catch (Exception ignored) {}
+                }
+                if (firebaseUid == null || firebaseUid.isEmpty() || firebaseUid.matches("\\d+")) {
+                    try {
+                        if (FirebaseHelper.getInstance().getAuth().getCurrentUser() != null) {
+                            firebaseUid = FirebaseHelper.getInstance().getAuth().getCurrentUser().getUid();
+                        }
+                    } catch (Exception ignored) {}
+                }
+                if (firebaseUid == null || firebaseUid.isEmpty()) {
+                    firebaseUid = userPart;
+                }
+
                 FirebaseHelper.getInstance().getRealtimeDb().getReference("post_reactions")
                         .child(String.valueOf(postId))
-                        .child(String.valueOf(userId))
-                        .setValue(reaction)
+                        .child(firebaseUid)
+                        .setValue("UNLIKE".equalsIgnoreCase(reaction) ? null : reaction)
                         .addOnCompleteListener(task -> {
                             inFlightReactions.remove(key);
                             if (task.isSuccessful()) {

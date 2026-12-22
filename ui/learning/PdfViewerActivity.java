@@ -177,7 +177,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         setSupportActionBar(toolbarPdf);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Lecteur PDF 📖");
+            getSupportActionBar().setTitle(R.string.title_pdf_reader);
         }
 
         rvPdfPages = findViewById(R.id.rvPdfPages);
@@ -315,7 +315,7 @@ public class PdfViewerActivity extends AppCompatActivity {
             pdfUri = Uri.fromFile(file);
             loadPdfFile(file);
         } else if (isPdfCached(livreId) && !isNetworkAvailable()) {
-            Toast.makeText(this, "Mode hors-ligne (depuis le cache)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.pdf_offline_cache_toast, Toast.LENGTH_SHORT).show();
             loadPdfFile(cachedFile);
         } else if (isPdfCached(livreId) && (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("gs://") || path.contains("firebasestorage.googleapis.com"))) {
             // Utiliser le cache par ID de livre si disponible
@@ -323,7 +323,7 @@ public class PdfViewerActivity extends AppCompatActivity {
         } else if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("gs://") || path.contains("firebasestorage.googleapis.com")) {
             if (!isNetworkAvailable()) {
                 if (isPdfCached(livreId)) {
-                    Toast.makeText(this, "Mode hors-ligne (depuis le cache)", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.pdf_offline_cache_toast, Toast.LENGTH_SHORT).show();
                     loadPdfFile(cachedFile);
                 } else {
                     showError("Aucune connexion Internet");

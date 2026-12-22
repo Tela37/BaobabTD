@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import td.teladoum.baobab.activities.ChatActivity;
 import td.teladoum.baobab.firebase.FirebaseHelper;
@@ -21,7 +22,7 @@ import td.teladoum.baobab.utils.SessionManager;
 
 /**
  * Service FCM pour la réception des notifications ciblées (Tokens d'appareil)
- * et par canal/sujet (Topics), évitant la diffusion globale à tous les utilisateurs.
+ * et par canal/sujet (Topics), évitant la diffusion globale et les doublons.
  */
 public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
 
@@ -32,6 +33,8 @@ public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
     private static final int MAX_CACHE_SIZE = 500;
     private static final Set<String> processedMessages =
             Collections.synchronizedSet(new HashSet<>());
+    private static final Map<String, Long> recentNotificationTimes = new ConcurrentHashMap<>();
+    private static final long DEDUPLICATION_WINDOW_MS = 3000L;
 
     @Override
     public void onNewToken(@NonNull String token) {
@@ -49,6 +52,9 @@ public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
 
+
+        Map<String, String> data = remoteMessage.getData();
+
         String title = "BaobabTD";
         String body = "";
         int conversationId = -1;
@@ -57,7 +63,8 @@ public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
         String profileImageUrl = null;
         String type = "chat";
 
-        if (remoteMessage.getNotification() != null) {
+        // Éviter les doublons si FCM envoie à la fois notification et data
+        if (data.isEmpty() && remoteMessage.getNotification() != null) {
             if (remoteMessage.getNotification().getTitle() != null) {
                 title = remoteMessage.getNotification().getTitle();
             }
@@ -66,19 +73,11 @@ public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
             }
         }
 
-        Map<String, String> data = remoteMessage.getData();
+        // Les champs sont d'abord analyzes ci-dessous. Ne pas appeler le routeur
+        // avant ce tri, sinon la meme notification est affichee deux fois.
         String messageId = data.get("message_id");
         if (messageId == null) {
             messageId = data.get("messageId");
-        }
-        if (messageId != null && processedMessages.contains(messageId)) {
-            return;
-        }
-        if (processedMessages.size() > MAX_CACHE_SIZE) {
-            processedMessages.clear();
-        }
-        if (messageId != null) {
-            processedMessages.add(messageId);
         }
 
         if (!data.isEmpty()) {
@@ -121,10 +120,53 @@ public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
             }
         }
 
+        // Les messages prives passent par UNE SEULE construction Android avec
+        // reponse directe et accuse de lecture. Les groupes restent dans la branche existante.
+        if (("chat".equalsIgnoreCase(type) || "message".equalsIgnoreCase(type))
+                && groupId <= 0 && conversationId > 0) {
+            if (AppForegroundManager.isAppForeground()
+                    && ChatStateManager.isChatVisible()
+                    && ChatStateManager.getActiveConversationId() == conversationId) {
+                NotificationSoundManager.playMessageSound(this);
+                return;
+            }
+            try {
+                if (IncomingMessageNotificationRouter.handle(this, remoteMessage)) return;
+            } catch (Exception error) {
+                android.util.Log.e(TAG, "Erreur de notification interactive", error);
+            }
+            // Anciennes charges utiles sans sender_id/recipient_id/message_id :
+            // conserver l'affichage simple pour compatibilite. Elles n'ont pas d'actions.
+        }
+
+        // De-duplication des anciens payloads non pris en charge par le routeur.
+        // La cle inclut la conversation/le groupe pour ne pas supprimer un autre evenement.
+        if (messageId != null) {
+            if (processedMessages.contains(type + ":" + conversationId + ":" + groupId + ":" + messageId)) {
+                return;
+            }
+            if (processedMessages.size() > MAX_CACHE_SIZE) {
+                processedMessages.clear();
+            }
+            processedMessages.add(type + ":" + conversationId + ":" + groupId + ":" + messageId);
+        }
+
+        // Fenêtre de déduplication temporelle si messageId est absent
+        String deduupKey = type + "_" + conversationId + "_" + groupId + "_" + body;
+        long now = System.currentTimeMillis();
+        Long lastTime = recentNotificationTimes.get(deduupKey);
+        if (lastTime != null && (now - lastTime) < DEDUPLICATION_WINDOW_MS) {
+            return;
+        }
+        if (recentNotificationTimes.size() > MAX_CACHE_SIZE) {
+            recentNotificationTimes.clear();
+        }
+        recentNotificationTimes.put(deduupKey, now);
+
         if (body != null && !body.trim().isEmpty()) {
             if ("friend_request".equalsIgnoreCase(type)) {
                 NotificationHelper.showFriendRequestNotification(this, title, body);
-            } else if ("notification".equalsIgnoreCase(type)) {
+            } else if ("notification".equalsIgnoreCase(type) || "general".equalsIgnoreCase(type)) {
                 NotificationHelper.showGeneralNotification(this, title, body);
             } else {
                 if ("chat".equalsIgnoreCase(type)) {
@@ -141,6 +183,8 @@ public class BaobabFirebaseMessagingService extends FirebaseMessagingService {
                         NotificationSoundManager.playMessageSound(this);
                         return;
                     }
+                    NotificationHelper.showGroupChatNotification(this, title, body, groupId, senderName, profileImageUrl);
+                    return;
                 } else if (ChatActivity.isChatVisible) {
                     NotificationSoundManager.playMessageSound(this);
                     return;

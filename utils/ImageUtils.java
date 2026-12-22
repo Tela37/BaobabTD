@@ -24,6 +24,56 @@ import td.teladoum.baobab.R;
  */
 public class ImageUtils {
 
+    // Chaque demande est associee a une generation pour ignorer les appels
+    // postes devenus obsoletes lors du recyclage d'une ImageView.
+    private static final java.util.Map<ImageView, Long> imageGenerations =
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    private static long nextImageGeneration(ImageView view) {
+        synchronized (imageGenerations) {
+            Long old = imageGenerations.get(view);
+            long next = old == null ? 1L : old + 1L;
+            imageGenerations.put(view, next);
+            return next;
+        }
+    }
+
+    private static boolean isLatestImageGeneration(ImageView view, long generation) {
+        synchronized (imageGenerations) {
+            Long current = imageGenerations.get(view);
+            return current != null && current == generation;
+        }
+    }
+
+    private static void runLatestImageRequest(ImageView view, Runnable action) {
+        if (view == null) return;
+        long generation = nextImageGeneration(view);
+        Runnable guarded = () -> {
+            if (isLatestImageGeneration(view, generation)) action.run();
+        };
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            guarded.run();
+        } else {
+            view.post(guarded);
+        }
+    }
+
+    // Doit etre executee uniquement sur le thread principal.
+    private static void clearGlideOnMain(ImageView view) {
+        try {
+            Glide.with(view).clear(view);
+        } catch (RuntimeException e) {
+            android.util.Log.w("ImageUtils", "Annulation Glide impossible", e);
+        }
+        view.setImageDrawable(null);
+    }
+
+    /** Annule Glide et invalide les demandes differees precedentes. */
+    public static void clearImage(ImageView imageView) {
+        if (imageView == null) return;
+        runLatestImageRequest(imageView, () -> clearGlideOnMain(imageView));
+    }
+
     public static String getAudioDuration(String audioPath) {
         if (audioPath == null || audioPath.trim().isEmpty()) return "0:00";
         try (android.media.MediaMetadataRetriever retriever = new android.media.MediaMetadataRetriever()) {
@@ -352,156 +402,140 @@ public class ImageUtils {
 
     public static void loadProfileImage(Context context, String imagePath, ImageView imageView) {
         if (imageView == null) return;
-
-        imagePath = extractFirstImage(imagePath);
-        Context targetContext = context != null ? context : imageView.getContext();
-
-        if (!isImagePathValid(targetContext, imagePath)) {
-            imageView.setImageResource(R.drawable.ic_profile);
-            return;
-        }
-
-        if (isBase64Image(imagePath)) {
-            Bitmap b = decodeBase64ToBitmap(imagePath);
-            if (b != null) {
-                imageView.setImageBitmap(b);
-            } else {
+        final String requestedPath = imagePath;
+        runLatestImageRequest(imageView, () -> {
+            clearGlideOnMain(imageView);
+            String path = extractFirstImage(requestedPath);
+            Context targetContext = imageView.getContext();
+            if (!isImagePathValid(targetContext, path)) {
+                imageView.setImageResource(R.drawable.ic_profile);
+                return;
+            }
+            if (isBase64Image(path)) {
+                Bitmap bitmap = decodeBase64ToBitmap(path);
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
+                } else {
+                    imageView.setImageResource(R.drawable.ic_profile);
+                }
+                return;
+            }
+            try {
+                Glide.with(imageView)
+                        .load(path)
+                        .placeholder(R.drawable.ic_profile)
+                        .error(R.drawable.ic_profile)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .into(imageView);
+            } catch (RuntimeException e) {
+                android.util.Log.e("ImageUtils", "Echec loadProfileImage", e);
                 imageView.setImageResource(R.drawable.ic_profile);
             }
-            return;
-        }
-
-        if (targetContext == null) {
-            imageView.setImageResource(R.drawable.ic_profile);
-            return;
-        }
-
-        try {
-            Glide.with(targetContext)
-                    .load(imagePath)
-                    .placeholder(R.drawable.ic_profile)
-                    .error(R.drawable.ic_profile)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .into(imageView);
-        } catch (Exception e) {
-            imageView.setImageResource(R.drawable.ic_profile);
-        }
+        });
     }
 
     public static void loadFullImage(Context context, String imagePath, ImageView imageView) {
         if (imageView == null) return;
-
-        imagePath = extractFirstImage(imagePath);
-        Context targetContext = context != null ? context : imageView.getContext();
-
-        if (!isImagePathValid(targetContext, imagePath)) {
-            imageView.setImageDrawable(null);
-            return;
-        }
-
-        if (isBase64Image(imagePath)) {
-            Bitmap b = decodeBase64ToBitmap(imagePath);
-            if (b != null) {
-                imageView.setImageBitmap(b);
-            } else {
+        final String requestedPath = imagePath;
+        runLatestImageRequest(imageView, () -> {
+            clearGlideOnMain(imageView);
+            String path = extractFirstImage(requestedPath);
+            Context targetContext = imageView.getContext();
+            if (!isImagePathValid(targetContext, path)) {
+                imageView.setImageDrawable(null);
+                return;
+            }
+            if (isBase64Image(path)) {
+                Bitmap bitmap = decodeBase64ToBitmap(path);
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
+                } else {
+                    imageView.setImageDrawable(null);
+                }
+                return;
+            }
+            try {
+                Glide.with(imageView)
+                        .load(path)
+                        .placeholder(android.R.color.transparent)
+                        .error(android.R.color.transparent)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .into(imageView);
+            } catch (RuntimeException e) {
+                android.util.Log.e("ImageUtils", "Echec loadFullImage", e);
                 imageView.setImageDrawable(null);
             }
-            return;
-        }
-
-        if (targetContext == null) {
-            imageView.setImageDrawable(null);
-            return;
-        }
-
-        try {
-            Glide.with(targetContext)
-                    .load(imagePath)
-                    .placeholder(android.R.color.transparent)
-                    .error(android.R.color.transparent)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .into(imageView);
-        } catch (Exception e) {
-            imageView.setImageDrawable(null);
-        }
+        });
     }
 
     public static void loadPostImage(Context context, String imagePath, ImageView imageView) {
         if (imageView == null) return;
-
-        imagePath = extractFirstImage(imagePath);
-        Context targetContext = context != null ? context : imageView.getContext();
-
-        if (!isImagePathValid(targetContext, imagePath)) {
-            imageView.setImageDrawable(null);
-            return;
-        }
-
-        if (isBase64Image(imagePath)) {
-            Bitmap b = decodeBase64ToBitmap(imagePath);
-            if (b != null) {
-                imageView.setImageBitmap(b);
-            } else {
-                imageView.setImageDrawable(null);
+        final String requestedPath = imagePath;
+        runLatestImageRequest(imageView, () -> {
+            clearGlideOnMain(imageView);
+            String path = extractFirstImage(requestedPath);
+            Context targetContext = imageView.getContext();
+            if (!isImagePathValid(targetContext, path)) {
+                imageView.setImageResource(R.drawable.baobab);
+                return;
             }
-            return;
-        }
-
-        if (targetContext == null) {
-            imageView.setImageDrawable(null);
-            return;
-        }
-
-        try {
-            Glide.with(targetContext)
-                    .load(imagePath)
-                    .centerCrop()
-                    .placeholder(R.drawable.baobab)
-                    .error(R.drawable.baobab)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .into(imageView);
-        } catch (Exception e) {
-            imageView.setImageDrawable(null);
-        }
+            if (isBase64Image(path)) {
+                Bitmap bitmap = decodeBase64ToBitmap(path);
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
+                } else {
+                    imageView.setImageResource(R.drawable.baobab);
+                }
+                return;
+            }
+            try {
+                Glide.with(imageView)
+                        .load(path)
+                        .centerCrop()
+                        .placeholder(R.drawable.baobab)
+                        .error(R.drawable.baobab)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .into(imageView);
+            } catch (RuntimeException e) {
+                android.util.Log.e("ImageUtils", "Echec loadPostImage", e);
+                imageView.setImageResource(R.drawable.baobab);
+            }
+        });
     }
 
     public static void loadStoryImage(Context context, String imagePath, ImageView imageView) {
         if (imageView == null) return;
-
-        imagePath = extractFirstImage(imagePath);
-        Context targetContext = context != null ? context : imageView.getContext();
-
-        if (!isImagePathValid(targetContext, imagePath)) {
-            imageView.setImageResource(R.drawable.ic_profile);
-            return;
-        }
-
-        if (isBase64Image(imagePath)) {
-            Bitmap b = decodeBase64ToBitmap(imagePath);
-            if (b != null) {
-                imageView.setImageBitmap(b);
-            } else {
+        final String requestedPath = imagePath;
+        runLatestImageRequest(imageView, () -> {
+            clearGlideOnMain(imageView);
+            String path = extractFirstImage(requestedPath);
+            Context targetContext = imageView.getContext();
+            if (!isImagePathValid(targetContext, path)) {
+                imageView.setImageResource(R.drawable.ic_profile);
+                return;
+            }
+            if (isBase64Image(path)) {
+                Bitmap bitmap = decodeBase64ToBitmap(path);
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
+                } else {
+                    imageView.setImageResource(R.drawable.ic_profile);
+                }
+                return;
+            }
+            try {
+                Glide.with(imageView)
+                        .load(path)
+                        .centerCrop()
+                        .placeholder(R.drawable.ic_profile)
+                        .error(R.drawable.ic_profile)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .into(imageView);
+            } catch (RuntimeException e) {
+                android.util.Log.e("ImageUtils", "Echec loadStoryImage", e);
                 imageView.setImageResource(R.drawable.ic_profile);
             }
-            return;
-        }
-
-        if (targetContext == null) {
-            imageView.setImageResource(R.drawable.ic_profile);
-            return;
-        }
-
-        try {
-            Glide.with(targetContext)
-                    .load(imagePath)
-                    .centerCrop()
-                    .placeholder(R.drawable.ic_profile)
-                    .error(R.drawable.ic_profile)
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .into(imageView);
-        } catch (Exception e) {
-            imageView.setImageResource(R.drawable.ic_profile);
-        }
+        });
     }
 
     public static void loadVideoThumbnail(Context context, String videoPath, ImageView imageView) {
@@ -646,7 +680,7 @@ public class ImageUtils {
         options.autoZoomEnabled = false;
         options.initialCropWindowPaddingRatio = 0.12f; // Marge pour éviter que le cadran ne se confonde avec les bords de l'écran
         options.borderLineColor = android.graphics.Color.WHITE;
-        options.guidelinesColor = android.graphics.Color.argb(200, 255, 255, 255);
+        options.guidelinesColor = context != null ? androidx.core.content.ContextCompat.getColor(context, R.color.crop_guidelines_color) : 0xC8FFFFFF;
         options.borderCornerColor = android.graphics.Color.WHITE;
         if (context != null) {
             options.activityBackgroundColor = androidx.core.content.ContextCompat.getColor(context, R.color.black);
@@ -801,11 +835,15 @@ public class ImageUtils {
         }
         String textWithBadge = name + "  ";
         android.text.SpannableString spannableString = new android.text.SpannableString(textWithBadge);
-        android.graphics.drawable.Drawable d = androidx.core.content.ContextCompat.getDrawable(context, R.drawable.ic_verified_badge);
+        android.graphics.drawable.Drawable d = androidx.core.content.ContextCompat
+                .getDrawable(context, R.drawable.ic_verified_badge);
         if (d != null) {
             int size = (int) (18 * context.getResources().getDisplayMetrics().density);
             d.setBounds(0, 0, size, size);
-            spannableString.setSpan(new android.text.style.ImageSpan(d, android.text.style.DynamicDrawableSpan.ALIGN_CENTER), textWithBadge.length() - 1, textWithBadge.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            spannableString.setSpan(new android.text.style
+                    .ImageSpan(d, android.text.style.DynamicDrawableSpan.ALIGN_CENTER),
+                    textWithBadge.length() - 1, textWithBadge.length(),
+                    android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return spannableString;
     }

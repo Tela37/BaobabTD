@@ -97,22 +97,22 @@ public class ExamAnnalesActivity extends AppCompatActivity implements ExamAnnalA
 
     @Override
     public void onTakeExamClick(ExamAnnal annal) {
-        Toast.makeText(this, "Lancement du mode examen : " + annal.getTitle(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.exam_launch_mode_format, annal.getTitle()), Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onViewPdfClick(ExamAnnal annal) {
-        Toast.makeText(this, "Ouverture du sujet PDF : " + annal.getTitle(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.exam_open_pdf_format, annal.getTitle()), Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onViewCorrectionClick(ExamAnnal annal) {
-        Toast.makeText(this, "Ouverture de la correction : " + annal.getTitle(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.exam_open_correction_format, annal.getTitle()), Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void onCreateQuizClick(ExamAnnal annal) {
-        Toast.makeText(this, "Génération d'un quiz IA basé sur : " + annal.getTitle(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.exam_generate_ai_quiz_format, annal.getTitle()), Toast.LENGTH_SHORT).show();
     }
 
     @Override

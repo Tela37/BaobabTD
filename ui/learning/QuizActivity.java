@@ -167,32 +167,32 @@ public class QuizActivity extends AppCompatActivity {
 
     private void showAiQuizDialog() {
         android.widget.EditText etInput = new android.widget.EditText(this);
-        etInput.setHint("Entrez un sujet ou un titre de cours (ex: Mathématiques Terminale C)...");
+        etInput.setHint(R.string.quiz_ai_dialog_hint);
         etInput.setPadding(32, 24, 32, 24);
 
         new AlertDialog.Builder(this)
-                .setTitle("🤖 Générer un Quiz par IA")
+                .setTitle(R.string.generate_ai_quiz)
                 .setView(etInput)
-                .setPositiveButton("Générer", (dialog, which) -> {
+                .setPositiveButton(R.string.quiz_btn_generate, (dialog, which) -> {
                     String topic = etInput.getText().toString().trim();
                     if (topic.isEmpty()) {
-                        Toasty.warning(this, "Veuillez saisir un sujet", Toast.LENGTH_SHORT).show();
+                        Toasty.warning(this, R.string.quiz_toast_topic_required, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    Toasty.info(this, "Génération du quiz par Gemini...", Toast.LENGTH_SHORT).show();
+                    Toasty.info(this, R.string.quiz_toast_generating, Toast.LENGTH_SHORT).show();
                     GeminiHelper.generateQuizFromPdf(this, topic, new GeminiHelper.AiCallback() {
                         @Override
                         public void onSuccess(String result) {
                             new AlertDialog.Builder(QuizActivity.this)
-                                    .setTitle("Quiz IA Généré")
+                                    .setTitle(R.string.quiz_dialog_title_generated)
                                     .setMessage(result)
-                                    .setPositiveButton("OK", null)
+                                    .setPositiveButton(android.R.string.ok, null)
                                     .show();
                         }
 
                         @Override
                         public void onError(String error) {
-                            Toasty.error(QuizActivity.this, "Erreur IA : " + error, Toast.LENGTH_SHORT).show();
+                            Toasty.error(QuizActivity.this, getString(R.string.quiz_toast_error_format, error), Toast.LENGTH_SHORT).show();
                         }
                     });
                 })

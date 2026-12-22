@@ -42,7 +42,7 @@ public class LearningHistoryActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Mon Activité");
+            getSupportActionBar().setTitle(R.string.my_activity_history);
         }
 
         sessionManager = new SessionManager(this);

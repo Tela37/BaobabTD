@@ -42,7 +42,7 @@ public class LearningPathActivity extends AppCompatActivity implements LearningP
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Parcours d'Apprentissage");
+            getSupportActionBar().setTitle(R.string.learning_path_title);
         }
 
         RecyclerView rvPaths = findViewById(R.id.rvLearningPaths);
@@ -61,11 +61,11 @@ public class LearningPathActivity extends AppCompatActivity implements LearningP
     @Override
     public void onPathClick(LearningPath path) {
         new AlertDialog.Builder(this)
-                .setTitle("Parcours : " + path.getTitle())
-                .setMessage(path.getDescription() + "\n\nProgression actuelle : " + path.getProgressPercent() + "%\n\nQue souhaitez-vous faire ?")
-                .setPositiveButton("Reprendre le cours", (dialog, which) -> Toast.makeText(this, "Ouverture du parcours...", Toast.LENGTH_SHORT).show())
-                .setNeutralButton("Voir les Annales", (dialog, which) -> Toast.makeText(this, "Ouverture des annales du parcours...", Toast.LENGTH_SHORT).show())
-                .setNegativeButton("Fermer", null)
+                .setTitle(getString(R.string.path_dialog_title_format, path.getTitle()))
+                .setMessage(getString(R.string.path_dialog_msg_format, path.getDescription(), path.getProgressPercent()))
+                .setPositiveButton(R.string.btn_resume_course, (dialog, which) -> Toast.makeText(this, R.string.toast_opening_path, Toast.LENGTH_SHORT).show())
+                .setNeutralButton(R.string.btn_view_annales, (dialog, which) -> Toast.makeText(this, R.string.toast_opening_annales, Toast.LENGTH_SHORT).show())
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 

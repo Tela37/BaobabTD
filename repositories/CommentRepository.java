@@ -11,8 +11,10 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import td.teladoum.baobab.firebase.FirebaseHelper;
@@ -104,25 +106,15 @@ public class CommentRepository {
 
     private void enrichCommentReaction(Comment c, int currentUserId) {
         if (c == null) return;
-        String key = c.getId() + "_" + currentUserId;
-        String reaction = commentReactionsMap.get(key);
-        if (reaction == null && c.isLikedByCurrentUser()) {
-            reaction = c.getUserReactionType() != null ? c.getUserReactionType() : "LIKE";
-            commentReactionsMap.put(key, reaction);
-        }
-        boolean likedByMe = reaction != null && !"UNLIKE".equalsIgnoreCase(reaction);
-        c.setLikedByCurrentUser(likedByMe);
-        c.setUserReactionType(likedByMe ? reaction : null);
-
-        int realCount = getLikesCountForComment(c.getId());
-        if (realCount > 0 || c.getLikesCount() <= 0) {
-            c.setLikesCount(Math.max(c.getLikesCount(), realCount));
-        } else if (realCount == 0 && c.isLikedByCurrentUser()) {
-            commentReactionsMap.put(key, c.getUserReactionType() != null ? c.getUserReactionType() : "LIKE");
-            c.setLikesCount(Math.max(1, c.getLikesCount()));
-        } else {
-            c.setLikesCount(realCount);
-        }
+        String reaction = commentReactionsMap.get(c.getId() + "_" + currentUserId);
+        // Le flag userReactionType stocke sur un commentaire partage ne permet
+        // pas d'identifier de facon fiable l'utilisateur connecte.
+        // En l'absence de reaction personnelle connue, ne pas en inventer.
+        boolean liked = reaction != null && !"UNLIKE".equalsIgnoreCase(reaction);
+        c.setLikedByCurrentUser(liked);
+        c.setUserReactionType(liked ? reaction : null);
+        // Le compteur total est celui du commentaire synchronise.
+        // Ne jamais le recalculer a partir d'une carte locale incomplete.
     }
 
     /**
@@ -213,6 +205,17 @@ public class CommentRepository {
                                 if (c != null) byId.put(c.getId(), c);
                             }
                         }
+                        List<Comment> existing = commentsCache.get(postId);
+                        if (existing != null) {
+                            synchronized (existing) {
+                                for (Comment localComment : existing) {
+                                    if (localComment != null && !byId.containsKey(localComment.getId())) {
+                                        byId.put(localComment.getId(), localComment);
+                                    }
+                                }
+                            }
+                        }
+
                         List<Comment> merged = Collections.synchronizedList(
                                 sortCommentsHierarchically(new ArrayList<>(byId.values())));
                         normalizeComments(merged);
@@ -298,34 +301,55 @@ public class CommentRepository {
     }
 
     public static void normalizeComments(List<Comment> comments) {
-        if (comments == null || comments.isEmpty()) return;
-        Map<Integer, Comment> map = new HashMap<>();
-        for (Comment c : comments) {
-            if (c != null) map.put(c.getId(), c);
+        if (comments == null || comments.isEmpty()) {
+            return;
         }
-        for (Comment c : comments) {
-            if (c != null && (c.getRootCommentId() == null || c.getRootCommentId() <= 0)) {
-                if (c.getParentId() == null || c.getParentId() <= 0) {
-                    c.setRootCommentId(c.getId());
-                    c.setDepth(0);
-                } else {
-                    Comment curr = c;
-                    int d = 0;
-                    Integer rootId = c.getId();
-                    while (curr.getParentId() != null && curr.getParentId() > 0) {
-                        Comment p = map.get(curr.getParentId());
-                        if (p != null) {
-                            curr = p;
-                            rootId = curr.getId();
-                            d++;
-                        } else {
-                            break;
-                        }
-                    }
-                    c.setRootCommentId(rootId);
-                    c.setDepth(d);
-                }
+
+        Map<Integer, Comment> commentMap = new HashMap<>();
+
+        for (Comment comment : comments) {
+            if (comment != null) {
+                commentMap.put(comment.getId(), comment);
             }
+        }
+
+        for (Comment comment : comments) {
+
+            if (comment == null) continue;
+
+            Set<Integer> visited = new HashSet<>();
+
+            Comment current = comment;
+
+            int depth = 0;
+            int rootId = comment.getId();
+
+            while (current.getParentId() != null
+                    && current.getParentId() > 0) {
+
+                if (!visited.add(current.getId())) {
+                    break;
+                }
+
+                Comment parent =
+                        commentMap.get(current.getParentId());
+
+                if (parent == null) {
+                    break;
+                }
+
+                if (visited.contains(parent.getId())) {
+                    break;
+                }
+
+                rootId = parent.getId();
+                depth++;
+
+                current = parent;
+            }
+
+            comment.setRootCommentId(rootId);
+            comment.setDepth(depth);
         }
     }
 
@@ -656,31 +680,37 @@ public class CommentRepository {
         for (Map.Entry<Integer, List<Comment>> entry : commentsCache.entrySet()) {
             int postId = entry.getKey();
             List<Comment> list = entry.getValue();
+            if (list == null) continue;
             synchronized (list) {
                 for (Comment c : list) {
-                    if (c.getId() == commentId) {
-                        String key = commentId + "_" + currentUserId;
-                        String currentReaction = commentReactionsMap.get(key);
-                        boolean wasLiked = (currentReaction != null && !"UNLIKE".equalsIgnoreCase(currentReaction)) || c.isLikedByCurrentUser();
-                        boolean nowLiked = !wasLiked;
+                    if (c == null || c.getId() != commentId) continue;
+                    String key = commentId + "_" + currentUserId;
+                    String previous = commentReactionsMap.get(key);
+                    boolean wasLiked = previous != null
+                            ? !"UNLIKE".equalsIgnoreCase(previous)
+                            : c.isLikedByCurrentUser();
+                    boolean nowLiked = !wasLiked;
+                    commentReactionsMap.put(key, nowLiked ? "LIKE" : "UNLIKE");
+                    c.setLikedByCurrentUser(nowLiked);
+                    c.setUserReactionType(nowLiked ? "LIKE" : null);
 
-                        c.setLikedByCurrentUser(nowLiked);
-                        c.setUserReactionType(nowLiked ? "LIKE" : null);
-                        commentReactionsMap.put(key, nowLiked ? "LIKE" : "UNLIKE");
-
-                        int realCount = getLikesCountForComment(commentId);
-                        c.setLikesCount(Math.max(0, realCount));
-
-                        Context ctx = context != null ? context : contextStatic;
-                        if (ctx != null) {
-                            saveCachedComments(ctx, postId, list);
-                        }
-
-                        FirebaseHelper.getInstance().syncCommentToRealtimeDb(postId, c.getImageIndex(), c);
-                        FirebaseHelper.getInstance().syncCommentReactionToRealtimeDb(commentId, currentUserId, nowLiked ? "LIKE" : "UNLIKE");
-                        FirebaseHelper.getInstance().syncCommentLikeToRealtimeDb(commentId, currentUserId);
-                        return nowLiked;
+                    int currentLikes = c.getLikesCount();
+                    if (wasLiked) {
+                        currentLikes = Math.max(0, currentLikes - 1);
+                    } else {
+                        currentLikes = currentLikes + 1;
                     }
+                    c.setLikesCount(currentLikes);
+
+                    Context ctx = context != null ? context : contextStatic;
+                    if (ctx != null) saveCachedComments(ctx, postId, list);
+                    FirebaseHelper helper = FirebaseHelper.getInstance();
+                    helper.syncCommentLikesCountToRealtimeDb(
+                            postId, c.getImageIndex(), c.getId(), c.getLikesCount());
+                    helper.syncCommentReactionToRealtimeDb(commentId, currentUserId,
+                            nowLiked ? "LIKE" : "UNLIKE");
+                    helper.syncCommentToRealtimeDb(postId, c.getImageIndex(), c);
+                    return nowLiked;
                 }
             }
         }
@@ -691,36 +721,41 @@ public class CommentRepository {
         for (Map.Entry<Integer, List<Comment>> entry : commentsCache.entrySet()) {
             int postId = entry.getKey();
             List<Comment> list = entry.getValue();
+            if (list == null) continue;
             synchronized (list) {
                 for (Comment c : list) {
-                    if (c.getId() == commentId) {
-                        String key = commentId + "_" + currentUserId;
-                        boolean isPositiveReaction = reactionType != null && !reactionType.trim().isEmpty() && !"UNLIKE".equalsIgnoreCase(reactionType);
+                    if (c == null || c.getId() != commentId) continue;
+                    String key = commentId + "_" + currentUserId;
+                    String previous = commentReactionsMap.get(key);
+                    boolean wasLiked = previous != null
+                            ? !"UNLIKE".equalsIgnoreCase(previous)
+                            : c.isLikedByCurrentUser();
+                    boolean nowLiked = reactionType != null
+                            && !reactionType.trim().isEmpty()
+                            && !"UNLIKE".equalsIgnoreCase(reactionType);
+                    String stored = nowLiked ? reactionType : "UNLIKE";
+                    commentReactionsMap.put(key, stored);
+                    c.setLikedByCurrentUser(nowLiked);
+                    c.setUserReactionType(nowLiked ? reactionType : null);
 
-                        if (isPositiveReaction) {
-                            c.setLikedByCurrentUser(true);
-                            c.setUserReactionType(reactionType);
-                            commentReactionsMap.put(key, reactionType);
-                            FirebaseHelper.getInstance().syncCommentReactionToRealtimeDb(commentId, currentUserId, reactionType);
+                    int currentLikes = c.getLikesCount();
+                    if (wasLiked != nowLiked) {
+                        if (wasLiked) {
+                            currentLikes = Math.max(0, currentLikes - 1);
                         } else {
-                            c.setLikedByCurrentUser(false);
-                            c.setUserReactionType(null);
-                            commentReactionsMap.put(key, "UNLIKE");
-                            FirebaseHelper.getInstance().syncCommentReactionToRealtimeDb(commentId, currentUserId, "UNLIKE");
+                            currentLikes = currentLikes + 1;
                         }
-
-                        int realCount = getLikesCountForComment(commentId);
-                        c.setLikesCount(Math.max(0, realCount));
-
-                        Context ctx = context != null ? context : contextStatic;
-                        if (ctx != null) {
-                            saveCachedComments(ctx, postId, list);
-                        }
-
-                        FirebaseHelper.getInstance().syncCommentToRealtimeDb(postId, c.getImageIndex(), c);
-                        FirebaseHelper.getInstance().syncCommentLikeToRealtimeDb(commentId, currentUserId);
-                        return;
                     }
+                    c.setLikesCount(currentLikes);
+
+                    Context ctx = context != null ? context : contextStatic;
+                    if (ctx != null) saveCachedComments(ctx, postId, list);
+                    FirebaseHelper helper = FirebaseHelper.getInstance();
+                    helper.syncCommentLikesCountToRealtimeDb(
+                            postId, c.getImageIndex(), c.getId(), c.getLikesCount());
+                    helper.syncCommentReactionToRealtimeDb(commentId, currentUserId, stored);
+                    helper.syncCommentToRealtimeDb(postId, c.getImageIndex(), c);
+                    return;
                 }
             }
         }

@@ -117,4 +117,20 @@ public class CommentScreenItem {
 
         return type == TYPE_LOADING;
     }
+
+    public CommentScreenItem cloneItem() {
+        Object clonedData = this.data;
+        if (this.data instanceof Comment) {
+            clonedData = new Comment((Comment) this.data);
+        } else if (this.data instanceof Post) {
+            clonedData = new Post((Post) this.data);
+        } else if (this.data instanceof LoadMoreRepliesItem) {
+            LoadMoreRepliesItem r = (LoadMoreRepliesItem) this.data;
+            clonedData = new LoadMoreRepliesItem(r.getParentCommentId(), r.getHiddenRepliesCount(), r.isExpanded());
+        } else if (this.data instanceof LoadMoreCommentsItem) {
+            LoadMoreCommentsItem c = (LoadMoreCommentsItem) this.data;
+            clonedData = new LoadMoreCommentsItem(c.getRemainingComments());
+        }
+        return new CommentScreenItem(this.type, clonedData, this.level);
+    }
 }
