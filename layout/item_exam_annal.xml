@@ -59,7 +59,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Faire le sujet"
+                android:text="@string/do_exam"
                 android:textSize="12sp"
                 app:icon="@android:drawable/ic_menu_edit"
                 app:iconSize="16dp" />
@@ -74,7 +74,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Créer un quiz"
+                android:text="@string/create_quiz"
                 android:textSize="12sp"
                 app:icon="@android:drawable/ic_menu_help"
                 app:iconSize="16dp" />
@@ -95,7 +95,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Sujet PDF"
+                android:text="@string/pdf_subject"
                 android:textSize="12sp"
                 app:icon="@android:drawable/ic_menu_view"
                 app:iconSize="16dp" />
@@ -110,7 +110,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Correction"
+                android:text="@string/correction"
                 android:textSize="12sp"
                 app:icon="@android:drawable/ic_menu_agenda"
                 app:iconSize="16dp" />

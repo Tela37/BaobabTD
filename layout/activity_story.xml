@@ -145,7 +145,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:backgroundTint="@color/color_blue_action"
-                android:text="Envoyer"
+                android:text="@string/send"
                 android:textColor="@color/white" />
 
         </LinearLayout>

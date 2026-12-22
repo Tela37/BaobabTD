@@ -190,12 +190,14 @@
         android:id="@+id/layoutTypingIndicator"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:gravity="start|center_vertical"
         android:orientation="horizontal"
         android:paddingStart="6dp"
-        android:paddingTop="2dp"
+        android:paddingTop="8dp"
         android:paddingEnd="60dp"
-        android:paddingBottom="6dp"
+        android:paddingBottom="8dp"
         android:visibility="gone">
 
         <com.google.android.material.imageview.ShapeableImageView
@@ -213,10 +215,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:background="@drawable/message_received_background"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="14dp"
-            android:paddingVertical="12dp">
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp">
 
             <View
                 android:id="@+id/dot1"

@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        tools:itemCount="3"
+        tools:itemCount="1"
         tools:listitem="@layout/item_comment" />
 
     <!-- Zone d'envoi de commentaire / réponse -->
@@ -99,6 +99,17 @@
                     app:tint="@color/white" />
             </RelativeLayout>
 
+            <ImageButton
+                android:id="@+id/ibAttachImage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/attach_image"
+                android:src="@android:drawable/ic_menu_gallery"
+                app:tint="@color/color_blue_action" />
+
+
             <EditText
                 android:id="@+id/etCommentInput"
                 android:layout_width="0dp"
@@ -112,26 +123,6 @@
                 android:minHeight="48dp"
                 android:padding="10dp"
                 android:textSize="14sp" />
-
-            <ImageButton
-                android:id="@+id/ibPlusComment"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="4dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Plus"
-                android:src="@android:drawable/ic_input_add"
-                app:tint="@color/color_blue_action" />
-
-            <ImageButton
-                android:id="@+id/ibAttachImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="4dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/attach_image"
-                android:src="@android:drawable/ic_menu_gallery"
-                app:tint="@color/color_blue_action" />
 
             <ImageButton
                 android:id="@+id/btnSendComment"

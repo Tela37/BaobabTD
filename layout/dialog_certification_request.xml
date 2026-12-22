@@ -35,6 +35,7 @@
         android:id="@+id/spinnerDocType"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
         android:layout_marginBottom="8dp"/>
 
     <EditText
@@ -58,7 +59,7 @@
         android:id="@+id/btnCertRecto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="15dp"
+        android:layout_marginHorizontal="10dp"
         android:text="@string/cert_btn_recto"
         android:layout_marginBottom="4dp"/>
 
@@ -66,7 +67,7 @@
         android:id="@+id/btnCertVerso"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="15dp"
+        android:layout_marginHorizontal="10dp"
         android:text="@string/cert_btn_verso"
         android:layout_marginBottom="4dp"/>
 
@@ -84,8 +85,7 @@
         android:id="@+id/btnCertSelfie"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="15dp"
-
+        android:layout_marginHorizontal="10dp"
         android:text="@string/cert_btn_selfie"
         android:layout_marginBottom="8dp"/>
 

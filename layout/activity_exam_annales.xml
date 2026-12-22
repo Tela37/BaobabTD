@@ -35,49 +35,49 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Tous" />
+                android:text="@string/filter_all" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBepc"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BEPC" />
+                android:text="@string/exam_bepc" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBac"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BAC" />
+                android:text="@string/exam_bac" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipEna"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ENA" />
+                android:text="@string/exam_ena" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipIusta"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="IUSTA" />
+                android:text="@string/exam_iusta" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipConcours"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Concours" />
+                android:text="@string/exam_contests" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipUniversites"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Universités" />
+                android:text="@string/exam_universities" />
 
         </com.google.android.material.chip.ChipGroup>
 

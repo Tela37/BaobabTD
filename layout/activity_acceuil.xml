@@ -192,7 +192,7 @@
                                     android:background="?attr/selectableItemBackgroundBorderless"
                                     android:contentDescription="@string/attach_video"
                                     android:src="@android:drawable/ic_menu_slideshow"
-                                    android:visibility="gone" />
+                                    android:visibility="visible" />
 
                                 <View
                                     android:layout_width="0dp"

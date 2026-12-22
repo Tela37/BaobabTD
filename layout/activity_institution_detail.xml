@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:id="@+id/institutionDetailRoot"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -7,6 +8,7 @@
     android:background="?android:attr/windowBackground">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/institutionDetailAppBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
@@ -175,23 +177,17 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:layout_below="@id/toolbar"
             android:padding="8dp" />
 
     </LinearLayout>
-
-
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAddContent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentEnd="true"
         android:layout_gravity="end|bottom"
         android:src="@android:drawable/ic_input_add"
-        android:layout_margin="29dp"
+        android:layout_margin="20dp"
         app:tint="@color/white"
-        android:layout_below="@id/toolbar"
         app:backgroundTint="@color/color_blue_action"/>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
