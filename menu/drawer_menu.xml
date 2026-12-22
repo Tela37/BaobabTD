@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ville"
+            android:title="@string/menu_home" />
+
+        <item
+            android:id="@+id/nav_messages"
+            android:icon="@drawable/ic_messages"
+            android:title="@string/menu_messages" />
+
+        <item
+            android:id="@+id/nav_calls"
+            android:icon="@drawable/ic_call_modern"
+            android:title="@string/menu_calls" />
+
+        <item
+            android:id="@+id/nav_friends"
+            android:icon="@drawable/ic_nav_friends"
+            android:title="@string/menu_my_friends" />
+
+        <item
+            android:id="@+id/nav_friend_requests"
+            android:icon="@drawable/ic_friend_request"
+            android:title="@string/menu_friend_requests" />
+
+
+        <item
+            android:id="@+id/nav_groups"
+            android:icon="@drawable/ic_groups"
+            android:title="@string/menu_my_groups" />
+
+        <item
+            android:id="@+id/nav_personal_page"
+            android:icon="@android:drawable/ic_menu_slideshow"
+            android:title="@string/menu_my_page" />
+
+        <item
+            android:id="@+id/nav_marketplace"
+            android:icon="@drawable/ic_nav_marketplace"
+            android:title="@string/menu_marketplace_cart" />
+        <item
+            android:id="@+id/nav_institutions"
+            android:icon="@drawable/ic_institution"
+            android:title="@string/menu_institutions" />
+
+
+        <item
+            android:id="@+id/nav_library"
+            android:icon="@drawable/ic_nav_library"
+            android:title="@string/menu_digital_library" />
+
+        <item
+            android:id="@+id/nav_gemini_assistant"
+            android:icon="@drawable/ic_ai_robot"
+            android:title="@string/menu_ai_assistant" />
+
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/ic_settings"
+            android:title="@string/menu_settings" />
+
+        <item
+            android:id="@+id/nav_ads"
+            android:icon="@drawable/ic_ads"
+            android:title="@string/menu_ads" />
+    </group>
+
+    <item android:title="@string/menu_account">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@android:drawable/ic_menu_close_clear_cancel"
+                android:title="@string/menu_logout" />
+        </menu>
+    </item>
+
+</menu>

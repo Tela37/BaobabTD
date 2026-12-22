@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_bookmark"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="Signet / Favori"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_open_external"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="@string/menu_open_external"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_fullscreen"
+        android:icon="@android:drawable/ic_menu_crop"
+        android:title="@string/menu_fullscreen"
+        app:showAsAction="ifRoom" />
+</menu>

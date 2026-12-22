@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_rate_seller"
+        android:title="@string/dialog_title_rate_seller"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_report_item"
+        android:title="@string/dialog_title_report_item"
+        app:showAsAction="never" />
+</menu>
