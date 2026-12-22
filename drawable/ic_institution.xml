@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+  <!-- Toit de l'institution -->
+  <path
+      android:fillColor="@color/grey"
+      android:pathData="M12,2 L2,7 L2,9 L22,9 L22,7 Z" />
+
+  <!-- Colonnes et soubassement -->
+  <path
+      android:fillColor="@color/grey"
+      android:pathData="M4,10 H7 V18 H4 Z M9,10 H11 V18 H9 Z M13,10 H15 V18 H13 Z M17,10 H20 V18 H17 Z M3,19 H21 V21 H3 Z M2,22 H22 V23 H2 Z" />
+
+</vector>

@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke android:width="3dp" android:color="@color/color_facebook_blue"/>
+    <padding android:top="3dp" android:bottom="3dp" android:left="3dp" android:right="3dp"/>
+</shape>
