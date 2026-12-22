@@ -554,6 +554,13 @@ public class GroupChatActivity extends AppCompatActivity {
             groupId = getIntent().getIntExtra("group_id", -1);
         }
 
+        if (groupId != -1) {
+            try {
+                int notifId = Math.abs(("group_" + groupId).hashCode());
+                androidx.core.app.NotificationManagerCompat.from(this).cancel(notifId);
+            } catch (Exception ignored) {}
+        }
+
         groupRepository = new GroupRepository(this);
         sessionManager = new SessionManager(this);
         currentUserId = sessionManager.getUserId();
@@ -875,11 +882,11 @@ public class GroupChatActivity extends AppCompatActivity {
      */
     private void sendTextMessage() {
         if (currentGroup != null && currentGroup.isBlocked()) {
-            Toasty.warning(this, "Les conversations de ce groupe sont bloquées 🚫", Toasty.LENGTH_SHORT).show();
+            Toasty.warning(this, getString(R.string.group_chat_blocked_toast), Toast.LENGTH_SHORT).show();
             return;
         }
         if (currentGroup != null && currentGroup.isLocked() && !isAdmin) {
-            Toasty.warning(this, "Le groupe est verrouillé par l'administrateur 🔒", Toast.LENGTH_SHORT).show();
+            Toasty.warning(this, getString(R.string.group_chat_locked_admin_toast), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -904,11 +911,11 @@ public class GroupChatActivity extends AppCompatActivity {
 
     private void sendGroupImageMessage(String imagePath) {
         if (currentGroup != null && currentGroup.isBlocked()) {
-            Toasty.warning(this, "Les conversations de ce groupe sont bloquées 🚫", Toasty.LENGTH_SHORT).show();
+            Toasty.warning(this, getString(R.string.group_chat_blocked_toast), Toast.LENGTH_SHORT).show();
             return;
         }
         if (currentGroup != null && currentGroup.isLocked() && !isAdmin) {
-            Toasty.warning(this, "Le groupe est verrouillé par l'administrateur 🔒", Toasty.LENGTH_SHORT).show();
+            Toasty.warning(this, getString(R.string.group_chat_locked_admin_toast), Toasty.LENGTH_SHORT).show();
             return;
         }
 
@@ -1006,7 +1013,7 @@ public class GroupChatActivity extends AppCompatActivity {
                 ibRecordAudio.setImageResource(R.drawable.mic);
             }
             stopPulsingAnimation();
-            Toasty.info(this, "Enregistrement annulé", Toast.LENGTH_SHORT).show();
+            Toasty.info(this, getString(R.string.group_chat_recording_cancelled), Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             e.printStackTrace();
             isRecording = false;
@@ -1506,10 +1513,10 @@ public class GroupChatActivity extends AppCompatActivity {
             showSearchGroupMessageDialog();
             return true;
         } else if (item.getItemId() == 4001) {
-            Toasty.info(GroupChatActivity.this, "Appel vocal en configuration", Toast.LENGTH_SHORT).show();
+            Toasty.info(GroupChatActivity.this, getString(R.string.group_chat_voice_call_configuring), Toast.LENGTH_SHORT).show();
             return true;
         } else if (item.getItemId() == 4002) {
-            Toasty.info(GroupChatActivity.this, "Appel vidéo en configuration", Toast.LENGTH_SHORT).show();
+            Toasty.info(GroupChatActivity.this, getString(R.string.group_chat_video_call_configuring), Toast.LENGTH_SHORT).show();
             return true;
         }
         return super.onOptionsItemSelected(item);

@@ -1,7 +1,7 @@
 package td.teladoum.baobab.adapters;
 
 import android.content.Intent;
-import android.graphics.Color;
+import androidx.core.content.ContextCompat;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -439,80 +439,41 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
                         || ((reaction == null || reaction.trim().isEmpty())
                         && post.isLikedByCurrentUser());
 
-        int greenColor = Color.parseColor("#2E7D32");
-        int grayColor = Color.parseColor("#757575");
+        int greenColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.colorPrimary);
+        int grayColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.color_757575);
 
-        // Nettoyer l'icône précédente pour MaterialButton
+        // Ne jamais afficher le mot LIKE/J'aime dans le bouton.
+        // La réaction choisie reste identifiée par son emoji.
         holder.btnLikePost.setIcon(null);
-
-        if ("LOVE".equalsIgnoreCase(reaction)
-                || "❤️".equals(reaction)) {
-
-            holder.btnLikePost.setText("❤️ J'adore");
-            holder.btnLikePost.setTextColor(Color.RED);
-
-        } else if ("HAHA".equalsIgnoreCase(reaction)
-                || "😄".equals(reaction)
-                || "😆".equals(reaction)) {
-
-            holder.btnLikePost.setText("😄 Haha");
-            holder.btnLikePost.setTextColor(
-                    Color.parseColor("#FF9800")
-            );
-
-        } else if ("WOW".equalsIgnoreCase(reaction)
-                || "😮".equals(reaction)) {
-
-            holder.btnLikePost.setText("😮 Waouh");
-            holder.btnLikePost.setTextColor(
-                    Color.parseColor("#2196F3")
-            );
-
-        } else if ("SAD".equalsIgnoreCase(reaction)
-                || "😢".equals(reaction)) {
-
-            holder.btnLikePost.setText("😢 Triste");
-            holder.btnLikePost.setTextColor(
-                    Color.parseColor("#9C27B0")
-            );
-
-        } else if ("ANGRY".equalsIgnoreCase(reaction)
-                || "😡".equals(reaction)) {
-
-            holder.btnLikePost.setText("😡 Colère");
-            holder.btnLikePost.setTextColor(Color.RED);
-
-        } else if ("CARE".equalsIgnoreCase(reaction)
-                || "🥰".equals(reaction)) {
-
-            holder.btnLikePost.setText("🥰 Solidaire");
-            holder.btnLikePost.setTextColor(Color.RED);
-
+        holder.btnLikePost.setText("");
+        holder.btnLikePost.setIconTint(null);
+        holder.btnLikePost.setContentDescription("J'aime");
+        if ("LOVE".equalsIgnoreCase(reaction) || "❤️".equals(reaction)) {
+            holder.btnLikePost.setText("❤️");
+            holder.btnLikePost.setContentDescription("J'adore");
+        } else if ("HAHA".equalsIgnoreCase(reaction) || "😄".equals(reaction) || "😆".equals(reaction)) {
+            holder.btnLikePost.setText("😄");
+            holder.btnLikePost.setContentDescription("Haha");
+        } else if ("WOW".equalsIgnoreCase(reaction) || "😮".equals(reaction)) {
+            holder.btnLikePost.setText("😮");
+            holder.btnLikePost.setContentDescription("Waouh");
+        } else if ("SAD".equalsIgnoreCase(reaction) || "😢".equals(reaction)) {
+            holder.btnLikePost.setText("😢");
+            holder.btnLikePost.setContentDescription("Triste");
+        } else if ("ANGRY".equalsIgnoreCase(reaction) || "😡".equals(reaction)) {
+            holder.btnLikePost.setText("😡");
+            holder.btnLikePost.setContentDescription("Colère");
+        } else if ("CARE".equalsIgnoreCase(reaction) || "🥰".equals(reaction)) {
+            holder.btnLikePost.setText("🥰");
+            holder.btnLikePost.setContentDescription("Solidaire");
+        } else if (isLike) {
+            holder.btnLikePost.setIconResource(R.drawable.bao_like_rempli);
+            holder.btnLikePost.setIconTint(android.content.res.ColorStateList.valueOf(greenColor));
+            holder.btnLikePost.setContentDescription("Annuler J'aime");
         } else {
-
-            // Affichage du bouton J'aime
-           // holder.btnLikePost.setText("J'aime");
-
-            if (isLike) {
-
-                // Pouce rempli vert
-                holder.btnLikePost.setIconResource(
-                        R.drawable.bao_like_rempli
-                );
-
-                holder.btnLikePost.setTextColor(greenColor);
-
-            } else {
-
-                // Pouce vide gris
-                holder.btnLikePost.setIconResource(
-                        R.drawable.bao_like_vide
-                );
-
-                holder.btnLikePost.setTextColor(grayColor);
-            }
+            holder.btnLikePost.setIconResource(R.drawable.bao_like_vide);
+            holder.btnLikePost.setIconTint(android.content.res.ColorStateList.valueOf(grayColor));
         }
-
         // Espacement entre l'icône et le texte
         int spacing = (int) (
                 6 * holder.itemView.getResources()
@@ -528,7 +489,14 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             }
         });
         holder.btnLikePost.setOnLongClickListener(v -> {
-            showReactionPopup(holder.itemView.getContext(), post);
+            if (post.isLikedByCurrentUser() ||
+                    (post.getUserReactionType() != null &&
+                            !post.getUserReactionType().trim().isEmpty() &&
+                            !"UNLIKE".equalsIgnoreCase(post.getUserReactionType()))) {
+                if (listener != null) listener.onReactionClick(post, "UNLIKE");
+            } else {
+                showReactionPopup(holder.itemView.getContext(), post);
+            }
             return true;
         });
 
@@ -685,7 +653,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         scroll.setFillViewport(false);
         scroll.addView(grid);
         AlertDialog dialog = new AlertDialog.Builder(context)
-                .setTitle("Choisir une réaction")
+                .setTitle(context.getString(R.string.adapter_post_choose_reaction))
                 .setView(scroll)
                 .create();
         final int cell = (int) (52 * context.getResources().getDisplayMetrics().density);
@@ -694,7 +662,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             tv.setGravity(android.view.Gravity.CENTER);
             tv.setText(emoji);
             tv.setTextSize(25f);
-            tv.setContentDescription("Réagir avec " + emoji);
+            tv.setContentDescription(context.getString(R.string.adapter_post_react_with_format, emoji));
             tv.setClickable(true);
             tv.setFocusable(true);
             android.util.TypedValue background = new android.util.TypedValue();
@@ -716,8 +684,13 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
                 else if ("😮".equals(emoji)) type = "WOW";
                 else if ("😢".equals(emoji)) type = "SAD";
                 else if ("😡".equals(emoji)) type = "ANGRY";
-                if (listener != null) listener.onReactionClick(post, type);
+                String current = post.getUserReactionType();
+                if (type.equalsIgnoreCase(current) ||
+                        ("LIKE".equals(type) && current == null && post.isLikedByCurrentUser())) {
+                    type = "UNLIKE";
+                }
                 dialog.dismiss();
+                if (listener != null) listener.onReactionClick(post, type);
             });
         }
         int maxHeight = (int) (context.getResources().getDisplayMetrics().heightPixels * 0.6f);

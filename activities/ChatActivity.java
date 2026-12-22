@@ -11,6 +11,9 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -83,6 +86,10 @@ public class ChatActivity extends AppCompatActivity {
     private TextView tvTypingIndicator;
     private ImageView imgChatAvatar;
     private View viewOnlineIndicator;
+
+    private boolean lastKnownIsOnline = false;
+    private String lastKnownLastSeen = null;
+    private boolean isReceiverTyping = false;
 
     private RecyclerView rvMessages;
 
@@ -387,8 +394,12 @@ public class ChatActivity extends AppCompatActivity {
         chatViewModel.getMessagesLiveData().observe(this, newMessages -> {
             if (newMessages == null) return;
             boolean wasAtBottom = isScrolledToBottom();
+            // Garder la liste utilisee par le defilement et les actions synchronisee.
+            if (messageList == null) messageList = new ArrayList<>();
+            messageList.clear();
+            messageList.addAll(newMessages);
             if (adapter != null) {
-                adapter.updateMessages(newMessages);
+                adapter.updateMessages(new ArrayList<>(newMessages));
                 if (!newMessages.isEmpty()) {
                     Message lastMsg = newMessages.get(newMessages.size() - 1);
                     if (lastMsg.getSenderId() != sessionManager.getUserId()) {
@@ -403,17 +414,7 @@ public class ChatActivity extends AppCompatActivity {
             synchronizeReplyState(newMessages);
         });
 
-        chatViewModel.getIsOtherTypingLiveData().observe(this, isTyping -> {
-            boolean typing = Boolean.TRUE.equals(isTyping);
-            if (tvTypingIndicator != null) {
-                tvTypingIndicator.setVisibility(typing ? View.VISIBLE : View.GONE);
-            }
-            if (typing) {
-                startTypingAnimation();
-            } else {
-                stopTypingAnimation();
-            }
-        });
+        // L'indicateur de saisie est pilote exclusivement par listenToTypingStatus().
 
         chatViewModel.getReceiverPresenceLiveData().observe(this, presence -> {
             if (presence != null) {
@@ -944,6 +945,8 @@ public class ChatActivity extends AppCompatActivity {
         }
     }
 
+    private final Handler typingHandler = new Handler(Looper.getMainLooper());
+    private final Runnable typingTimeout = () -> updateMyActivityStatus("online");
     private ValueEventListener receiverPresenceListener;
 
     /**
@@ -972,6 +975,15 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void updatePresenceUI(boolean isOnline, String lastSeen) {
+        lastKnownIsOnline = isOnline;
+        lastKnownLastSeen = lastSeen;
+
+        if (isReceiverTyping) {
+            if (viewOnlineIndicator != null) viewOnlineIndicator.setVisibility(View.GONE);
+            if (tvUserStatus != null) tvUserStatus.setVisibility(View.GONE);
+            return;
+        }
+
         if (isOnline) {
             if (viewOnlineIndicator != null) viewOnlineIndicator.setVisibility(View.VISIBLE);
             if (tvUserStatus != null) {
@@ -1005,17 +1017,14 @@ public class ChatActivity extends AppCompatActivity {
             activityListener = new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    String activity = snapshot.getValue(String.class);
-                    if (activity == null || activity.trim().isEmpty()) {
-                        Boolean isOtherTyping = snapshot.getValue(Boolean.class);
-                        if (isOtherTyping != null && isOtherTyping) {
-                            activity = "typing";
-                        } else {
-                            activity = "online";
-                        }
-                    }
+                    Object raw = snapshot.getValue();
+                    String activity = raw instanceof String ? (String) raw
+                            : Boolean.TRUE.equals(raw) ? "typing" : "online";
+                    if (activity.trim().isEmpty()) activity = "online";
 
                     boolean showActivity = !activity.equals("offline") && !activity.equals("online") && !activity.isEmpty();
+                    isReceiverTyping = showActivity;
+
                     if (tvTypingIndicator != null) {
                         tvTypingIndicator.setVisibility(showActivity ? View.VISIBLE : View.GONE);
                         String text = "En train d'écrire...";
@@ -1029,14 +1038,18 @@ public class ChatActivity extends AppCompatActivity {
                         tvTypingIndicator.setText(text);
                     }
                     if (showActivity) {
+                        if (viewOnlineIndicator != null) viewOnlineIndicator.setVisibility(View.GONE);
+                        if (tvUserStatus != null) tvUserStatus.setVisibility(View.GONE);
                         startTypingAnimation();
                     } else {
+                        updatePresenceUI(lastKnownIsOnline, lastKnownLastSeen);
                         stopTypingAnimation();
                     }
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e("ChatActivity", "Lecture indicateur de saisie refusee", error.toException());
                 }
             };
             activityRef.addValueEventListener(activityListener);
@@ -1190,26 +1203,15 @@ public class ChatActivity extends AppCompatActivity {
      */
     private void setupCharacterCounter() {
         etMessage.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (conversationId <= 0 || sessionManager == null) return;
+                typingHandler.removeCallbacks(typingTimeout);
+                // Ecriture sur le MEME noeud que celui ecoute par l'autre utilisateur.
+                updateMyActivityStatus(s.length() > 0 ? "typing" : "online");
+                if (s.length() > 0) typingHandler.postDelayed(typingTimeout, 2500);
             }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                int length = s.length();
-                // Publication du statut de saisie vers Firebase Realtime Database
-                if (conversationId != -1 && sessionManager != null) {
-                    FirebaseDatabase.getInstance().getReference("conversations")
-                            .child(String.valueOf(conversationId))
-                            .child("typing")
-                            .child(String.valueOf(sessionManager.getUserId()))
-                            .setValue(length > 0);
-                }
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
+            @Override public void afterTextChanged(Editable s) {}
         });
     }
 
@@ -1232,7 +1234,7 @@ public class ChatActivity extends AppCompatActivity {
 
         td.teladoum.baobab.helpers.AnalyticsHelper.logChatUse(this, conversationId);
         if (!MessageRepository.isNetworkAvailable(this)) {
-            Toasty.warning(this, "Mode Hors-Ligne : Message enregistré localement !", Toasty.LENGTH_SHORT).show();
+            Toasty.warning(this, getString(R.string.offline_message_saved_toast), Toasty.LENGTH_SHORT).show();
         }
 
         if (chatViewModel != null) {
@@ -1242,6 +1244,8 @@ public class ChatActivity extends AppCompatActivity {
         }
 
         etMessage.setText("");
+        typingHandler.removeCallbacks(typingTimeout);
+        updateMyActivityStatus("online");
         cancelQuoteReply();
         hideKeyboard();
         loadMessages();
@@ -1268,6 +1272,8 @@ public class ChatActivity extends AppCompatActivity {
         }
 
         etMessage.setText("");
+        typingHandler.removeCallbacks(typingTimeout);
+        updateMyActivityStatus("online");
         cancelQuoteReply();
         hideKeyboard();
         loadMessages();
@@ -1945,10 +1951,12 @@ public class ChatActivity extends AppCompatActivity {
     private void loadMessages() {
         if (sessionManager == null || messageRepository == null) return;
 
-        // 1. Ne marquer comme lu en BDD que s'il y a des messages non lus
-        if (messageRepository.getUnreadCount(conversationId, sessionManager.getUserId()) > 0) {
-            messageRepository.markMessagesAsRead(conversationId, sessionManager.getUserId());
-        }
+        // 1. Marquer les messages comme lus et annuler la notification système
+        messageRepository.markMessagesAsRead(conversationId, sessionManager.getUserId());
+        try {
+            int notifId = Math.abs(("chat_" + conversationId).hashCode());
+            androidx.core.app.NotificationManagerCompat.from(this).cancel(notifId);
+        } catch (Exception ignored) {}
 
         // 2. Récupérer la liste des messages
         List<Message> newMessages = messageRepository.getMessages(conversationId);
@@ -2048,6 +2056,7 @@ public class ChatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         isChatVisible = true;
+        updateMyActivityStatus("online");
         ChatStateManager.enterChat(conversationId);
         ChatStateManager.setRotating(false);
         loadUserPresence();
@@ -2062,6 +2071,8 @@ public class ChatActivity extends AppCompatActivity {
             ChatStateManager.leaveChat();
         }
         isChatVisible = false;
+        typingHandler.removeCallbacks(typingTimeout);
+        if (!isChangingConfigurations()) updateMyActivityStatus("offline");
         super.onPause();
         if (!isChangingConfigurations()) {
             releaseActivePlayer();
@@ -2294,7 +2305,7 @@ public class ChatActivity extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, contactInfo);
-        startActivity(Intent.createChooser(intent, "Partager le contact via"));
+        startActivity(Intent.createChooser(intent, getString(R.string.share_contact_chooser)));
     }
 
     private void showDisappearingMessagesDialog() {
@@ -2302,13 +2313,13 @@ public class ChatActivity extends AppCompatActivity {
         android.content.SharedPreferences prefs = getSharedPreferences("ChatSettings", MODE_PRIVATE);
         int currentChoice = prefs.getInt("disappearing_" + conversationId, 0);
         new AlertDialog.Builder(this)
-                .setTitle("Messages éphémères")
+                .setTitle(R.string.chat_disappearing_messages_title)
                 .setSingleChoiceItems(options, currentChoice, (dialog, which) -> {
                     prefs.edit().putInt("disappearing_" + conversationId, which).apply();
                     dialog.dismiss();
-                    Toasty.info(this, "Messages éphémères : " + options[which], Toast.LENGTH_SHORT).show();
+                    Toasty.info(this, getString(R.string.chat_disappearing_toast_format, options[which]), Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Fermer", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
@@ -2316,62 +2327,62 @@ public class ChatActivity extends AppCompatActivity {
         android.content.SharedPreferences prefs = getSharedPreferences("ChatSettings", MODE_PRIVATE);
         boolean enabled = prefs.getBoolean("typing_indicator_" + conversationId, true);
         com.google.android.material.switchmaterial.SwitchMaterial switchTyping = new com.google.android.material.switchmaterial.SwitchMaterial(this);
-        switchTyping.setText("Afficher l'indicateur de saisie");
+        switchTyping.setText(R.string.chat_typing_indicator_switch);
         switchTyping.setChecked(enabled);
         switchTyping.setPadding(48, 32, 48, 16);
 
         new AlertDialog.Builder(this)
-                .setTitle("Indicateur de saisie")
+                .setTitle(R.string.chat_typing_indicator_title)
                 .setView(switchTyping)
-                .setPositiveButton("Enregistrer", (d, w) -> {
+                .setPositiveButton(R.string.btn_save, (d, w) -> {
                     prefs.edit().putBoolean("typing_indicator_" + conversationId, switchTyping.isChecked()).apply();
-                    Toasty.info(this, switchTyping.isChecked() ? "Indicateur de saisie activé" : "Indicateur de saisie désactivé", Toast.LENGTH_SHORT).show();
+                    Toasty.info(this, switchTyping.isChecked() ? getString(R.string.chat_typing_enabled_toast) : getString(R.string.chat_typing_disabled_toast), Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Annuler", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
     private void showEncryptionInfoDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("🔒 Chiffrement de bout en bout")
-                .setMessage("Les messages et les appels échangés dans cette discussion sont sécurisés avec un chiffrement de bout en bout. Personne en dehors de cette chat, pas même BaobabTD, ne peut les lire ou les écouter.")
-                .setPositiveButton("OK", null)
+                .setTitle(R.string.chat_encryption_title)
+                .setMessage(R.string.chat_encryption_msg)
+                .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
 
     private void showBlockUserDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("Bloquer " + (receiverName != null ? receiverName : "cet utilisateur") + " ?")
-                .setMessage("Vous ne recevrez plus de messages ni d'appels de sa part.")
-                .setPositiveButton("Bloquer", (d, w) -> {
-                    Toasty.success(this, "Utilisateur bloqué", Toast.LENGTH_SHORT).show();
+                .setTitle(getString(R.string.chat_block_user_title_format, receiverName != null ? receiverName : getString(R.string.chat_block_user_default)))
+                .setMessage(R.string.chat_block_user_msg)
+                .setPositiveButton(R.string.chat_action_block, (d, w) -> {
+                    Toasty.success(this, getString(R.string.chat_user_blocked_toast), Toast.LENGTH_SHORT).show();
                     finish();
                 })
-                .setNegativeButton("Annuler", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
     private void showRestrictUserDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("Restreindre cet utilisateur")
-                .setMessage("Restreindre limite la visibilité de son activité sans le bloquer directement.")
-                .setPositiveButton("Restreindre", (d, w) -> {
-                    Toasty.success(this, "Utilisateur restreint", Toast.LENGTH_SHORT).show();
+                .setTitle(R.string.chat_restrict_user_title)
+                .setMessage(R.string.chat_restrict_user_msg)
+                .setPositiveButton(R.string.chat_action_restrict, (d, w) -> {
+                    Toasty.success(this, getString(R.string.chat_user_restricted_toast), Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Annuler", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
     private void showReportUserDialog() {
         EditText input = new EditText(this);
-        input.setHint("Raison du signalement...");
+        input.setHint(R.string.chat_report_reason_hint);
         new AlertDialog.Builder(this)
-                .setTitle("Signaler la conversation")
+                .setTitle(R.string.chat_report_conversation_title)
                 .setView(input)
-                .setPositiveButton("Envoyer", (d, w) -> {
-                    Toasty.success(this, "Signalement envoyé aux administrateurs", Toast.LENGTH_SHORT).show();
+                .setPositiveButton(R.string.send, (d, w) -> {
+                    Toasty.success(this, getString(R.string.chat_report_success_toast), Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Annuler", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
@@ -2390,6 +2401,7 @@ public class ChatActivity extends AppCompatActivity {
             releaseActivePlayer();
         }
         super.onDestroy();
+        typingHandler.removeCallbacks(typingTimeout);
         stopTypingAnimation();
         if (activityRef != null && activityListener != null) {
             activityRef.removeEventListener(activityListener);

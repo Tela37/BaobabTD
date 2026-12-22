@@ -202,7 +202,7 @@ public class PublishMarketplaceActivity extends AppCompatActivity {
         editItemId = getIntent().getIntExtra("edit_item_id", -1);
         if (editItemId != -1) {
             if (getSupportActionBar() != null) {
-                getSupportActionBar().setTitle("Modifier l'annonce");
+                getSupportActionBar().setTitle(R.string.title_edit_ad);
             }
             if (etItemTitle != null) etItemTitle.setText(getIntent().getStringExtra("title"));
             double price = getIntent().getDoubleExtra("price", 0);

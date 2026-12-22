@@ -2,6 +2,7 @@ package td.teladoum.baobab.adapters;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,12 +15,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.imageview.ShapeableImageView;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 import td.teladoum.baobab.R;
 import td.teladoum.baobab.models.Comment;
@@ -27,6 +32,7 @@ import td.teladoum.baobab.models.CommentScreenItem;
 import td.teladoum.baobab.models.LoadMoreCommentsItem;
 import td.teladoum.baobab.models.LoadMoreRepliesItem;
 import td.teladoum.baobab.models.Post;
+import td.teladoum.baobab.utils.DateUtils;
 import td.teladoum.baobab.utils.ImageUtils;
 
 /**
@@ -39,10 +45,12 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
     private final List<CommentScreenItem> screenItems = new ArrayList<>();
     private final int currentUserId;
     private final OnCommentScreenListener listener;
+    private List<CommentScreenDiffCallback.Snapshot> previousSnapshots = new ArrayList<>();
 
     public interface OnCommentScreenListener {
         void onLikePost(Post post);
         void onSharePost(Post post);
+        void onCommentPost(Post post);
         void onReportPost(Post post);
         void onLikeComment(Comment comment);
         void onReactionClick(Comment comment, String reactionType);
@@ -62,16 +70,247 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
     }
 
     public void setPost(Post post) {
-        this.currentPost = post;
-        notifyDataSetChanged();
+
+        if (post == null) {
+            return;
+        }
+
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+
+            Post copy = new Post(post);
+
+            new android.os.Handler(
+                    Looper.getMainLooper()
+            ).post(() -> setPost(copy));
+
+            return;
+        }
+
+        currentPost = new Post(post);
+
+        List<CommentScreenItem> updatedItems =
+                copyItems(screenItems);
+
+        boolean found = false;
+
+        for (int i = 0; i < updatedItems.size(); i++) {
+
+            CommentScreenItem item = updatedItems.get(i);
+
+            if (item != null && item.isPostHeader()) {
+
+                updatedItems.set(
+                        i,
+                        new CommentScreenItem(
+                                CommentScreenItem.TYPE_POST_HEADER,
+                                new Post(currentPost),
+                                item.getLevel()
+                        )
+                );
+
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+
+            updatedItems.add(
+                    0,
+                    new CommentScreenItem(
+                            CommentScreenItem.TYPE_POST_HEADER,
+                            new Post(currentPost)
+                    )
+            );
+        }
+
+        updateItems(updatedItems);
+    }
+
+    private List<CommentScreenItem> copyItems(
+            List<CommentScreenItem> source) {
+
+        List<CommentScreenItem> copies = new ArrayList<>();
+
+        if (source == null) {
+            return copies;
+        }
+
+        for (CommentScreenItem item : source) {
+
+            if (item != null) {
+                copies.add(item.cloneItem());
+            }
+        }
+
+        return copies;
+    }
+
+    private List<CommentScreenItem> prepareItems(
+            List<CommentScreenItem> source) {
+
+        List<CommentScreenItem> result = new ArrayList<>();
+
+        if (source == null) {
+            return result;
+        }
+
+        Set<Long> usedIds = new HashSet<>();
+
+        int postId = currentPost != null
+                ? currentPost.getId()
+                : 0;
+
+        for (CommentScreenItem original : source) {
+
+            if (original == null) {
+                continue;
+            }
+
+            CommentScreenItem item = original.cloneItem();
+
+            long stableId =
+                    CommentScreenDiffCallback.getStableId(
+                            item.getType(),
+                            item.getData(),
+                            postId
+                    );
+
+            if (stableId == RecyclerView.NO_ID) {
+                continue;
+            }
+
+            if (!usedIds.add(stableId)) {
+                continue;
+            }
+
+            result.add(item);
+        }
+
+        return result;
+    }
+
+
+
+    private void synchronizePostHeader(
+            List<CommentScreenItem> items) {
+
+        if (items == null || currentPost == null) {
+            return;
+        }
+
+        for (int i = 0; i < items.size(); i++) {
+
+            CommentScreenItem item = items.get(i);
+
+            if (item == null || !item.isPostHeader()) {
+                continue;
+            }
+
+            items.set(
+                    i,
+                    new CommentScreenItem(
+                            CommentScreenItem.TYPE_POST_HEADER,
+                            new Post(currentPost),
+                            item.getLevel()
+                    )
+            );
+
+            return;
+        }
     }
 
     public void updateItems(List<CommentScreenItem> newItems) {
-        this.screenItems.clear();
-        if (newItems != null) {
-            this.screenItems.addAll(newItems);
+
+        // RecyclerView doit être modifié sur le thread principal.
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            // Capturer un etat stable avant le passage au thread UI.
+            final List<CommentScreenItem> pendingItems = copyItems(newItems);
+            new android.os.Handler(
+                    Looper.getMainLooper()
+            ).post(() -> updateItems(pendingItems));
+            return;
         }
-        notifyDataSetChanged();
+
+        // 1. Préparer la nouvelle liste :
+        // copies indépendantes + identifiants uniques.
+        List<CommentScreenItem> preparedItems =
+                prepareItems(newItems);
+
+        synchronizePostHeader(preparedItems);
+
+        // 2. Utiliser la même liste pour les instantanés.
+        int postId = currentPost != null
+                ? currentPost.getId()
+                : 0;
+
+        List<CommentScreenDiffCallback.Snapshot> newSnapshots =
+                CommentScreenDiffCallback.capture(
+                        preparedItems,
+                        postId
+                );
+
+        if (preparedItems.size() != newSnapshots.size()) {
+
+            android.util.Log.e(
+                    "CommentScreenAdapter",
+                    "Incohérence DiffUtil : "
+                            + preparedItems.size()
+                            + " éléments contre "
+                            + newSnapshots.size()
+                            + " instantanés"
+            );
+
+            return;
+        }
+
+        // 3. Calculer les différences.
+        DiffUtil.DiffResult diffResult =
+                DiffUtil.calculateDiff(
+                        new CommentScreenDiffCallback(
+                                previousSnapshots,
+                                newSnapshots
+                        ),
+                        false
+                );
+
+        // 4. Remplacer les éléments affichés.
+        screenItems.clear();
+        screenItems.addAll(preparedItems);
+
+        // 5. Conserver les instantanés correspondants.
+        previousSnapshots = newSnapshots;
+
+        // 6. Appliquer les changements ciblés.
+        diffResult.dispatchUpdatesTo(this);
+    }
+
+    @Override
+    public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
+        if (holder instanceof CommentViewHolder) {
+            CommentViewHolder h = (CommentViewHolder) holder;
+            ImageUtils.clearImage(h.imgCommentAuthorAvatar);
+            ImageUtils.clearImage(h.imgCommentImage);
+            h.imgCommentImage.setOnClickListener(null);
+            h.imgCommentAuthorAvatar.setOnClickListener(null);
+            h.tvCommentAuthorName.setOnClickListener(null);
+            if (h.tvLikeComment != null) {
+                h.tvLikeComment.setOnClickListener(null);
+                h.tvLikeComment.setOnLongClickListener(null);
+            }
+            if (h.reply_sous_comment != null) h.reply_sous_comment.setOnClickListener(null);
+            if (h.tvReportComment != null) h.tvReportComment.setOnClickListener(null);
+        } else if (holder instanceof PostHeaderViewHolder) {
+            PostHeaderViewHolder h = (PostHeaderViewHolder) holder;
+            ImageUtils.clearImage(h.imgPostAuthorAvatar);
+            ImageUtils.clearImage(h.imgPostImage);
+            for (int i = 0; i < h.layoutMultiImagesContainer.getChildCount(); i++) {
+                View child = h.layoutMultiImagesContainer.getChildAt(i);
+                if (child instanceof ImageView) ImageUtils.clearImage((ImageView) child);
+            }
+            h.layoutMultiImagesContainer.removeAllViews();
+        }
+        super.onViewRecycled(holder);
     }
 
     @Override
@@ -89,13 +328,28 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     @Override
     public long getItemId(int position) {
-        CommentScreenItem item = screenItems.get(position);
-        if (item.isPostHeader() && item.getData() instanceof Post) {
-            return ((Post) item.getData()).getId();
-        } else if ((item.isComment() || item.isReply() || item.isDeletedComment()) && item.getData() instanceof Comment) {
-            return ((Comment) item.getData()).getId();
+
+        if (position < 0 || position >= screenItems.size()) {
+            return RecyclerView.NO_ID;
         }
-        return position;
+
+        CommentScreenItem item = screenItems.get(position);
+
+        if (item == null) {
+            return RecyclerView.NO_ID;
+        }
+
+        int postId = currentPost != null
+                ? currentPost.getId()
+                : 0;
+
+        // Utiliser exactement le même calcul
+        // que CommentScreenDiffCallback.
+        return CommentScreenDiffCallback.getStableId(
+                item.getType(),
+                item.getData(),
+                postId
+        );
     }
 
     @NonNull
@@ -175,7 +429,7 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
         private final ImageView imgPostAuthorAvatar, imgPostImage;
         private final TextView tvPostAuthorName, tvPostTime, tvPostContent;
         private final TextView tvLikesCount, tvCommentsCount, tvSharesCount;
-        private final TextView btnLikePost, btnCommentCount, btnSharePost;
+        private final com.google.android.material.button.MaterialButton btnLikePost, btnCommentCount, btnSharePost;
         private final HorizontalScrollView scrollMultiImages;
         private final LinearLayout layoutMultiImagesContainer;
 
@@ -229,6 +483,12 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
                 });
             }
 
+            if (btnCommentCount != null) {
+                btnCommentCount.setOnClickListener(v -> {
+                    if (listener != null) listener.onCommentPost(post);
+                });
+            }
+
             if (btnSharePost != null) {
                 btnSharePost.setOnClickListener(v -> {
                     if (listener != null) listener.onSharePost(post);
@@ -238,20 +498,18 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
 
         private void updateLikeState(Post post, PostHeaderViewHolder holder) {
             String reaction = post.getUserReactionType();
-            Context ctx = holder.itemView.getContext();
+            int greenColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.colorPrimary);
+            int grayColor = ContextCompat.getColor(holder.itemView.getContext(), R.color.color_757575);
 
-            if ("LOVE".equalsIgnoreCase(reaction)) {
-                holder.btnLikePost.setText("❤️ J'adore");
-                holder.btnLikePost.setTextColor(Color.RED);
-            } else if ("HAHA".equalsIgnoreCase(reaction)) {
-                holder.btnLikePost.setText("😆 Haha");
-                holder.btnLikePost.setTextColor(ContextCompat.getColor(ctx, R.color.color_orange_reaction));
-            } else if (post.isLikedByCurrentUser()) {
-                holder.btnLikePost.setText("👍 J'aime");
-                holder.btnLikePost.setTextColor(ContextCompat.getColor(ctx, R.color.color_green_action));
+            holder.btnLikePost.setText("");
+            if (post.isLikedByCurrentUser() || "LIKE".equalsIgnoreCase(reaction)) {
+                holder.btnLikePost.setIconResource(R.drawable.bao_like_rempli);
+                holder.btnLikePost.setIconTint(android.content.res.ColorStateList.valueOf(greenColor));
+                holder.btnLikePost.setContentDescription("Annuler J'aime");
             } else {
-                holder.btnLikePost.setText("🤍 J'aime");
-                holder.btnLikePost.setTextColor(Color.GRAY);
+                holder.btnLikePost.setIconResource(R.drawable.bao_like_vide);
+                holder.btnLikePost.setIconTint(android.content.res.ColorStateList.valueOf(grayColor));
+                holder.btnLikePost.setContentDescription("J'aime");
             }
 
             holder.tvLikesCount.setText(post.getLikesCount() + " J'aime");
@@ -260,6 +518,14 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
         private void bindImages(Post post, PostHeaderViewHolder holder, OnCommentScreenListener listener) {
             List<String> images = post.getImageList();
             Context ctx = holder.itemView.getContext();
+            ImageUtils.clearImage(holder.imgPostImage);
+            holder.imgPostImage.setOnClickListener(null);
+            for (int j = 0; j < holder.layoutMultiImagesContainer.getChildCount(); j++) {
+                View old = holder.layoutMultiImagesContainer.getChildAt(j);
+                if (old instanceof ImageView) ImageUtils.clearImage((ImageView) old);
+            }
+            holder.layoutMultiImagesContainer.removeAllViews();
+            holder.scrollMultiImages.setVisibility(View.GONE);
 
             if (images == null || images.isEmpty()) {
                 holder.imgPostImage.setVisibility(View.GONE);
@@ -278,8 +544,6 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             if (images.size() > 1) {
                 holder.scrollMultiImages.setVisibility(View.VISIBLE);
-                holder.layoutMultiImagesContainer.removeAllViews();
-
                 for (int i = 0; i < images.size(); i++) {
                     final int index = i;
                     ImageView thumbnail = new ImageView(ctx);
@@ -313,7 +577,10 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
         private final ShapeableImageView imgCommentAuthorAvatar;
         private final TextView tvCommentAuthorName, tvCommentContent, tvCommentTime, tvReplyTarget;
         private final ImageView imgCommentImage;
-        private final TextView tvLikeComment, tvCommentLikesCount, reply_sous_comment, tvReportComment;
+        private final com.google.android.material.button.MaterialButton tvLikeComment;
+        private final TextView tvCommentLikesCount;
+        private final com.google.android.material.button.MaterialButton reply_sous_comment;
+        private final com.google.android.material.button.MaterialButton tvReportComment;
 
         public CommentViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -332,8 +599,37 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
         public void bind(Comment comment, int currentUserId, boolean isDeleted, int level, OnCommentScreenListener listener) {
             if (comment == null) return;
             Context ctx = itemView.getContext();
-
-            int displayLevel = Math.min(level, 5);
+            // Chaque liaison invalide les demandes d'images precedentes.
+            ImageUtils.clearImage(imgCommentAuthorAvatar);
+            ImageUtils.clearImage(imgCommentImage);
+            imgCommentImage.setOnClickListener(null);
+            imgCommentAuthorAvatar.setOnClickListener(null);
+            tvCommentAuthorName.setOnClickListener(null);
+            imgCommentAuthorAvatar.setBackground(null);
+            imgCommentAuthorAvatar.setPadding(0, 0, 0, 0);
+            if (tvCommentTime != null) {
+                tvCommentTime.setText(DateUtils.formatRelativeDate(comment.getCreatedAt(), ctx));
+            }
+            tvCommentLikesCount.setVisibility(View.GONE);
+            if (tvLikeComment != null) {
+                tvLikeComment.setVisibility(View.GONE);
+                tvLikeComment.setOnClickListener(null);
+                tvLikeComment.setOnLongClickListener(null);
+            }
+            if (reply_sous_comment != null) {
+                reply_sous_comment.setVisibility(View.GONE);
+                reply_sous_comment.setOnClickListener(null);
+            }
+            if (tvReportComment != null) {
+                tvReportComment.setVisibility(View.GONE);
+                tvReportComment.setOnClickListener(null);
+            }
+            imgCommentImage.setVisibility(View.GONE);
+            int effectiveLevel = comment.getDepth() > 0 ? comment.getDepth() : level;
+            int displayLevel = Math.max(
+                    0,
+                    Math.min(effectiveLevel, 2)
+            );
             int marginStart = (int) (displayLevel * 20 * ctx.getResources().getDisplayMetrics().density);
             ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) itemView.getLayoutParams();
             if (params == null) {
@@ -362,6 +658,7 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
                 if (tvReportComment != null) tvReportComment.setVisibility(View.GONE);
                 if (tvLikeComment != null) tvLikeComment.setVisibility(View.GONE);
                 imgCommentImage.setVisibility(View.GONE);
+                tvCommentLikesCount.setVisibility(View.GONE);
                 return;
             }
 
@@ -380,12 +677,8 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
                 imgCommentAuthorAvatar.setPadding(0, 0, 0, 0);
             }
 
-            java.util.List<String> emojis = td.teladoum.baobab.repositories.CommentRepository.getReactionEmojisForComment(comment.getId());
-            StringBuilder emojiBuilder = new StringBuilder();
-            for (String e : emojis) {
-                emojiBuilder.append(e);
-            }
-            tvCommentLikesCount.setText(emojiBuilder.toString() + " " + comment.getLikesCount());
+            tvCommentLikesCount.setVisibility(View.VISIBLE);
+            tvCommentLikesCount.setText(comment.getLikesCount() + " J'aime");
 
             if (comment.getImagePath() != null && !comment.getImagePath().trim().isEmpty() && !comment.getImagePath().equalsIgnoreCase("null")) {
                 imgCommentImage.setVisibility(View.VISIBLE);
@@ -403,53 +696,18 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             if (tvLikeComment != null) {
                 tvLikeComment.setVisibility(View.VISIBLE);
+                tvLikeComment.setText("");
+                int greenColor = ContextCompat.getColor(ctx, R.color.colorPrimary);
+                int grayColor = ContextCompat.getColor(ctx, R.color.color_757575);
 
-                String reaction = comment.getUserReactionType();
-                StringBuilder btnText = new StringBuilder();
-                for (String e : emojis) {
-                    btnText.append(e).append(" ");
-                }
-
-                if ("LOVE".equalsIgnoreCase(reaction) || "❤️".equals(reaction)) {
-                    if (!emojis.contains("❤️")) btnText.append("❤️ ");
-                    btnText.append("J'adore");
-                    tvLikeComment.setText(btnText.toString().trim());
-                    tvLikeComment.setTextColor(Color.RED);
-                } else if ("HAHA".equalsIgnoreCase(reaction) || "😄".equals(reaction) || "😆".equals(reaction)) {
-                    if (!emojis.contains("😄")) btnText.append("😄 ");
-                    btnText.append("Haha");
-                    tvLikeComment.setText(btnText.toString().trim());
-                    tvLikeComment.setTextColor(ContextCompat.getColor(ctx, R.color.color_orange_reaction));
-                } else if ("WOW".equalsIgnoreCase(reaction) || "😮".equals(reaction)) {
-                    if (!emojis.contains("😮")) btnText.append("😮 ");
-                    tvLikeComment.setText(btnText.toString().trim());
-                    tvLikeComment.setTextColor(ContextCompat.getColor(ctx, R.color.text_color_bleu));
-                } else if ("SAD".equalsIgnoreCase(reaction) || "😢".equals(reaction)) {
-                    if (!emojis.contains("😢")) btnText.append("😢 ");
-                    tvLikeComment.setText(btnText.toString().trim());
-                    tvLikeComment.setTextColor(ContextCompat.getColor(ctx, R.color.color_purple_reaction));
-                } else if ("ANGRY".equalsIgnoreCase(reaction) || "😡".equals(reaction)) {
-                    if (!emojis.contains("😡")) btnText.append("😡 ");
-                    tvLikeComment.setText(btnText.toString().trim());
-                    tvLikeComment.setTextColor(Color.RED);
-                } else if ("CARE".equalsIgnoreCase(reaction) || "🥰".equals(reaction)) {
-                    if (!emojis.contains("🥰")) btnText.append("🥰 ");
-                    tvLikeComment.setText(btnText.toString().trim());
-                    tvLikeComment.setTextColor(Color.RED);
-                } else if ("LIKE".equalsIgnoreCase(reaction) || "👍".equals(reaction) || comment.isLikedByCurrentUser()) {
-                    if (!emojis.contains("👍")) emojis.add(0, "👍");
-                    StringBuilder sb = new StringBuilder();
-                    for (String e : emojis) sb.append(e).append(" ");
-                    sb.append("J'aime");
-                    tvLikeComment.setText(sb.toString().trim());
-                    tvLikeComment.setTextColor(ContextCompat.getColor(ctx, R.color.text_color_bleu));
+                if (comment.isLikedByCurrentUser() || "LIKE".equalsIgnoreCase(comment.getUserReactionType())) {
+                    tvLikeComment.setIconResource(R.drawable.bao_like_rempli);
+                    tvLikeComment.setIconTint(android.content.res.ColorStateList.valueOf(greenColor));
+                    tvLikeComment.setContentDescription("Annuler J'aime");
                 } else {
-                    if (!emojis.contains("👍")) emojis.add(0, "👍");
-                    StringBuilder sb = new StringBuilder();
-                    for (String e : emojis) sb.append(e).append(" ");
-                    sb.append("J'aime");
-                    tvLikeComment.setText(sb.toString().trim());
-                    tvLikeComment.setTextColor(Color.GRAY);
+                    tvLikeComment.setIconResource(R.drawable.bao_like_vide);
+                    tvLikeComment.setIconTint(android.content.res.ColorStateList.valueOf(grayColor));
+                    tvLikeComment.setContentDescription("J'aime");
                 }
 
                 tvLikeComment.setOnClickListener(v -> {

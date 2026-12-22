@@ -108,9 +108,6 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         etRegisterEmail = findViewById(R.id.etRegisterEmail);
-        if (etRegisterEmail != null) {
-            etRegisterEmail.setHint(getString(R.string.hint_email_or_phone));
-        }
         etPassword = findViewById(R.id.etPassword);
         etConfirmPassword = findViewById(R.id.etConfirmPassword);
         tvPasswordStrength = findViewById(R.id.tvPasswordStrength);

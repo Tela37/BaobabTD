@@ -157,9 +157,6 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         etLoginEmail = findViewById(R.id.etLoginEmail);
-        if (etLoginEmail != null) {
-            etLoginEmail.setHint(getString(R.string.hint_email_or_phone));
-        }
         phoneLayout = findViewById(R.id.phone_layout);
         etLoginEmail.addTextChangedListener(new android.text.TextWatcher() {
             @Override

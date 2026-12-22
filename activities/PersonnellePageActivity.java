@@ -41,6 +41,7 @@ import es.dmoral.toasty.Toasty;
 import td.teladoum.baobab.R;
 import td.teladoum.baobab.adapters.PostAdapter;
 import td.teladoum.baobab.adapters.UserPhotosAdapter;
+import td.teladoum.baobab.adapters.UserVideosAdapter;
 import td.teladoum.baobab.helpers.DialogUtils;
 import td.teladoum.baobab.models.Post;
 import td.teladoum.baobab.models.User;
@@ -65,7 +66,8 @@ public class PersonnellePageActivity extends AppCompatActivity {
     private TextView tvStatPostsCount, tvStatFriendsCount, tvStatStoriesCount, tvStatPhotosCount;
     private TextView tvPersonalLocation, tvPersonalProfession, tvPersonalEmail, tvPersonalPhone;
     private TextView tvPersonalQuoiDeNeuf;
-    private TextView tabAll, tabReels, tabPhotos, tabEvents;
+    private TextView tabAll, tabPhotos, tabEvents;
+    private View tabReels;
     private LinearLayout layoutFeaturedHighlights;
     private RecyclerView rvPersonalPosts;
     private NestedScrollView scrollPagePersonnelle;
@@ -311,6 +313,7 @@ public class PersonnellePageActivity extends AppCompatActivity {
                 personalPostsList.addAll(posts);
                 postAdapter.notifyDataSetChanged();
                 updateStatsUI();
+                loadUserReelsSection();
             }
         });
 
@@ -500,7 +503,7 @@ public class PersonnellePageActivity extends AppCompatActivity {
             tabPhotos.setOnClickListener(v -> showUserPhotosDialog());
         }
         if (tabReels != null) {
-            tabReels.setOnClickListener(v -> Toasty.info(PersonnellePageActivity.this, getString(R.string.profile_reels_info), Toast.LENGTH_SHORT).show());
+            tabReels.setOnClickListener(v -> showUserVideosDialog());
         }
         if (tabEvents != null) {
             tabEvents.setOnClickListener(v -> Toasty.info(PersonnellePageActivity.this, getString(R.string.profile_events_info), Toast.LENGTH_SHORT).show());
@@ -862,6 +865,87 @@ public class PersonnellePageActivity extends AppCompatActivity {
 
         ibCloseUserPhotos.setOnClickListener(v -> DialogUtils.safeDismiss(dialog));
         dialog.show();
+    }
+
+    private void showUserVideosDialog() {
+        List<UserVideosAdapter.VideoItem> videoItems = new ArrayList<>();
+
+        for (Post post : personalPostsList) {
+            if (post.getVideoPath() != null && !post.getVideoPath().trim().isEmpty()) {
+                videoItems.add(new UserVideosAdapter.VideoItem(post.getVideoPath(), getString(R.string.video_prefix) + (post.getCreatedAt() != null ? post.getCreatedAt() : "")));
+            }
+        }
+
+        if (videoItems.isEmpty()) {
+            Toasty.info(this, "Aucune vidéo publiée", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_user_photos, null);
+        RecyclerView rvUserPhotos = dialogView.findViewById(R.id.rvUserPhotos);
+        ImageButton ibCloseUserPhotos = dialogView.findViewById(R.id.ibCloseUserPhotos);
+
+        rvUserPhotos.setLayoutManager(new GridLayoutManager(this, 3));
+        UserVideosAdapter adapter = new UserVideosAdapter(videoItems, item -> showVideoPlayerDialog(item.getVideoPath()));
+        rvUserPhotos.setAdapter(adapter);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        ibCloseUserPhotos.setOnClickListener(v -> DialogUtils.safeDismiss(dialog));
+        dialog.show();
+    }
+
+    private void showVideoPlayerDialog(String videoPath) {
+        if (videoPath == null || videoPath.trim().isEmpty()) return;
+        Intent intent = new Intent(this, VideoPlayerActivity.class);
+        intent.putExtra("video_url", videoPath);
+        intent.putExtra("video_title", getString(R.string.video_title_default));
+        startActivity(intent);
+    }
+
+    private void loadUserReelsSection() {
+        LinearLayout layoutReelsContainer = findViewById(R.id.layoutReelsContainer);
+        View cardReelsSection = findViewById(R.id.tabReels);
+        if (layoutReelsContainer == null) return;
+
+        layoutReelsContainer.removeAllViews();
+        List<Post> videoPosts = new ArrayList<>();
+        for (Post post : personalPostsList) {
+            if (post.getVideoPath() != null && !post.getVideoPath().trim().isEmpty()) {
+                videoPosts.add(post);
+            }
+        }
+
+        if (videoPosts.isEmpty()) {
+            if (cardReelsSection != null) cardReelsSection.setVisibility(View.GONE);
+            return;
+        }
+
+        if (cardReelsSection != null) cardReelsSection.setVisibility(View.VISIBLE);
+
+        for (Post post : videoPosts) {
+            View reelCard = LayoutInflater.from(this).inflate(R.layout.item_photo, layoutReelsContainer, false);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dpToPx(110), dpToPx(170));
+            params.setMargins(0, 0, dpToPx(8), 0);
+            reelCard.setLayoutParams(params);
+
+            ImageView imgPhoto = reelCard.findViewById(R.id.imgItemPhoto);
+            TextView tvLabel = reelCard.findViewById(R.id.tvPhotoLabel);
+
+            if (tvLabel != null) {
+                tvLabel.setText("Reel");
+            }
+            td.teladoum.baobab.utils.ImageUtils.loadVideoThumbnail(this, post.getVideoPath(), imgPhoto);
+
+            reelCard.setOnClickListener(v -> showVideoPlayerDialog(post.getVideoPath()));
+            layoutReelsContainer.addView(reelCard);
+        }
+    }
+
+    private int dpToPx(float dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
     }
 
     /**

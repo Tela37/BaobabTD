@@ -53,11 +53,18 @@ public class FirebaseHelper {
         firestore = FirebaseFirestore.getInstance();
         realtimeDb = FirebaseDatabase.getInstance();
         try {
-            // Active la mise en cache locale pour Realtime Database (fonctionnement hors-ligne)
+            // La persistance doit normalement etre configuree avant toute utilisation RTDB.
             realtimeDb.setPersistenceEnabled(true);
+        } catch (Exception error) {
+            android.util.Log.w("FirebaseHelper",
+                    "Persistance RTDB non activee (peut deja etre configuree)", error);
+        }
+        try {
             realtimeDb.getReference("conversations").keepSynced(true);
             realtimeDb.getReference("messages").keepSynced(true);
-        } catch (Exception ignored) {}
+        } catch (Exception error) {
+            android.util.Log.e("FirebaseHelper", "Echec de keepSynced", error);
+        }
     }
 
     /**
@@ -418,8 +425,8 @@ public class FirebaseHelper {
                 reactionType == null
                         || reactionType.trim().isEmpty()
                         || "UNLIKE".equalsIgnoreCase(
-                                reactionType
-                        );
+                        reactionType
+                );
 
         Task<Void> task;
 
@@ -452,10 +459,29 @@ public class FirebaseHelper {
             return;
         }
 
+        String firebaseUid = null;
+        try {
+            UserRepository userRepo = new UserRepository();
+            User u = userRepo.getUserById(userId);
+            if (u != null && u.getFirebaseUid() != null && !u.getFirebaseUid().isEmpty()) {
+                firebaseUid = u.getFirebaseUid();
+            }
+        } catch (Exception ignored) {}
+        if (firebaseUid == null || firebaseUid.isEmpty()) {
+            try {
+                if (auth.getCurrentUser() != null) {
+                    firebaseUid = auth.getCurrentUser().getUid();
+                }
+            } catch (Exception ignored) {}
+        }
+        if (firebaseUid == null || firebaseUid.isEmpty()) {
+            firebaseUid = String.valueOf(userId);
+        }
+
         DatabaseReference ref =
                 realtimeDb.getReference("post_reactions")
                         .child(String.valueOf(postId))
-                        .child(String.valueOf(userId));
+                        .child(firebaseUid);
 
         boolean remove =
                 reactionType == null
@@ -486,14 +512,29 @@ public class FirebaseHelper {
         });
     }
 
+    /** Ecriture asynchrone avec resultat exploitable (succes/erreur serveur). */
+    public Task<Void> sendMessageToRealtimeDb(int conversationId, Message msg) {
+        if (conversationId <= 0 || msg == null || msg.getId() <= 0
+                || msg.getConversationId() != conversationId || msg.getSenderId() <= 0) {
+            return Tasks.forException(new IllegalArgumentException("Message ou conversation invalide"));
+        }
+        try {
+            return realtimeDb.getReference("messages")
+                    .child(String.valueOf(conversationId))
+                    .child(String.valueOf(msg.getId()))
+                    .setValue(msg);
+        } catch (Exception e) {
+            return Tasks.forException(e);
+        }
+    }
+
+    /** Compatibilite : les autres appelants peuvent garder l'ancienne signature. */
     public void syncMessageToRealtimeDb(int conversationId, Message msg) {
-        if (msg == null) return;
-        realtimeDb.getReference("messages").child(String.valueOf(conversationId)).child(String.valueOf(msg.getId())).setValue(msg)
-                .addOnCompleteListener(task -> {
-                    if (!task.isSuccessful() && task.getException() != null) {
-                        android.util.Log.e("FirebaseHelper", "Message sync failed: " + task.getException().getMessage());
-                    }
-                });
+        sendMessageToRealtimeDb(conversationId, msg)
+                .addOnFailureListener(error -> android.util.Log.e(
+                        "FirebaseHelper", "Echec ecriture message "
+                                + (msg != null ? msg.getId() : "null")
+                                + " conversation " + conversationId, error));
     }
 
     public void syncConversationToRealtimeDb(int convId, int user1Id, int user2Id) {
@@ -610,12 +651,54 @@ public class FirebaseHelper {
         syncCommentToRealtimeDb(postId, finalImageIndex, commentObj);
     }
 
-    public void syncCommentLikeToRealtimeDb(int commentId, int currentUserId) {
-        realtimeDb.getReference("comment_likes").child(String.valueOf(commentId)).child(String.valueOf(currentUserId)).setValue(true);
+    /**
+     * N'ecrit que le compteur partage, sans publier les champs personnels
+     * likedByCurrentUser et userReactionType du commentaire.
+     * Cette ecriture doit etre securisee cote regles, et idealement remplacee
+     * par une transaction serveur si plusieurs utilisateurs reagissent ensemble.
+     */
+    public void syncCommentLikesCountToRealtimeDb(
+            int postId, int imageIndex, int commentId, int likesCount) {
+        if (postId <= 0 || commentId <= 0) return;
+        int finalImageIndex = Math.max(0, imageIndex);
+        realtimeDb.getReference("post_comments")
+                .child(String.valueOf(postId))
+                .child(String.valueOf(finalImageIndex))
+                .child(String.valueOf(commentId))
+                .child("likesCount")
+                .setValue(Math.max(0, likesCount))
+                .addOnFailureListener(error -> android.util.Log.e(
+                        "FirebaseHelper", "Echec de synchronisation compteur commentaire", error));
     }
 
+    /**
+     * Ancienne API de compatibilite. Ne cree plus d'etat parallele dans
+     * comment_likes : comment_reactions est la source unique des reactions.
+     * Pour retirer un J'aime, appeler syncCommentReactionToRealtimeDb(..., "UNLIKE").
+     */
+    @Deprecated
+    public void syncCommentLikeToRealtimeDb(int commentId, int currentUserId) {
+        syncCommentReactionToRealtimeDb(commentId, currentUserId, "LIKE");
+    }
+
+    /**
+     * Stocke UNE reaction par couple (commentaire, utilisateur).
+     * L'annulation efface la reaction au lieu de conserver un marqueur UNLIKE.
+     * La synchronisation du compteur partage doit etre traitee separement.
+     */
     public void syncCommentReactionToRealtimeDb(int commentId, int userId, String reactionType) {
-        realtimeDb.getReference("comment_reactions").child(String.valueOf(commentId)).child(String.valueOf(userId)).setValue(reactionType);
+        if (commentId <= 0 || userId <= 0) {
+            android.util.Log.w("FirebaseHelper", "Identifiants reaction commentaire invalides");
+            return;
+        }
+        DatabaseReference ref = realtimeDb.getReference("comment_reactions")
+                .child(String.valueOf(commentId))
+                .child(String.valueOf(userId));
+        boolean remove = reactionType == null || reactionType.trim().isEmpty()
+                || "UNLIKE".equalsIgnoreCase(reactionType);
+        Task<Void> task = remove ? ref.removeValue() : ref.setValue(reactionType);
+        task.addOnFailureListener(error -> android.util.Log.e(
+                "FirebaseHelper", "Echec de synchronisation reaction commentaire", error));
     }
 
     public void syncStoryToRealtimeDb(Story story) {
@@ -759,9 +842,84 @@ public class FirebaseHelper {
                 });
     }
 
+    /**
+     * Ancienne signature conservee pour les appels existants du repository.
+     * La reussite/erreur est journalisee par saveNotificationToRealtimeDb.
+     */
     public void syncNotificationToRealtimeDb(AppNotification notif) {
-        if (notif == null) return;
-        realtimeDb.getReference("notifications").child(String.valueOf(notif.getRecipientId())).child(String.valueOf(notif.getId())).setValue(notif);
+        saveNotificationToRealtimeDb(notif);
+    }
+
+    /**
+     * Version avec callback facultatif, sans modifier le chemin historique des notifications.
+     */
+    public void syncNotificationToRealtimeDb(
+            AppNotification notif, OnCompleteListener<Void> listener) {
+        Task<Void> task = saveNotificationToRealtimeDb(notif);
+        if (listener != null) task.addOnCompleteListener(listener);
+    }
+
+    /**
+     * Chemin commun a NotificationRepository :
+     * notifications/{recipientId}/{notificationId}
+     *
+     * Retourne un Task pour permettre au code appelant d'attendre le resultat.
+     */
+    public Task<Void> saveNotificationToRealtimeDb(AppNotification notif) {
+        if (notif == null) {
+            IllegalArgumentException error = new IllegalArgumentException(
+                    "Notification nulle");
+            android.util.Log.e("FirebaseHelper", "Notification non envoyee", error);
+            return Tasks.forException(error);
+        }
+        if (notif.getRecipientId() <= 0 || notif.getId() <= 0
+                || notif.getSenderId() <= 0) {
+            IllegalArgumentException error = new IllegalArgumentException(
+                    "Identifiants de notification invalides");
+            android.util.Log.e("FirebaseHelper", "Notification non envoyee", error);
+            return Tasks.forException(error);
+        }
+
+        String recipientFirebaseUid = notif.getRecipientFirebaseUid();
+        if (recipientFirebaseUid == null || recipientFirebaseUid.isEmpty()) {
+            try {
+                User u = new UserRepository().getUserById(notif.getRecipientId());
+                if (u != null && u.getFirebaseUid() != null && !u.getFirebaseUid().isEmpty()) {
+                    recipientFirebaseUid = u.getFirebaseUid();
+                }
+            } catch (Exception ignored) {}
+        }
+        if (recipientFirebaseUid == null || recipientFirebaseUid.isEmpty()) {
+            try {
+                if (auth.getCurrentUser() != null) {
+                    recipientFirebaseUid = auth.getCurrentUser().getUid();
+                }
+            } catch (Exception ignored) {}
+        }
+        if (recipientFirebaseUid == null || recipientFirebaseUid.isEmpty()) {
+            recipientFirebaseUid = String.valueOf(notif.getRecipientId());
+        }
+
+        String notificationKey = String.valueOf(notif.getId());
+        DatabaseReference ref = realtimeDb.getReference("notifications")
+                .child(recipientFirebaseUid)
+                .child(notificationKey);
+        try {
+            return ref.setValue(notif).addOnCompleteListener(task -> {
+                if (task.isSuccessful()) {
+                    android.util.Log.d("FirebaseHelper",
+                            "Notification synchronisee : " + ref.toString());
+                } else {
+                    android.util.Log.e("FirebaseHelper",
+                            "Echec de synchronisation notification : " + ref.toString(),
+                            task.getException());
+                }
+            });
+        } catch (Exception error) {
+            android.util.Log.e("FirebaseHelper",
+                    "Erreur pendant l'ecriture de la notification", error);
+            return Tasks.forException(error);
+        }
     }
 
     public void syncFriendRequestToRealtimeDb(int senderId, int receiverId, Object item) {

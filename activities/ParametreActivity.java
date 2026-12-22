@@ -29,6 +29,14 @@ import com.canhub.cropper.CropImageContract;
 import com.canhub.cropper.CropImageContractOptions;
 import com.canhub.cropper.CropImageOptions;
 import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.EmailAuthProvider;
+import com.google.firebase.auth.PhoneAuthOptions;
+import com.google.firebase.auth.PhoneAuthProvider;
+import com.google.firebase.auth.PhoneAuthCredential;
+import com.google.firebase.FirebaseException;
+import java.util.concurrent.TimeUnit;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -450,9 +458,9 @@ public class ParametreActivity extends AppCompatActivity {
 
         String[] docTypes = getResources().getStringArray(R.array.param_doc_types);
         android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<>(
-            context,
-            android.R.layout.simple_spinner_item,
-            docTypes
+                context,
+                android.R.layout.simple_spinner_item,
+                docTypes
         );
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         if (spinnerDocType != null) spinnerDocType.setAdapter(adapter);
@@ -853,13 +861,213 @@ public class ParametreActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+    // L'identite Firebase doit correspondre au compte Baobab TD en session.
+    private boolean isAccountOwner(FirebaseUser user, int userId) {
+        if (user == null || userId <= 0 || sessionManager.getUserId() != userId) return false;
+        User profile = userRepository.getUserById(userId);
+        return profile != null && profile.getFirebaseUid() != null
+                && user.getUid().equals(profile.getFirebaseUid());
+    }
+
     private void showDeleteAccountConfirmationDialog() {
+        FirebaseUser firebaseUser = FirebaseAuth.getInstance().getCurrentUser();
+        final int userId = currentUserId;
+        if (!isAccountOwner(firebaseUser, userId)) {
+            Toasty.error(this, "Session non vérifiée. Reconnectez-vous.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        boolean phoneProvider = false;
+        boolean passwordProvider = false;
+        for (com.google.firebase.auth.UserInfo info : firebaseUser.getProviderData()) {
+            if (PhoneAuthProvider.PROVIDER_ID.equals(info.getProviderId())) phoneProvider = true;
+            if (EmailAuthProvider.PROVIDER_ID.equals(info.getProviderId())) passwordProvider = true;
+        }
+        // Pour les comptes téléphone, verifier par le numero Firebase authentifie,
+        // jamais avec un numero saisi librement ou seulement present dans la session locale.
+        if (phoneProvider) {
+            String phone = firebaseUser.getPhoneNumber();
+            if (phone == null || phone.isEmpty() || !phone.startsWith("+")) {
+                Toasty.error(this, "Numéro Firebase introuvable pour ce compte.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            new AlertDialog.Builder(this)
+                    .setTitle("Confirmation par SMS")
+                    .setMessage("Un code sera envoyé au numéro enregistré sur votre compte : "
+                            + phone + ". Confirmez pour poursuivre.")
+                    .setPositiveButton("Envoyer le SMS", (dialog, which) ->
+                            startDeleteAccountSmsVerification(firebaseUser, userId, phone))
+                    .setNegativeButton(getString(R.string.param_cancel), null)
+                    .show();
+            return;
+        }
+        if (passwordProvider && firebaseUser.getEmail() != null) {
+            showDeletePasswordPrompt(firebaseUser, userId);
+        } else {
+            Toasty.warning(this, "Ce type de connexion nécessite une nouvelle authentification "
+                    + "adaptée à son fournisseur.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showDeletePasswordPrompt(FirebaseUser user, int userId) {
+        EditText password = new EditText(this);
+        password.setHint("Mot de passe actuel");
+        password.setSingleLine(true);
+        password.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setPadding(padding, padding / 2, padding, 0);
+        box.addView(password);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Vérifier votre identité")
+                .setMessage("Saisissez le mot de passe du compte avant la suppression.")
+                .setView(box)
+                .setPositiveButton("Vérifier", null)
+                .setNegativeButton(getString(R.string.param_cancel), null)
+                .create();
+        dialog.setOnShowListener(ignored -> {
+            Button confirm = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            confirm.setOnClickListener(v -> {
+                String value = password.getText().toString();
+                if (value.isEmpty()) { password.setError("Mot de passe obligatoire"); return; }
+                confirm.setEnabled(false);
+                user.reauthenticate(EmailAuthProvider.getCredential(user.getEmail(), value))
+                        .addOnCompleteListener(this, result -> {
+                            password.setText("");
+                            confirm.setEnabled(true);
+                            if (!result.isSuccessful()) {
+                                password.setError("Mot de passe incorrect ou vérification impossible");
+                                return;
+                            }
+                            if (!isStillSameAccount(user, userId)) return;
+                            dialog.dismiss();
+                            confirmScheduledAccountDeletion(user.getUid(), userId);
+                        });
+            });
+        });
+        dialog.show();
+    }
+
+    private void startDeleteAccountSmsVerification(FirebaseUser user, int userId,
+                                                   String phone) {
+        if (!isStillSameAccount(user, userId)) return;
+        final boolean[] verified = {false};
+        PhoneAuthProvider.OnVerificationStateChangedCallbacks callbacks =
+                new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+                    @Override
+                    public void onVerificationCompleted(@NonNull PhoneAuthCredential credential) {
+                        verifyDeletionPhoneCredential(user, userId, credential, verified);
+                    }
+                    @Override
+                    public void onVerificationFailed(@NonNull FirebaseException error) {
+                        Toasty.error(ParametreActivity.this,
+                                "Échec de la vérification SMS. Réessayez.", Toast.LENGTH_LONG).show();
+                    }
+                    @Override
+                    public void onCodeSent(@NonNull String verificationId,
+                                           @NonNull PhoneAuthProvider.ForceResendingToken token) {
+                        showDeleteSmsCodeDialog(user, userId, verificationId, verified);
+                    }
+                };
+        try {
+            PhoneAuthOptions options = PhoneAuthOptions.newBuilder(FirebaseAuth.getInstance())
+                    .setPhoneNumber(phone)
+                    .setTimeout(60L, TimeUnit.SECONDS)
+                    .setActivity(this)
+                    .setCallbacks(callbacks)
+                    .build();
+            PhoneAuthProvider.verifyPhoneNumber(options);
+        } catch (Exception exception) {
+            Toasty.error(this, "Impossible de lancer l'envoi du SMS.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showDeleteSmsCodeDialog(FirebaseUser user, int userId,
+                                         String verificationId, boolean[] verified) {
+        if (verified[0] || !isStillSameAccount(user, userId)) return;
+        EditText codeField = new EditText(this);
+        codeField.setHint("Code reçu par SMS");
+        codeField.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        codeField.setSingleLine(true);
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setPadding(padding, padding / 2, padding, 0);
+        box.addView(codeField);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Vérifier le code SMS")
+                .setMessage("Saisissez le code envoyé par Firebase au numéro de votre compte.")
+                .setView(box)
+                .setPositiveButton("Vérifier", null)
+                .setNegativeButton(getString(R.string.param_cancel), null)
+                .create();
+        dialog.setOnShowListener(ignored -> {
+            Button confirm = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            confirm.setOnClickListener(v -> {
+                String code = codeField.getText().toString().trim();
+                if (code.length() < 4 || code.length() > 8) {
+                    codeField.setError("Code SMS invalide");
+                    return;
+                }
+                confirm.setEnabled(false);
+                PhoneAuthCredential credential = PhoneAuthProvider.getCredential(verificationId, code);
+                // Reauthentifier le compte courant, NE PAS signInWithCredential.
+                verifyDeletionPhoneCredential(user, userId, credential, verified, () -> {
+                    confirm.setEnabled(true);
+                    if (verified[0]) dialog.dismiss();
+                    else codeField.setError("Code incorrect ou expiré");
+                    codeField.setText("");
+                });
+            });
+        });
+        dialog.show();
+    }
+
+    private void verifyDeletionPhoneCredential(FirebaseUser user, int userId,
+                                               PhoneAuthCredential credential, boolean[] verified) {
+        verifyDeletionPhoneCredential(user, userId, credential, verified, null);
+    }
+
+    private void verifyDeletionPhoneCredential(FirebaseUser user, int userId,
+                                               PhoneAuthCredential credential, boolean[] verified,
+                                               Runnable afterVerification) {
+        if (verified[0] || !isStillSameAccount(user, userId)) return;
+        user.reauthenticate(credential).addOnCompleteListener(this, task -> {
+            if (task.isSuccessful() && !verified[0] && isStillSameAccount(user, userId)) {
+                verified[0] = true;
+                confirmScheduledAccountDeletion(user.getUid(), userId);
+            } else if (!task.isSuccessful()) {
+                Toasty.error(this, "Code SMS incorrect ou vérification échouée.",
+                        Toast.LENGTH_SHORT).show();
+            }
+            if (afterVerification != null) afterVerification.run();
+        });
+    }
+
+    private boolean isStillSameAccount(FirebaseUser original, int userId) {
+        FirebaseUser active = FirebaseAuth.getInstance().getCurrentUser();
+        return original != null && active != null
+                && original.getUid().equals(active.getUid()) && isAccountOwner(active, userId);
+    }
+
+    private void confirmScheduledAccountDeletion(String verifiedUid, int verifiedUserId) {
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.param_delete_account_title))
-                .setMessage(getString(R.string.param_delete_account_message) + "\n\n⚠️ " + getString(R.string.param_delete_account_grace_period_warning))
+                .setMessage(getString(R.string.param_delete_account_message)
+                        + "\n\n⚠️ " + getString(R.string.param_delete_account_grace_period_warning))
                 .setPositiveButton(getString(R.string.param_delete), (dialog, which) -> {
-                    userRepository.scheduleAccountDeletion(currentUserId);
+                    FirebaseUser active = FirebaseAuth.getInstance().getCurrentUser();
+                    if (active == null || !verifiedUid.equals(active.getUid())
+                            || !isAccountOwner(active, verifiedUserId)) {
+                        Toasty.error(this, "La session a changé. Réessayez.", Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    // Conservation du délai de grâce du UserRepository existant.
+                    userRepository.scheduleAccountDeletion(verifiedUserId);
                     sessionManager.logout();
+                    FirebaseAuth.getInstance().signOut();
                     Intent intent = new Intent(this, LoginActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);

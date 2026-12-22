@@ -347,7 +347,8 @@ public class StudyReplyAdapter extends ListAdapter<StudyReply, StudyReplyAdapter
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView imgCommentAuthorAvatar, imgCommentImage;
-        TextView tvCommentAuthorName, tvCommentContent, tvCommentTime, tvReplyComment, tvLikeComment, tvCommentLikesCount, tvReportComment;
+        TextView tvCommentAuthorName, tvCommentContent, tvCommentTime, tvCommentLikesCount;
+        com.google.android.material.button.MaterialButton tvReplyComment, tvLikeComment, tvReportComment;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);

@@ -159,7 +159,9 @@ public class MarketplaceAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             tvCityBadge.setText(item.getCity());
             tvSellerInfo.setText(itemView.getContext().getString(R.string.adapter_marketplace_seller_format, item.getSellerName()));
 
-            loadImage(itemView, item.getImagePath(), imgPhoto);
+            List<String> images = item.getImageList();
+            String mainImage = !images.isEmpty() ? images.get(0) : item.getImagePath();
+            loadImage(itemView, mainImage, imgPhoto);
             itemView.setOnClickListener(v -> { if (listener != null) listener.onItemClick(item); });
         }
     }

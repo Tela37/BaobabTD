@@ -1,13 +1,14 @@
 package td.teladoum.baobab.adapters;
 
 import android.content.Context;
-import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -16,14 +17,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import td.teladoum.baobab.R;
-import td.teladoum.baobab.adapters.diff.NotificationDiffCallback;
+import td.teladoum.baobab.data.repository.RepositoryCallback;
 import td.teladoum.baobab.models.AppNotification;
+import td.teladoum.baobab.repositories.NotificationRepository;
 import td.teladoum.baobab.utils.ImageUtils;
 
 /**
- * Adaptateur RecyclerView pour l'affichage de la liste des notifications avec en-têtes de section et pied de page.
+ * Liste des notifications avec sections Nouveau / Aujourd'hui, menu et pagination.
+ * Compatible avec le constructeur utilise dans NotificationActivity.
  */
 public class NotificationAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -33,21 +37,25 @@ public class NotificationAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         public static final int TYPE_FOOTER = 2;
 
         private final int type;
-        private String headerTitle;
-        private AppNotification notification;
+        private final String headerTitle;
+        private final AppNotification notification;
 
-        public NotificationDisplayItem(String headerTitle) {
-            this.type = TYPE_HEADER;
-            this.headerTitle = headerTitle;
+        public NotificationDisplayItem(String title) {
+            type = TYPE_HEADER;
+            headerTitle = title;
+            notification = null;
         }
 
         public NotificationDisplayItem(AppNotification notification) {
-            this.type = TYPE_NOTIFICATION;
+            type = TYPE_NOTIFICATION;
+            headerTitle = null;
             this.notification = notification;
         }
 
         public NotificationDisplayItem(int footerType) {
-            this.type = TYPE_FOOTER;
+            type = TYPE_FOOTER;
+            headerTitle = null;
+            notification = null;
         }
 
         public int getType() { return type; }
@@ -55,77 +63,116 @@ public class NotificationAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         public AppNotification getNotification() { return notification; }
     }
 
-    private final Context context;
-    private final List<NotificationDisplayItem> displayItems = new ArrayList<>();
-    private final OnNotificationClickListener listener;
-    private final Runnable onPreviousClickListener;
-
     public interface OnNotificationClickListener {
         void onNotificationClick(AppNotification notification);
     }
 
-    public NotificationAdapter(Context context, List<AppNotification> rawNotifications, OnNotificationClickListener listener, Runnable onPreviousClickListener) {
+    private final Context context;
+    private final NotificationRepository notificationRepository;
+    private final OnNotificationClickListener listener;
+    private final Runnable onPreviousClickListener;
+    private final List<AppNotification> sourceNotifications = new ArrayList<>();
+    private final List<NotificationDisplayItem> displayItems = new ArrayList<>();
+
+    public NotificationAdapter(Context context, List<AppNotification> notifications,
+                               OnNotificationClickListener listener,
+                               Runnable onPreviousClickListener) {
         this.context = context;
         this.listener = listener;
         this.onPreviousClickListener = onPreviousClickListener;
-        updateData(rawNotifications);
+        this.notificationRepository = new NotificationRepository(context);
+        updateData(notifications);
     }
 
-    /**
-     * Met à jour et groupe les notifications par date (Nouveau, Aujourd'hui, etc.)
-     * avec insertion d'en-têtes et de boutons de pagination.
-     */
-    public void updateData(List<AppNotification> rawNotifications) {
-        List<NotificationDisplayItem> newDisplayItems = new ArrayList<>();
-        if (rawNotifications != null && !rawNotifications.isEmpty()) {
-            List<AppNotification> unreadList = new ArrayList<>();
-            List<AppNotification> todayList = new ArrayList<>();
+    public void updateData(List<AppNotification> notifications) {
+        // Copie de la source : l'Activity peut reutiliser et modifier sa propre liste.
+        sourceNotifications.clear();
+        if (notifications != null) sourceNotifications.addAll(notifications);
 
-            for (AppNotification notif : rawNotifications) {
-                if (notif != null) {
-                    if (!notif.isRead()) {
-                        unreadList.add(notif);
-                    } else {
-                        todayList.add(notif);
-                    }
-                }
-            }
+        List<NotificationDisplayItem> updated = new ArrayList<>();
+        List<AppNotification> unread = new ArrayList<>();
+        List<AppNotification> read = new ArrayList<>();
 
-            if (!unreadList.isEmpty()) {
-                String newText = context != null ? context.getString(R.string.notification_new) : "Nouveau";
-                newDisplayItems.add(new NotificationDisplayItem(newText));
-                for (AppNotification n : unreadList) {
-                    newDisplayItems.add(new NotificationDisplayItem(n));
-                }
-            }
-
-            if (!todayList.isEmpty()) {
-                String todayText = context != null ? context.getString(R.string.notification_today) : "Aujourd'hui";
-                newDisplayItems.add(new NotificationDisplayItem(todayText));
-                for (AppNotification n : todayList) {
-                    newDisplayItems.add(new NotificationDisplayItem(n));
-                }
-            }
-
-            // Footer
-            newDisplayItems.add(new NotificationDisplayItem(NotificationDisplayItem.TYPE_FOOTER));
+        for (AppNotification notification : sourceNotifications) {
+            if (notification == null) continue;
+            // Les anciennes lignes conservent un instantane des valeurs : DiffUtil
+            // peut alors detecter correctement le changement isRead.
+            if (notification.isRead()) read.add(copyOf(notification));
+            else unread.add(copyOf(notification));
         }
 
-        DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(
-                new NotificationDiffCallback(
-                        new ArrayList<>(displayItems),
-                        newDisplayItems
-                )
-        );
+        if (!unread.isEmpty()) {
+            updated.add(new NotificationDisplayItem(context.getString(R.string.notification_new)));
+            for (AppNotification notification : unread) {
+                updated.add(new NotificationDisplayItem(notification));
+            }
+        }
+        if (!read.isEmpty()) {
+            updated.add(new NotificationDisplayItem(context.getString(R.string.notification_today)));
+            for (AppNotification notification : read) {
+                updated.add(new NotificationDisplayItem(notification));
+            }
+        }
+        if (!unread.isEmpty() || !read.isEmpty()) {
+            updated.add(new NotificationDisplayItem(NotificationDisplayItem.TYPE_FOOTER));
+        }
 
+        final List<NotificationDisplayItem> previous = new ArrayList<>(displayItems);
+        DiffUtil.DiffResult diff = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override public int getOldListSize() { return previous.size(); }
+            @Override public int getNewListSize() { return updated.size(); }
+
+            @Override public boolean areItemsTheSame(int oldPosition, int newPosition) {
+                NotificationDisplayItem a = previous.get(oldPosition);
+                NotificationDisplayItem b = updated.get(newPosition);
+                if (a.getType() != b.getType()) return false;
+                if (a.getType() == NotificationDisplayItem.TYPE_NOTIFICATION) {
+                    AppNotification x = a.getNotification();
+                    AppNotification y = b.getNotification();
+                    return x != null && y != null && x.getId() == y.getId()
+                            && x.getRecipientId() == y.getRecipientId();
+                }
+                if (a.getType() == NotificationDisplayItem.TYPE_HEADER) {
+                    return Objects.equals(a.getHeaderTitle(), b.getHeaderTitle());
+                }
+                return true;
+            }
+
+            @Override public boolean areContentsTheSame(int oldPosition, int newPosition) {
+                NotificationDisplayItem a = previous.get(oldPosition);
+                NotificationDisplayItem b = updated.get(newPosition);
+                if (a.getType() != b.getType()) return false;
+                if (a.getType() != NotificationDisplayItem.TYPE_NOTIFICATION) {
+                    return Objects.equals(a.getHeaderTitle(), b.getHeaderTitle());
+                }
+                AppNotification x = a.getNotification();
+                AppNotification y = b.getNotification();
+                return x != null && y != null
+                        && x.isRead() == y.isRead()
+                        && Objects.equals(x.getMessage(), y.getMessage())
+                        && Objects.equals(x.getCreatedAt(), y.getCreatedAt())
+                        && Objects.equals(x.getSenderName(), y.getSenderName())
+                        && Objects.equals(x.getSenderAvatar(), y.getSenderAvatar())
+                        && Objects.equals(x.getType(), y.getType())
+                        && Objects.equals(x.getTargetType(), y.getTargetType())
+                        && x.getTargetId() == y.getTargetId();
+            }
+        });
         displayItems.clear();
-        displayItems.addAll(newDisplayItems);
-        diffResult.dispatchUpdatesTo(this);
+        displayItems.addAll(updated);
+        diff.dispatchUpdatesTo(this);
     }
 
-    /**
-     * Détermine le type de vue (en-tête, notification, pied de page).
-     */
+    private static AppNotification copyOf(AppNotification n) {
+        AppNotification copy = new AppNotification(n.getId(), n.getRecipientId(),
+                n.getSenderId(), n.getSenderName(), n.getSenderAvatar(), n.getType(),
+                n.getTargetType(), n.getTargetId(), n.getMessage(), n.isRead(),
+                n.getCreatedAt());
+        copy.setSenderFirebaseUid(n.getSenderFirebaseUid());
+        copy.setRecipientFirebaseUid(n.getRecipientFirebaseUid());
+        return copy;
+    }
+
     @Override
     public int getItemViewType(int position) {
         return displayItems.get(position).getType();
@@ -136,112 +183,86 @@ public class NotificationAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
         if (viewType == NotificationDisplayItem.TYPE_HEADER) {
-            View view = inflater.inflate(R.layout.item_notification_header, parent, false);
-            return new HeaderViewHolder(view);
-        } else if (viewType == NotificationDisplayItem.TYPE_FOOTER) {
-            View view = inflater.inflate(R.layout.item_notification_footer, parent, false);
-            return new FooterViewHolder(view);
-        } else {
-            View view = inflater.inflate(R.layout.item_notification, parent, false);
-            return new NotificationViewHolder(view);
+            return new HeaderViewHolder(inflater.inflate(
+                    R.layout.item_notification_header, parent, false));
         }
+        if (viewType == NotificationDisplayItem.TYPE_FOOTER) {
+            return new FooterViewHolder(inflater.inflate(
+                    R.layout.item_notification_footer, parent, false));
+        }
+        return new NotificationViewHolder(inflater.inflate(
+                R.layout.item_notification, parent, false));
     }
 
-    @Override
-    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, @NonNull List<Object> payloads) {
-        if (payloads.isEmpty()) {
-            onBindViewHolder(holder, position);
-            return;
-        }
-
-        Object payload = payloads.get(0);
-        if (!(payload instanceof Bundle)) {
-            onBindViewHolder(holder, position);
-            return;
-        }
-
-        Bundle bundle = (Bundle) payload;
-        NotificationDisplayItem item = displayItems.get(position);
-
-        if (holder instanceof NotificationViewHolder && item.getNotification() != null) {
-            AppNotification notification = item.getNotification();
-            NotificationViewHolder nHolder = (NotificationViewHolder) holder;
-            Context ctx = nHolder.itemView.getContext();
-            if (bundle.containsKey(NotificationDiffCallback.PAYLOAD_READ)) {
-                if (notification.isRead()) {
-                    nHolder.layoutRoot.setBackgroundColor(ContextCompat.getColor(ctx, R.color.white));
-                } else {
-                    nHolder.layoutRoot.setBackgroundColor(ContextCompat.getColor(ctx, R.color.unread_notification_bg));
-                }
-            }
-        }
-    }
-
-    /**
-     * Lie les données de la notification ou de l'en-tête à la vue correspondante.
-     */
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        NotificationDisplayItem item = displayItems.get(position);
-
+        NotificationDisplayItem row = displayItems.get(position);
         if (holder instanceof HeaderViewHolder) {
-            ((HeaderViewHolder) holder).tvHeader.setText(item.getHeaderTitle());
-        } else if (holder instanceof NotificationViewHolder) {
-            AppNotification notification = item.getNotification();
-            NotificationViewHolder nHolder = (NotificationViewHolder) holder;
-
-            if (notification != null) {
-                nHolder.tvMessage.setText(notification.getMessage());
-                nHolder.tvTime.setText(notification.getCreatedAt());
-
-                Context ctx = nHolder.itemView.getContext();
-                if (!notification.isRead()) {
-                    nHolder.layoutRoot.setBackgroundColor(ContextCompat.getColor(ctx, R.color.unread_notification_bg)); // Light blue tint for new/unread
-                } else {
-                    nHolder.layoutRoot.setBackgroundColor(ContextCompat.getColor(ctx, R.color.white)); // White for read
-                }
-
-                ImageUtils.loadProfileImage(nHolder.itemView.getContext(), notification.getSenderAvatar(), nHolder.imgAvatar);
-
-                nHolder.itemView.setOnClickListener(v -> {
-                    if (listener != null) {
-                        listener.onNotificationClick(notification);
-                    }
-                });
-
-                nHolder.imgMenu.setOnClickListener(v -> {
-                    android.widget.PopupMenu popup = new android.widget.PopupMenu(v.getContext(), v);
-                    popup.getMenu().add("Marquer comme lu");
-                    popup.getMenu().add("Supprimer");
-                    popup.setOnMenuItemClickListener(menuItem -> {
-                        if (menuItem.getTitle().equals("Marquer comme lu")) {
-                            notification.setRead(true);
-                            notifyItemChanged(position);
-                        }
-                        return true;
-                    });
-                    popup.show();
-                });
-            }
-        } else if (holder instanceof FooterViewHolder) {
-            ((FooterViewHolder) holder).btnPrevious.setOnClickListener(v -> {
-                if (onPreviousClickListener != null) {
-                    onPreviousClickListener.run();
-                }
-            });
+            ((HeaderViewHolder) holder).tvHeader.setText(row.getHeaderTitle());
+            return;
         }
+        if (holder instanceof FooterViewHolder) {
+            ((FooterViewHolder) holder).btnPrevious.setOnClickListener(v -> {
+                if (onPreviousClickListener != null) onPreviousClickListener.run();
+            });
+            return;
+        }
+        if (!(holder instanceof NotificationViewHolder)) return;
+        NotificationViewHolder viewHolder = (NotificationViewHolder) holder;
+        AppNotification notification = row.getNotification();
+        if (notification == null) return;
+
+        viewHolder.tvMessage.setText(notification.getMessage() == null
+                ? "" : notification.getMessage());
+        viewHolder.tvTime.setText(notification.getCreatedAt() == null
+                ? "" : notification.getCreatedAt());
+        viewHolder.layoutRoot.setBackgroundColor(ContextCompat.getColor(context,
+                notification.isRead() ? R.color.white : R.color.unread_notification_bg));
+        ImageUtils.loadProfileImage(context, notification.getSenderAvatar(), viewHolder.imgAvatar);
+
+        viewHolder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onNotificationClick(notification);
+        });
+        viewHolder.imgMenu.setOnClickListener(v -> showMenu(v, notification));
     }
 
-    /**
-     * Retourne le nombre total d'éléments affichés dans l'adaptateur.
-     */
+    private void showMenu(View anchor, AppNotification notification) {
+        PopupMenu popup = new PopupMenu(anchor.getContext(), anchor);
+        if (!notification.isRead()) {
+            popup.getMenu().add("Marquer comme lu");
+        }
+        // La suppression n'est pas exposee tant qu'un delete Firebase complet
+        // n'existe pas dans NotificationRepository.
+        popup.setOnMenuItemClickListener(item -> {
+            if (!context.getString(R.string.adapter_notification_mark_as_read).contentEquals(item.getTitle())) return false;
+            notificationRepository.markAsRead(notification.getId(),
+                    new RepositoryCallback<Boolean>() {
+                        @Override public void onSuccess(Boolean result) {
+                            for (AppNotification item : sourceNotifications) {
+                                if (item != null && item.getId() == notification.getId()
+                                        && item.getRecipientId() == notification.getRecipientId()) {
+                                    item.setRead(true);
+                                }
+                            }
+                            updateData(new ArrayList<>(sourceNotifications));
+                        }
+                        @Override public void onError(String message, Exception error) {
+                            Toast.makeText(context, message != null ? message
+                                    : context.getString(R.string.adapter_notification_mark_read_error), Toast.LENGTH_SHORT).show();
+                        }
+                    });
+            return true;
+        });
+        if (popup.getMenu().size() > 0) popup.show();
+    }
+
     @Override
     public int getItemCount() {
         return displayItems.size();
     }
 
     public static class HeaderViewHolder extends RecyclerView.ViewHolder {
-        TextView tvHeader;
+        final TextView tvHeader;
         public HeaderViewHolder(@NonNull View itemView) {
             super(itemView);
             tvHeader = itemView.findViewById(R.id.tvSectionHeader);
@@ -249,11 +270,11 @@ public class NotificationAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     }
 
     public static class NotificationViewHolder extends RecyclerView.ViewHolder {
-        View layoutRoot;
-        ImageView imgAvatar;
-        TextView tvMessage;
-        TextView tvTime;
-        ImageView imgMenu;
+        final View layoutRoot;
+        final ImageView imgAvatar;
+        final TextView tvMessage;
+        final TextView tvTime;
+        final ImageView imgMenu;
 
         public NotificationViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -266,7 +287,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     }
 
     public static class FooterViewHolder extends RecyclerView.ViewHolder {
-        Button btnPrevious;
+        final Button btnPrevious;
         public FooterViewHolder(@NonNull View itemView) {
             super(itemView);
             btnPrevious = itemView.findViewById(R.id.btnViewPreviousNotifications);

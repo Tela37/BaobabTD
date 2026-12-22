@@ -377,11 +377,11 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         TextView tvCommentAuthorName;
         TextView tvCommentContent;
         TextView tvCommentTime;
-        TextView tvLikeComment;
+        com.google.android.material.button.MaterialButton tvLikeComment;
         TextView tvCommentLikesCount;
-        TextView tvReplyComment;
-        TextView replySousComment;
-        TextView tvReportComment;
+        com.google.android.material.button.MaterialButton tvReplyComment;
+        com.google.android.material.button.MaterialButton replySousComment;
+        com.google.android.material.button.MaterialButton tvReportComment;
         TextView tvCommentReportCount;
 
         public CommentViewHolder(@NonNull View itemView) {

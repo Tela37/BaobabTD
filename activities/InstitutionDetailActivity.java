@@ -5,6 +5,11 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.content.SharedPreferences;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.appbar.AppBarLayout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -56,7 +61,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-       // androidx.activity.EdgeToEdge.enable(this);
+        // androidx.activity.EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         WindowUtils.setupEdgeToEdge(this);
         setContentView(R.layout.activity_institution_detail);
@@ -69,6 +74,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
             return;
         }
 
+        configureSystemInsets();
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -83,7 +89,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
         TabLayout tabLayout = findViewById(R.id.tabLayout);
         RecyclerView rvContent = findViewById(R.id.rvDetailContent);
         FloatingActionButton fabAdd = findViewById(R.id.fabAddContent);
-        td.teladoum.baobab.utils.WindowUtils.makeViewMovable(fabAdd);
+        configureDraggableFab(fabAdd);
 
         tvName.setText(institution.getName());
         tvTypeCity.setText((institution.getType() != null ? institution.getType() : getString(R.string.institution_type_default)) + " • " + (institution.getCity() != null ? institution.getCity() : ""));
@@ -116,46 +122,6 @@ public class InstitutionDetailActivity extends AppCompatActivity {
             intent.putExtra("institutionId", institution.getId());
             intent.putExtra("defaultTab", currentTab);
             startActivity(intent);
-        });
-
-        fabAdd.setOnTouchListener(new View.OnTouchListener() {
-            private float startX, startY;
-            private float initialTranslationX, initialTranslationY;
-            private boolean isDragging = false;
-            private long downTime;
-
-            @Override
-            public boolean onTouch(View view, MotionEvent event) {
-                switch (event.getAction()) {
-                    case MotionEvent.ACTION_DOWN:
-                        startX = event.getRawX();
-                        startY = event.getRawY();
-                        initialTranslationX = view.getTranslationX();
-                        initialTranslationY = view.getTranslationY();
-                        isDragging = false;
-                        downTime = System.currentTimeMillis();
-                        return true;
-
-                    case MotionEvent.ACTION_MOVE:
-                        float dx = event.getRawX() - startX;
-                        float dy = event.getRawY() - startY;
-
-                        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
-                            isDragging = true;
-                        }
-
-                        view.setTranslationX(initialTranslationX + dx);
-                        view.setTranslationY(initialTranslationY + dy);
-                        return true;
-
-                    case MotionEvent.ACTION_UP:
-                        if (!isDragging && (System.currentTimeMillis() - downTime < 200)) {
-                            view.performClick();
-                        }
-                        return true;
-                }
-                return false;
-            }
         });
 
         Button btnEditInstitution = findViewById(R.id.btnEditInstitution);
@@ -235,26 +201,129 @@ public class InstitutionDetailActivity extends AppCompatActivity {
         int userId = sm.getUserId();
         if (tab == 0) {
             List<InstitutionNews> newsList = viewModel.getNews(institution.getId());
-            rvContent.setAdapter(new NewsAdapter(newsList, userId));
+            rvContent.setAdapter(new NewsAdapter(newsList, userId, isInstitutionAdmin()));
         } else if (tab == 1) {
             List<InstitutionResult> resultsList = viewModel.getResults(institution.getId());
-            rvContent.setAdapter(new ResultsAdapter(resultsList));
+            rvContent.setAdapter(new ResultsAdapter(resultsList, institution.getId(), isInstitutionAdmin()));
         } else if (tab == 2) {
             List<InstitutionEvent> eventsList = viewModel.getEvents(institution.getId());
-            rvContent.setAdapter(new EventsAdapter(eventsList));
+            rvContent.setAdapter(new EventsAdapter(eventsList, institution.getId(), isInstitutionAdmin()));
         }
     }
 
 
 
+    /** Utiliser une autorisation applicative explicite pour les actions de gestion. */
+    private boolean isInstitutionAdmin() {
+        int uid = new SessionManager(this).getUserId();
+        if (uid <= 0) return false;
+        UserRepository repo = new UserRepository(this);
+        User user = repo.getUserById(uid);
+        return user != null && (user.isAdmin() || repo.isSuperAdmin(uid));
+    }
+
+    /** Appliquer les insets sans couper le titre sous la barre d'etat. */
+    private void configureSystemInsets() {
+        View root = findViewById(R.id.institutionDetailRoot);
+        AppBarLayout appBar = findViewById(R.id.institutionDetailAppBar);
+        if (root == null || appBar == null) return;
+        final int originalTop = appBar.getPaddingTop();
+        final int originalBottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            androidx.core.graphics.Insets bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars());
+            appBar.setPadding(appBar.getPaddingLeft(), originalTop + bars.top,
+                    appBar.getPaddingRight(), appBar.getPaddingBottom());
+            root.setPadding(root.getPaddingLeft(), root.getPaddingTop(),
+                    root.getPaddingRight(), originalBottom + bars.bottom);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    /** Glisser/deposer le bouton, sans perdre le clic normal. */
+    private void configureDraggableFab(@NonNull FloatingActionButton fab) {
+        SharedPreferences prefs = getSharedPreferences("institution_fab_position", MODE_PRIVATE);
+        final String keyX = "x_" + getResources().getConfiguration().orientation;
+        final String keyY = "y_" + getResources().getConfiguration().orientation;
+        fab.post(() -> {
+            fab.setTranslationX(prefs.getFloat(keyX, 0f));
+            fab.setTranslationY(prefs.getFloat(keyY, 0f));
+            clampFab(fab);
+        });
+        fab.setOnTouchListener(new View.OnTouchListener() {
+            float startRawX, startRawY, initialX, initialY;
+            boolean dragging;
+            final int slop = ViewConfiguration.get(fab.getContext()).getScaledTouchSlop();
+            @Override public boolean onTouch(View view, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        startRawX = event.getRawX();
+                        startRawY = event.getRawY();
+                        initialX = view.getTranslationX();
+                        initialY = view.getTranslationY();
+                        dragging = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = event.getRawX() - startRawX;
+                        float dy = event.getRawY() - startRawY;
+                        if (!dragging && Math.hypot(dx, dy) > slop) dragging = true;
+                        if (dragging) {
+                            view.setTranslationX(initialX + dx);
+                            view.setTranslationY(initialY + dy);
+                            clampFab(view);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (dragging) {
+                            clampFab(view);
+                            prefs.edit().putFloat(keyX, view.getTranslationX())
+                                    .putFloat(keyY, view.getTranslationY()).apply();
+                        } else {
+                            view.performClick();
+                        }
+                        return true;
+                    case MotionEvent.ACTION_CANCEL:
+                        clampFab(view);
+                        return true;
+                    default: return false;
+                }
+            }
+        });
+    }
+
+    private void clampFab(@NonNull View fab) {
+        if (!(fab.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) fab.getParent();
+        if (parent.getWidth() == 0 || parent.getHeight() == 0) return;
+        float margin = 8f * getResources().getDisplayMetrics().density;
+        float left = fab.getLeft();
+        float top = fab.getTop();
+        float minX = margin - left;
+        float maxX = parent.getWidth() - margin - fab.getWidth() - left;
+        float minY = margin - top;
+        float maxY = parent.getHeight() - margin - fab.getHeight() - top;
+        fab.setTranslationX(Math.max(minX, Math.min(fab.getTranslationX(), maxX)));
+        fab.setTranslationY(Math.max(minY, Math.min(fab.getTranslationY(), maxY)));
+    }
+
+    /** Date de creation de la publication, independante de la date de l'evenement. */
+    private static String formatPublicationDate(long timestamp) {
+        if (timestamp <= 0L) return "Date de publication indisponible";
+        return "Publié le " + new SimpleDateFormat("dd/MM/yyyy 'à' HH:mm", Locale.FRANCE)
+                .format(new Date(timestamp));
+    }
+
     // Adapters
     private static class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.VH> {
         private final List<InstitutionNews> list;
         private final int currentUserId;
+        private final boolean canManage;
 
-        NewsAdapter(List<InstitutionNews> list, int currentUserId) {
+        NewsAdapter(List<InstitutionNews> list, int currentUserId, boolean canManage) {
             this.list = list;
             this.currentUserId = currentUserId;
+            this.canManage = canManage;
         }
 
         @NonNull @Override
@@ -266,7 +335,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
             InstitutionNews item = list.get(pos);
             h.title.setText(item.getTitle());
             h.content.setText(item.getContent());
-            h.date.setText(item.getTimestamp() > 0 ? new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date(item.getTimestamp())) : "");
+            h.date.setText(formatPublicationDate(item.getTimestamp()));
 
             DatabaseReference likesRef = FirebaseDatabase.getInstance().getReference("institution_news_likes").child(item.getId());
             DatabaseReference commentsRef = FirebaseDatabase.getInstance().getReference("institution_news_comments").child(item.getId());
@@ -279,6 +348,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
                     boolean likedByMe = currentUserId > 0 && snapshot.child(String.valueOf(currentUserId)).exists();
                     if (h.tvLikesCount != null) {
                         h.tvLikesCount.setText(String.valueOf(likes));
+                        h.tvLikesCount.setVisibility(likes > 0 ? View.VISIBLE : View.GONE);
                     }
                     if (h.btnLike != null) {
                         h.btnLike.setTextColor(likedByMe ? ContextCompat.getColor(h.btnLike.getContext(), R.color.colorPrimary) : ContextCompat.getColor(h.btnLike.getContext(), R.color.chat_counter_text));
@@ -293,6 +363,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
                     long comments = snapshot.getChildrenCount();
                     if (h.tvCommentsCount != null) {
                         h.tvCommentsCount.setText(String.valueOf(comments));
+                        h.tvCommentsCount.setVisibility(comments > 0 ? View.VISIBLE : View.GONE);
                     }
                 }
                 @Override public void onCancelled(@NonNull DatabaseError error) {}
@@ -304,6 +375,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
                     long shares = snapshot.getChildrenCount();
                     if (h.tvSharesCount != null) {
                         h.tvSharesCount.setText(String.valueOf(shares));
+                        h.tvSharesCount.setVisibility(shares > 0 ? View.VISIBLE : View.GONE);
                     }
                 }
                 @Override public void onCancelled(@NonNull DatabaseError error) {}
@@ -339,7 +411,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
 
             h.itemView.setOnLongClickListener(v -> {
                 android.content.Context ctx = v.getContext();
-                if (currentUserId <= 0) return false;
+                if (!canManage) return false;
 
                 CharSequence[] options = {ctx.getString(R.string.institution_action_edit_news), ctx.getString(R.string.institution_action_delete_news)};
                 new androidx.appcompat.app.AlertDialog.Builder(ctx)
@@ -407,7 +479,7 @@ public class InstitutionDetailActivity extends AppCompatActivity {
         static class VH extends RecyclerView.ViewHolder {
             TextView title, content, date;
             TextView tvLikesCount, tvCommentsCount, tvSharesCount;
-            TextView btnLike, btnComment, btnShare;
+            com.google.android.material.button.MaterialButton btnLike, btnComment, btnShare;
             VH(View v) {
                 super(v);
                 title = v.findViewById(R.id.tvNewsTitle);
@@ -425,7 +497,13 @@ public class InstitutionDetailActivity extends AppCompatActivity {
 
     private static class ResultsAdapter extends RecyclerView.Adapter<ResultsAdapter.VH> {
         private final List<InstitutionResult> list;
-        ResultsAdapter(List<InstitutionResult> list) { this.list = list; }
+        private final String institutionId;
+        private final boolean canManage;
+        ResultsAdapter(List<InstitutionResult> list, String institutionId, boolean canManage) {
+            this.list = list != null ? new ArrayList<>(list) : new ArrayList<>();
+            this.institutionId = institutionId;
+            this.canManage = canManage;
+        }
         @NonNull @Override
         public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             return new VH(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_institution_result, parent, false));
@@ -434,8 +512,14 @@ public class InstitutionDetailActivity extends AppCompatActivity {
         public void onBindViewHolder(@NonNull VH h, int pos) {
             InstitutionResult item = list.get(pos);
             h.title.setText(item.getTitle());
+            h.itemView.setOnLongClickListener(v -> {
+                if (!canManage || !(v.getContext() instanceof InstitutionDetailActivity)) return false;
+                ((InstitutionDetailActivity) v.getContext())
+                        .showResultActions(institutionId, item, this);
+                return true;
+            });
             h.details.setText(item.getDetails());
-            h.date.setText(item.getTimestamp() > 0 ? new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date(item.getTimestamp())) : "");
+            h.date.setText(formatPublicationDate(item.getTimestamp()));
 
             h.btnView.setOnClickListener(v -> {
                 android.content.Context ctx = v.getContext();
@@ -458,6 +542,25 @@ public class InstitutionDetailActivity extends AppCompatActivity {
                 ctx.startActivity(Intent.createChooser(intent, ctx.getString(R.string.institution_share_result)));
             });
         }
+
+        void replaceItem(InstitutionResult replacement) {
+            for (int i = 0; i < list.size(); i++) {
+                if (java.util.Objects.equals(list.get(i).getId(), replacement.getId())) {
+                    list.set(i, replacement);
+                    notifyItemChanged(i);
+                    return;
+                }
+            }
+        }
+        void removeItem(String id) {
+            for (int i = 0; i < list.size(); i++) {
+                if (java.util.Objects.equals(list.get(i).getId(), id)) {
+                    list.remove(i);
+                    notifyItemRemoved(i);
+                    return;
+                }
+            }
+        }
         @Override public int getItemCount() { return list.size(); }
         static class VH extends RecyclerView.ViewHolder {
             TextView title, details, date;
@@ -475,7 +578,13 @@ public class InstitutionDetailActivity extends AppCompatActivity {
 
     private static class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.VH> {
         private final List<InstitutionEvent> list;
-        EventsAdapter(List<InstitutionEvent> list) { this.list = list; }
+        private final String institutionId;
+        private final boolean canManage;
+        EventsAdapter(List<InstitutionEvent> list, String institutionId, boolean canManage) {
+            this.list = list != null ? new ArrayList<>(list) : new ArrayList<>();
+            this.institutionId = institutionId;
+            this.canManage = canManage;
+        }
         @NonNull @Override
         public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             return new VH(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_institution_event, parent, false));
@@ -484,8 +593,17 @@ public class InstitutionDetailActivity extends AppCompatActivity {
         public void onBindViewHolder(@NonNull VH h, int pos) {
             InstitutionEvent item = list.get(pos);
             h.title.setText(item.getTitle());
+            h.itemView.setOnLongClickListener(v -> {
+                if (!canManage || !(v.getContext() instanceof InstitutionDetailActivity)) return false;
+                ((InstitutionDetailActivity) v.getContext())
+                        .showEventActions(institutionId, item, this);
+                return true;
+            });
             h.desc.setText(item.getDescription());
             h.dateLoc.setText((item.getDate() != null ? item.getDate() : "") + (item.getLocation() != null ? " • " + item.getLocation() : ""));
+            if (h.publicationDate != null) {
+                h.publicationDate.setText(formatPublicationDate(item.getTimestamp()));
+            }
 
             h.btnRSVP.setOnClickListener(v -> es.dmoral.toasty.Toasty.success(v.getContext(), v.getContext().getString(R.string.institution_rsvp_recorded), android.widget.Toast.LENGTH_SHORT).show());
             h.btnCalendar.setOnClickListener(v -> es.dmoral.toasty.Toasty.info(v.getContext(), v.getContext().getString(R.string.institution_calendar_scheduled), android.widget.Toast.LENGTH_SHORT).show());
@@ -498,19 +616,148 @@ public class InstitutionDetailActivity extends AppCompatActivity {
                 ctx.startActivity(Intent.createChooser(intent, ctx.getString(R.string.institution_share_event)));
             });
         }
+
+        void replaceItem(InstitutionEvent replacement) {
+            for (int i = 0; i < list.size(); i++) {
+                if (java.util.Objects.equals(list.get(i).getId(), replacement.getId())) {
+                    list.set(i, replacement);
+                    notifyItemChanged(i);
+                    return;
+                }
+            }
+        }
+        void removeItem(String id) {
+            for (int i = 0; i < list.size(); i++) {
+                if (java.util.Objects.equals(list.get(i).getId(), id)) {
+                    list.remove(i);
+                    notifyItemRemoved(i);
+                    return;
+                }
+            }
+        }
         @Override public int getItemCount() { return list.size(); }
         static class VH extends RecyclerView.ViewHolder {
-            TextView title, desc, dateLoc, btnRSVP, btnCalendar, btnShare;
+            TextView title, desc, dateLoc, publicationDate, btnRSVP, btnCalendar;
+            com.google.android.material.button.MaterialButton btnShare;
             VH(View v) {
                 super(v);
                 title = v.findViewById(R.id.tvEventTitle);
                 desc = v.findViewById(R.id.tvEventDescription);
                 dateLoc = v.findViewById(R.id.tvEventDateLocation);
+                // Ajouter un champ separe sans modifier le fichier item_institution_event.xml.
+                if (dateLoc != null && dateLoc.getParent() instanceof ViewGroup) {
+                    ViewGroup parent = (ViewGroup) dateLoc.getParent();
+                    publicationDate = new TextView(v.getContext());
+                    publicationDate.setTextSize(12f);
+                    publicationDate.setTextColor(android.graphics.Color.GRAY);
+                    int insertionIndex = parent.indexOfChild(dateLoc) + 1;
+                    parent.addView(publicationDate, insertionIndex);
+                }
                 btnRSVP = v.findViewById(R.id.btnEventRSVP);
                 btnCalendar = v.findViewById(R.id.btnEventCalendar);
                 btnShare = v.findViewById(R.id.btnEventShare);
             }
         }
+    }
+
+    // Les actions administrateur sont disponibles par appui long sur une fiche.
+    private android.widget.EditText editField(String value, String hint) {
+        android.widget.EditText field = new android.widget.EditText(this);
+        field.setSingleLine(false);
+        field.setHint(hint);
+        field.setText(value != null ? value : "");
+        return field;
+    }
+
+    private android.widget.LinearLayout editFields(android.widget.EditText... fields) {
+        android.widget.LinearLayout column = new android.widget.LinearLayout(this);
+        column.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        column.setPadding(pad, pad / 2, pad, pad / 2);
+        for (android.widget.EditText field : fields) column.addView(field);
+        return column;
+    }
+
+    private void showResultActions(String institutionId, InstitutionResult item, ResultsAdapter adapter) {
+        if (!isInstitutionAdmin()) return;
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(item.getTitle())
+                .setItems(new String[]{getString(R.string.btn_edit), getString(R.string.delete)}, (d, choice) -> {
+                    if (choice == 0) {
+                        android.widget.EditText title = editField(item.getTitle(), getString(R.string.inst_label_title));
+                        android.widget.EditText details = editField(item.getDetails(), getString(R.string.inst_label_details));
+                        new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.inst_result_edit_title))
+                                .setView(editFields(title, details))
+                                .setPositiveButton(getString(R.string.btn_save), (dlg, which) -> {
+                                    String t = title.getText().toString().trim();
+                                    String desc = details.getText().toString().trim();
+                                    if (t.isEmpty()) {
+                                        android.widget.Toast.makeText(this, getString(R.string.inst_title_required), android.widget.Toast.LENGTH_SHORT).show();
+                                        return;
+                                    }
+                                    new InstitutionRepository(this).updateResult(institutionId, item.getId(), t, desc,
+                                            () -> {
+                                                adapter.replaceItem(new InstitutionResult(item.getId(), institutionId,
+                                                        t, desc, item.getDocumentUrl(), item.getTimestamp()));
+                                                android.widget.Toast.makeText(this, getString(R.string.inst_result_modified), android.widget.Toast.LENGTH_SHORT).show();
+                                            }, () -> reportInstitutionError());
+                                }).setNegativeButton(getString(R.string.cancel), null).show();
+                    } else {
+                        new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.inst_result_delete_title))
+                                .setMessage(getString(R.string.inst_operation_irreversible))
+                                .setPositiveButton(getString(R.string.delete), (dlg, which) ->
+                                        new InstitutionRepository(this).deleteResult(institutionId, item.getId(),
+                                                () -> adapter.removeItem(item.getId()), () -> reportInstitutionError()))
+                                .setNegativeButton(getString(R.string.cancel), null).show();
+                    }
+                }).show();
+    }
+
+    private void showEventActions(String institutionId, InstitutionEvent item, EventsAdapter adapter) {
+        if (!isInstitutionAdmin()) return;
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(item.getTitle())
+                .setItems(new String[]{getString(R.string.btn_edit), getString(R.string.delete)}, (d, choice) -> {
+                    if (choice == 0) {
+                        android.widget.EditText title = editField(item.getTitle(), getString(R.string.inst_label_title));
+                        android.widget.EditText description = editField(item.getDescription(), getString(R.string.inst_label_description));
+                        android.widget.EditText date = editField(item.getDate(), getString(R.string.inst_label_date));
+                        android.widget.EditText location = editField(item.getLocation(), getString(R.string.inst_label_location));
+                        new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.inst_event_edit_title))
+                                .setView(editFields(title, description, date, location))
+                                .setPositiveButton(getString(R.string.btn_save), (dlg, which) -> {
+                                    String t = title.getText().toString().trim();
+                                    String desc = description.getText().toString().trim();
+                                    String dt = date.getText().toString().trim();
+                                    String loc = location.getText().toString().trim();
+                                    if (t.isEmpty()) {
+                                        android.widget.Toast.makeText(this, getString(R.string.inst_title_required), android.widget.Toast.LENGTH_SHORT).show();
+                                        return;
+                                    }
+                                    new InstitutionRepository(this).updateEvent(institutionId, item.getId(),
+                                            t, desc, dt, loc, () -> {
+                                                adapter.replaceItem(new InstitutionEvent(item.getId(), institutionId,
+                                                        t, desc, dt, loc, item.getImageUrl(), item.getTimestamp()));
+                                                android.widget.Toast.makeText(this, getString(R.string.inst_event_modified), android.widget.Toast.LENGTH_SHORT).show();
+                                            }, () -> reportInstitutionError());
+                                }).setNegativeButton(getString(R.string.cancel), null).show();
+                    } else {
+                        new androidx.appcompat.app.AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.inst_event_delete_title))
+                                .setMessage(getString(R.string.inst_operation_irreversible))
+                                .setPositiveButton(getString(R.string.delete), (dlg, which) ->
+                                        new InstitutionRepository(this).deleteEvent(institutionId, item.getId(),
+                                                () -> adapter.removeItem(item.getId()), () -> reportInstitutionError()))
+                                .setNegativeButton(getString(R.string.cancel), null).show();
+                    }
+                }).show();
+    }
+
+    private void reportInstitutionError() {
+        android.widget.Toast.makeText(this, getString(R.string.inst_operation_impossible), android.widget.Toast.LENGTH_SHORT).show();
     }
 
     public void showCommentsDialog(String newsId, String newsTitle) {

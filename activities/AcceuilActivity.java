@@ -692,7 +692,7 @@ public class AcceuilActivity extends AppCompatActivity {
         ImageView imgPreview = dialogView.findViewById(R.id.imgStoryPreview);
         EditText etCaption = dialogView.findViewById(R.id.etStoryCaption);
         Button btnPrivacy = dialogView.findViewById(R.id.btnStoryPrivacy);
-        Button btnShare = dialogView.findViewById(R.id.btnPublishStory);
+        com.google.android.material.button.MaterialButton btnShare = dialogView.findViewById(R.id.btnPublishStory);
 
         Object loadSource = imageUri;
         if (savedPath != null && savedPath.startsWith("/")) {
@@ -1265,93 +1265,93 @@ public class AcceuilActivity extends AppCompatActivity {
 
         postAdapter = new PostAdapter(new ArrayList<>(postList), sessionManager.getUserId(),
                 new PostAdapter.OnPostClickListener() {
-            @Override
-            public void onLikeClick(Post post) {
-                if (post == null) return;
-                long postId = post.getId();
-                int userId = sessionManager.getUserId();
-                boolean nowLiked = postRepository.toggleLikePost((int) postId, userId);
-                loadPosts();
-                if (postAdapter != null) {
-                    postAdapter.refreshPostReactions(postId);
-                }
-                android.util.Log.d(
-                        "BAOBAB_LIKE",
-                        "Post : " + postId
-                                + " | J'aime actuel : " + nowLiked
-                );
-            }
+                    @Override
+                    public void onLikeClick(Post post) {
+                        if (post == null) return;
+                        long postId = post.getId();
+                        int userId = sessionManager.getUserId();
+                        boolean nowLiked = postRepository.toggleLikePost((int) postId, userId);
+                        loadPosts();
+                        if (postAdapter != null) {
+                            postAdapter.refreshPostReactions(postId);
+                        }
+                        android.util.Log.d(
+                                "BAOBAB_LIKE",
+                                "Post : " + postId
+                                        + " | J'aime actuel : " + nowLiked
+                        );
+                    }
 
-            @Override
-            public void onReactionClick(Post post, String reactionType) {
-                if (post == null) return;
-                postRepository.setPostReaction(post.getId(), sessionManager.getUserId(), reactionType);
-                loadPosts();
-                if (postAdapter != null) {
-                    postAdapter.refreshPostReactions(post.getId());
-                }
-            }
+                    @Override
+                    public void onReactionClick(Post post, String reactionType) {
+                        if (post == null) return;
+                        postRepository.setPostReaction(post.getId(), sessionManager.getUserId(), reactionType);
+                        loadPosts();
+                        if (postAdapter != null) {
+                            postAdapter.refreshPostReactions(post.getId());
+                        }
+                    }
 
-            @Override
-            public void onCommentClick(Post post) {
-                Intent intent = new Intent(AcceuilActivity.this, CommenterActivity.class);
-                intent.putExtra("post_id", post.getId());
-                startActivity(intent);
-            }
+                    @Override
+                    public void onCommentClick(Post post) {
+                        Intent intent = new Intent(AcceuilActivity.this, CommenterActivity.class);
+                        intent.putExtra("post_id", post.getId());
+                        startActivity(intent);
+                    }
 
-            @Override
-            public void onShareClick(Post post) {
-                postRepository.recordPostShare(post.getId(), sessionManager.getUserId());
-                td.teladoum.baobab.helpers.PostShareHelper.share(AcceuilActivity.this, post);
-                loadPosts();
-            }
+                    @Override
+                    public void onShareClick(Post post) {
+                        postRepository.recordPostShare(post.getId(), sessionManager.getUserId());
+                        td.teladoum.baobab.helpers.PostShareHelper.share(AcceuilActivity.this, post);
+                        loadPosts();
+                    }
 
-            @Override
-            public void onReportClick(Post post) {
-                final EditText etReason = new EditText(AcceuilActivity.this);
-                etReason.setHint(getString(R.string.hint_report_reason));
-                new AlertDialog.Builder(AcceuilActivity.this)
-                        .setTitle(getString(R.string.dialog_title_report_publication))
-                        .setMessage(getString(R.string.dialog_msg_report_publication))
-                        .setView(etReason)
-                        .setPositiveButton(getString(R.string.comment_action_report), (dialog, which) -> {
-                            String reason = etReason.getText().toString().trim();
-                            boolean reported = postRepository.reportPost(post.getId(), sessionManager.getUserId(), reason);
-                            if (reported) {
-                                Toasty.success(AcceuilActivity.this, getString(R.string.acceuil_post_reported), Toasty.LENGTH_SHORT).show();
-                            } else {
-                                Toasty.error(AcceuilActivity.this, getString(R.string.acceuil_report_error), Toasty.LENGTH_SHORT).show();
-                            }
-                        })
-                        .setNegativeButton(getString(R.string.cancel), null)
-                        .show();
-            }
+                    @Override
+                    public void onReportClick(Post post) {
+                        final EditText etReason = new EditText(AcceuilActivity.this);
+                        etReason.setHint(getString(R.string.hint_report_reason));
+                        new AlertDialog.Builder(AcceuilActivity.this)
+                                .setTitle(getString(R.string.dialog_title_report_publication))
+                                .setMessage(getString(R.string.dialog_msg_report_publication))
+                                .setView(etReason)
+                                .setPositiveButton(getString(R.string.comment_action_report), (dialog, which) -> {
+                                    String reason = etReason.getText().toString().trim();
+                                    boolean reported = postRepository.reportPost(post.getId(), sessionManager.getUserId(), reason);
+                                    if (reported) {
+                                        Toasty.success(AcceuilActivity.this, getString(R.string.acceuil_post_reported), Toasty.LENGTH_SHORT).show();
+                                    } else {
+                                        Toasty.error(AcceuilActivity.this, getString(R.string.acceuil_report_error), Toasty.LENGTH_SHORT).show();
+                                    }
+                                })
+                                .setNegativeButton(getString(R.string.cancel), null)
+                                .show();
+                    }
 
-            @Override
-            public void onEditClick(Post post) {
-                showEditPostDialog(post);
-            }
+                    @Override
+                    public void onEditClick(Post post) {
+                        showEditPostDialog(post);
+                    }
 
-            @Override
-            public void onDeleteClick(Post post) {
-                showDeletePostDialog(post);
-            }
+                    @Override
+                    public void onDeleteClick(Post post) {
+                        showDeletePostDialog(post);
+                    }
 
-            @Override
-            public void onImageClick(String imagePath) {
-                showImagePreviewDialog(imagePath);
-            }
+                    @Override
+                    public void onImageClick(String imagePath) {
+                        showImagePreviewDialog(imagePath);
+                    }
 
-            @Override
-            public void onImageClick(Post post) {
-                showImagePreviewDialog(post);
-            }
+                    @Override
+                    public void onImageClick(Post post) {
+                        showImagePreviewDialog(post);
+                    }
 
-            @Override
-            public void onVideoClick(String videoPath) {
-                showVideoPlayerDialog(videoPath);
-            }
-        });
+                    @Override
+                    public void onVideoClick(String videoPath) {
+                        showVideoPlayerDialog(videoPath);
+                    }
+                });
 
         rvPosts.setAdapter(postAdapter);
     }
@@ -1576,12 +1576,12 @@ public class AcceuilActivity extends AppCompatActivity {
         boolean isSensitive = cbIsSensitive != null && cbIsSensitive.isChecked();
 
         acceuilViewModel.publishNewPost(
-            sessionManager.getUserId(),
-            content,
-            selectedPostImageUris,
-            selectedPostImageUri,
-            selectedPostVideoUri,
-            isSensitive
+                sessionManager.getUserId(),
+                content,
+                selectedPostImageUris,
+                selectedPostImageUri,
+                selectedPostVideoUri,
+                isSensitive
         );
     }
 
@@ -1872,7 +1872,7 @@ public class AcceuilActivity extends AppCompatActivity {
                     Intent shareIntent = new Intent(Intent.ACTION_SEND);
                     shareIntent.setType("text/plain");
                     shareIntent.putExtra(Intent.EXTRA_TEXT,
-                          td.teladoum.baobab.helpers.PostShareHelper.getPostUrl(post.getId()));
+                            td.teladoum.baobab.helpers.PostShareHelper.getPostUrl(post.getId()));
                     startActivity(Intent.createChooser(shareIntent, getString(R.string.share_via)));
                 });
             }
@@ -2100,12 +2100,7 @@ public class AcceuilActivity extends AppCompatActivity {
             if (actionView != null) {
                 tvNotificationBadge = actionView.findViewById(R.id.tvNotificationBadge);
                 actionView.setOnClickListener(v -> {
-                    if (notificationRepository != null) {
-                        notificationRepository.markAllAsRead(sessionManager.getUserId());
-                    }
-                    if (tvNotificationBadge != null) {
-                        tvNotificationBadge.setVisibility(View.GONE);
-                    }
+                    // Ne pas marquer les notifications comme lues avant leur consultation.
                     startActivity(new Intent(AcceuilActivity.this, NotificationActivity.class));
                 });
             }
@@ -2175,12 +2170,7 @@ public class AcceuilActivity extends AppCompatActivity {
 
         int id = item.getItemId();
         if (id == R.id.action_notifications) {
-            if (notificationRepository != null) {
-                notificationRepository.markAllAsRead(sessionManager.getUserId());
-            }
-            if (tvNotificationBadge != null) {
-                tvNotificationBadge.setVisibility(View.GONE);
-            }
+            // L'ouverture de l'ecran ne change pas l'etat de lecture.
             startActivity(new Intent(AcceuilActivity.this, NotificationActivity.class));
             return true;
         } else if (id == R.id.action_messages) {

@@ -128,7 +128,7 @@ public class CommentThreadAdapter extends RecyclerView.Adapter<RecyclerView.View
         private final ImageView imgPostAuthorAvatar, imgPostImage;
         private final TextView tvPostAuthorName, tvPostTime, tvPostContent;
         private final TextView tvLikesCount, tvCommentsCount, tvSharesCount;
-        private final TextView btnLikePost, btnSharePost;
+        private final com.google.android.material.button.MaterialButton btnLikePost, btnSharePost;
 
         public PostHeaderViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -202,7 +202,10 @@ public class CommentThreadAdapter extends RecyclerView.Adapter<RecyclerView.View
         private final ShapeableImageView imgCommentAuthorAvatar;
         private final TextView tvCommentAuthorName, tvCommentContent, tvCommentTime;
         private final ImageView imgCommentImage;
-        private final TextView tvLikeComment, tvCommentLikesCount, reply_sous_comment, tvReportComment;
+        private final com.google.android.material.button.MaterialButton tvLikeComment;
+        private final TextView tvCommentLikesCount;
+        private final com.google.android.material.button.MaterialButton reply_sous_comment;
+        private final com.google.android.material.button.MaterialButton tvReportComment;
         private final LinearLayout repliesContainer;
 
         public CommentThreadViewHolder(@NonNull View itemView) {
@@ -317,7 +320,7 @@ public class CommentThreadAdapter extends RecyclerView.Adapter<RecyclerView.View
                         if (replyAction != null) {
                             replyAction.setVisibility(reply.isDeleted() ? View.GONE : View.VISIBLE);
                             replyAction.setOnClickListener(v -> {
-                                if (listener != null) listener.onReplyComment(parent);
+                                if (listener != null && !reply.isDeleted()) listener.onReplyComment(reply);
                             });
                         }
 

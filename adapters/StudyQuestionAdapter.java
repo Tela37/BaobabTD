@@ -117,6 +117,10 @@ public class StudyQuestionAdapter extends ListAdapter<StudyQuestion, StudyQuesti
                                     R.string.adapter_study_likes_count_format,
                                     q.getLikesCount()
                             ));
+            if (holder.sQuestionNewJaime != null) {
+                holder.sQuestionNewJaime.setText(String.valueOf(q.getLikesCount()));
+                holder.sQuestionNewJaime.setVisibility(q.getLikesCount() > 0 ? View.VISIBLE : View.GONE);
+            }
         }
 
         if (bundle.containsKey("repliesCount") || bundle.containsKey("replies")) {
@@ -126,6 +130,10 @@ public class StudyQuestionAdapter extends ListAdapter<StudyQuestion, StudyQuesti
                                     R.string.adapter_study_replies_count_format,
                                     q.getRepliesCount()
                             ));
+            if (holder.sQuestionNewComment != null) {
+                holder.sQuestionNewComment.setText(String.valueOf(q.getRepliesCount()));
+                holder.sQuestionNewComment.setVisibility(q.getRepliesCount() > 0 ? View.VISIBLE : View.GONE);
+            }
         }
 
         if (bundle.containsKey("liked")) {
@@ -230,6 +238,18 @@ public class StudyQuestionAdapter extends ListAdapter<StudyQuestion, StudyQuesti
         holder.btnLikeQuestion.setText(holder.itemView.getContext().getString(R.string.adapter_study_likes_count_format, q.getLikesCount()));
         holder.btnLikeQuestion.setTextColor(q.isLikedByCurrentUser() ? Color.RED : androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), R.color.grey_777777));
 
+        if (holder.sQuestionNewJaime != null) {
+            holder.sQuestionNewJaime.setText(String.valueOf(q.getLikesCount()));
+            holder.sQuestionNewJaime.setVisibility(q.getLikesCount() > 0 ? View.VISIBLE : View.GONE);
+        }
+        if (holder.sQuestionNewComment != null) {
+            holder.sQuestionNewComment.setText(String.valueOf(q.getRepliesCount()));
+            holder.sQuestionNewComment.setVisibility(q.getRepliesCount() > 0 ? View.VISIBLE : View.GONE);
+        }
+        if (holder.sQuestionNewShare != null) {
+            holder.sQuestionNewShare.setVisibility(View.GONE);
+        }
+
         holder.btnLikeQuestion.setOnClickListener(v -> {
             SessionManager sm = new SessionManager(v.getContext());
             repository.toggleLikeQuestion(q.getId(), sm.getUserId(), () -> {
@@ -286,8 +306,10 @@ public class StudyQuestionAdapter extends ListAdapter<StudyQuestion, StudyQuesti
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView imgAuthorAvatar, imgQuestionImage, imgQuestionVideoThumbnail, ibPlayQuestionVideo;
         View layoutQuestionVideo, layoutQuestionPdf;
-        TextView tvAuthorName, tvQuestionTime, tvQuestionCategory, tvQuestionTitle, tvQuestionContent, tvRepliesCount, tvPdfFileName;
-        TextView btnLikeQuestion, btnShareQuestion, btnReportQuestion;
+        TextView tvAuthorName, tvQuestionTime, tvQuestionCategory, tvQuestionTitle, tvQuestionContent, tvPdfFileName;
+        TextView btnLikeQuestion;
+        TextView sQuestionNewJaime, sQuestionNewComment, sQuestionNewShare;
+        com.google.android.material.button.MaterialButton tvRepliesCount, btnShareQuestion, btnReportQuestion;
         android.widget.Button btnOpenPdfPreview;
 
         public ViewHolder(@NonNull View itemView) {
@@ -309,6 +331,9 @@ public class StudyQuestionAdapter extends ListAdapter<StudyQuestion, StudyQuesti
             btnLikeQuestion = itemView.findViewById(R.id.btnLikeQuestion);
             btnShareQuestion = itemView.findViewById(R.id.btnShareQuestion);
             btnReportQuestion = itemView.findViewById(R.id.btnReportQuestion);
+            sQuestionNewJaime = itemView.findViewById(R.id.s_question_new_jaime);
+            sQuestionNewComment = itemView.findViewById(R.id.s_question_new_comment);
+            sQuestionNewShare = itemView.findViewById(R.id.s_question_new_share);
         }
     }
 }

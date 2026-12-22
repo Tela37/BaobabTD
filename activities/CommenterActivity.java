@@ -123,7 +123,6 @@ public class CommenterActivity extends AppCompatActivity {
         etCommentInput = findViewById(R.id.etCommentInput);
         btnSendComment = findViewById(R.id.btnSendComment);
         ibAttachImage = findViewById(R.id.ibAttachImage);
-        ImageButton ibPlusComment = findViewById(R.id.ibPlusComment);
         layoutCommentImagePreview = findViewById(R.id.layoutCommentImagePreview);
         imgCommentImagePreview = findViewById(R.id.imgCommentImagePreview);
         ibCancelCommentImage = findViewById(R.id.ibCancelCommentImage);
@@ -135,14 +134,6 @@ public class CommenterActivity extends AppCompatActivity {
             intent.setType("image/*");
             commentGalleryLauncher.launch(intent);
         });
-
-        if (ibPlusComment != null) {
-            ibPlusComment.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_PICK);
-                intent.setType("image/*");
-                commentGalleryLauncher.launch(intent);
-            });
-        }
 
         ibCancelCommentImage.setOnClickListener(v -> {
             selectedCommentImageUri = null;
@@ -164,6 +155,17 @@ public class CommenterActivity extends AppCompatActivity {
             @Override
             public void onSharePost(Post post) {
                 sharePost();
+            }
+
+            @Override
+            public void onCommentPost(Post post) {
+                if (etCommentInput != null) {
+                    etCommentInput.requestFocus();
+                    android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        imm.showSoftInput(etCommentInput, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+                    }
+                }
             }
 
             @Override
@@ -261,12 +263,34 @@ public class CommenterActivity extends AppCompatActivity {
 
             @Override
             public void onLoadMoreReplies(LoadMoreRepliesItem item) {
-                Toasty.info(CommenterActivity.this, "Chargement de " + item.getHiddenRepliesCount() + " réponse(s)...", Toasty.LENGTH_SHORT).show();
+             
+                if (item == null || commentViewModel == null) {
+                    return;
+                }
+             
+                // Identifiant du commentaire dont on veut afficher
+                // ou masquer les réponses.
+                int parentCommentId = item.getParentCommentId();
+             
+                if (parentCommentId <= 0) {
+                    return;
+                }
+             
+                // Ouvrir ou fermer les réponses du commentaire.
+                commentViewModel.toggleReplies(
+                        parentCommentId,
+                        currentUserId
+                );
             }
 
             @Override
             public void onLoadMoreComments(LoadMoreCommentsItem item) {
-                Toasty.info(CommenterActivity.this, "Chargement de " + item.getRemainingComments() + " commentaire(s)...", Toasty.LENGTH_SHORT).show();
+             
+                if (item == null || commentViewModel == null) {
+                    return;
+                }
+             
+                commentViewModel.loadMoreComments();
             }
         });
 

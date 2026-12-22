@@ -20,6 +20,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -39,6 +40,7 @@ import es.dmoral.toasty.Toasty;
 import td.teladoum.baobab.R;
 import td.teladoum.baobab.adapters.PostAdapter;
 import td.teladoum.baobab.adapters.UserPhotosAdapter;
+import td.teladoum.baobab.adapters.UserVideosAdapter;
 import td.teladoum.baobab.helpers.DialogUtils;
 import td.teladoum.baobab.models.Post;
 import td.teladoum.baobab.models.Story;
@@ -238,6 +240,10 @@ public class UserPageActivity extends AppCompatActivity {
         tvProfileUserName.setOnClickListener(v -> openUser2Activity());
         if (tvUserPagePhoto != null) {
             tvUserPagePhoto.setOnClickListener(v -> showUserPhotosDialog());
+        }
+        TextView tabReelsUser = findViewById(R.id.tabReelsUser);
+        if (tabReelsUser != null) {
+            tabReelsUser.setOnClickListener(v -> showUserVideosDialog());
         }
     }
 
@@ -1021,6 +1027,36 @@ public class UserPageActivity extends AppCompatActivity {
 
         rvUserPhotos.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(this, 3));
         UserPhotosAdapter adapter = new UserPhotosAdapter(photoItems, item -> showImagePreviewDialog(item.getImagePath()));
+        rvUserPhotos.setAdapter(adapter);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        ibCloseUserPhotos.setOnClickListener(v -> DialogUtils.safeDismiss(dialog));
+        dialog.show();
+    }
+
+    private void showUserVideosDialog() {
+        List<UserVideosAdapter.VideoItem> videoItems = new ArrayList<>();
+
+        for (Post post : userPostsList) {
+            if (post.getVideoPath() != null && !post.getVideoPath().trim().isEmpty()) {
+                videoItems.add(new UserVideosAdapter.VideoItem(post.getVideoPath(), "Publication (" + (post.getCreatedAt() != null ? post.getCreatedAt() : "") + ")"));
+            }
+        }
+
+        if (videoItems.isEmpty()) {
+            Toasty.info(this, "Aucune vidéo disponible", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_user_photos, null);
+        RecyclerView rvUserPhotos = dialogView.findViewById(R.id.rvUserPhotos);
+        ImageButton ibCloseUserPhotos = dialogView.findViewById(R.id.ibCloseUserPhotos);
+
+        rvUserPhotos.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(this, 3));
+        UserVideosAdapter adapter = new UserVideosAdapter(videoItems, item -> showVideoPlayerDialog(item.getVideoPath()));
         rvUserPhotos.setAdapter(adapter);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
