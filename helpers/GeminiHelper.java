@@ -239,7 +239,7 @@ public class GeminiHelper {
         final String finalApiKey = apiKey;
         executor.execute(() -> {
             try {
-                GenerativeModel gm = new GenerativeModel("gemini-1.5-flash", finalApiKey);
+                GenerativeModel gm = new GenerativeModel("gemini-3.8-flash", finalApiKey);
                 GenerativeModelFutures model = GenerativeModelFutures.from(gm);
                 Content content = new Content.Builder().addText(prompt).build();
                 ListenableFuture<GenerateContentResponse> response = model.generateContent(content);
@@ -257,20 +257,43 @@ public class GeminiHelper {
 
                     @Override
                     public void onFailure(Throwable t) {
+                        String friendlyError = formatUserFriendlyError(t);
                         mainHandler.post(() -> {
                             if (callback != null) {
-                                callback.onError(t.getMessage() != null ? t.getMessage() : "Erreur Gemini API");
+                                callback.onError(friendlyError);
                             }
                         });
                     }
                 }, Executors.newSingleThreadExecutor());
             } catch (Exception e) {
+                String friendlyError = formatUserFriendlyError(e);
                 mainHandler.post(() -> {
                     if (callback != null) {
-                        callback.onError(e.getMessage() != null ? e.getMessage() : "Erreur initialisation Gemini");
+                        callback.onError(friendlyError);
                     }
                 });
             }
         });
+    }
+
+    private static String formatUserFriendlyError(Throwable t) {
+        if (t == null) return "Une erreur est survenue avec l'assistant IA.";
+        String msg = t.getMessage();
+        if (msg == null) msg = t.toString();
+        
+        String lowerMsg = msg.toLowerCase();
+        if (lowerMsg.contains("404") || lowerMsg.contains("not_found") || lowerMsg.contains("not found")) {
+            return "Modèle d'intelligence artificielle introuvable ou indisponible. Veuillez réessayer plus tard.";
+        } else if (lowerMsg.contains("api_key") || lowerMsg.contains("apikey") || lowerMsg.contains("unauthenticated") || lowerMsg.contains("403") || lowerMsg.contains("401")) {
+            return "Clé API Gemini invalide ou non autorisée. Vérifiez votre configuration.";
+        } else if (lowerMsg.contains("quota") || lowerMsg.contains("rate limit") || lowerMsg.contains("429")) {
+            return "Trop de requêtes envoyées à l'IA. Veuillez patienter quelques instants.";
+        } else if (lowerMsg.contains("network") || lowerMsg.contains("timeout") || lowerMsg.contains("unable to resolve host") || lowerMsg.contains("connection")) {
+            return "Problème de connexion internet. Vérifiez votre réseau.";
+        } else if (lowerMsg.contains("serialization") || lowerMsg.contains("missingfieldexception") || lowerMsg.contains("json")) {
+            return "Erreur de communication avec le serveur IA. Veuillez réessayer.";
+        }
+        
+        return "Impossible de contacter l'assistant IA pour le moment. Veuillez réessayer.";
     }
 }

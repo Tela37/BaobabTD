@@ -556,7 +556,7 @@ public class GroupChatActivity extends AppCompatActivity {
 
         if (groupId != -1) {
             try {
-                int notifId = Math.abs(("group_" + groupId).hashCode());
+                int notifId = (("group_" + groupId).hashCode() & 0x7fffffff);
                 androidx.core.app.NotificationManagerCompat.from(this).cancel(notifId);
             } catch (Exception ignored) {}
         }
@@ -658,6 +658,10 @@ public class GroupChatActivity extends AppCompatActivity {
         super.onResume();
         ChatStateManager.enterGroupChat(groupId);
         ChatStateManager.setRotating(false);
+        if (groupId > 0) {
+            int notificationId = ("group_" + groupId).hashCode() & 0x7fffffff;
+            androidx.core.app.NotificationManagerCompat.from(this).cancel(notificationId);
+        }
         loadGroupInfo();
         loadGroupMessages();
         if (groupId > 0 && groupRepository != null) {
@@ -1938,4 +1942,3 @@ public class GroupChatActivity extends AppCompatActivity {
         }
     }
 }
-

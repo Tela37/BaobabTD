@@ -1954,7 +1954,7 @@ public class ChatActivity extends AppCompatActivity {
         // 1. Marquer les messages comme lus et annuler la notification système
         messageRepository.markMessagesAsRead(conversationId, sessionManager.getUserId());
         try {
-            int notifId = Math.abs(("chat_" + conversationId).hashCode());
+            int notifId = (("chat_" + conversationId).hashCode() & 0x7fffffff);
             androidx.core.app.NotificationManagerCompat.from(this).cancel(notifId);
         } catch (Exception ignored) {}
 
@@ -2059,6 +2059,11 @@ public class ChatActivity extends AppCompatActivity {
         updateMyActivityStatus("online");
         ChatStateManager.enterChat(conversationId);
         ChatStateManager.setRotating(false);
+        if (conversationId > 0) {
+            messageRepository.markMessagesAsRead(conversationId, sessionManager.getUserId());
+            int notificationId = ("chat_" + conversationId).hashCode() & 0x7fffffff;
+            androidx.core.app.NotificationManagerCompat.from(this).cancel(notificationId);
+        }
         loadUserPresence();
         if (adapter != null) {
             adapter.setHideSeenAvatar(true);

@@ -53,13 +53,6 @@ public class FirebaseHelper {
         firestore = FirebaseFirestore.getInstance();
         realtimeDb = FirebaseDatabase.getInstance();
         try {
-            // La persistance doit normalement etre configuree avant toute utilisation RTDB.
-            realtimeDb.setPersistenceEnabled(true);
-        } catch (Exception error) {
-            android.util.Log.w("FirebaseHelper",
-                    "Persistance RTDB non activee (peut deja etre configuree)", error);
-        }
-        try {
             realtimeDb.getReference("conversations").keepSynced(true);
             realtimeDb.getReference("messages").keepSynced(true);
         } catch (Exception error) {
