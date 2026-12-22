@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -41,6 +42,15 @@ public class CommentViewModel extends AndroidViewModel {
     private final MutableLiveData<List<CommentScreenItem>> commentScreenItemsLiveData = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<Boolean> isSubmittingLiveData = new MutableLiveData<>(false);
     private final Set<Integer> expandedCommentIds = new HashSet<>();
+    private final Set<Integer> expandedThreadIds = new HashSet<>();
+
+    private static final int COMMENTS_PAGE_SIZE = 15;
+    private static final int INITIAL_REPLIES_COUNT = 3;
+    private static final int REPLIES_PAGE_SIZE = 3;
+
+    private int visibleRootComments = COMMENTS_PAGE_SIZE;
+    private int currentPostId = -1;
+    private int currentUserId = -1;
 
     public CommentViewModel(@NonNull Application application) {
         super(application);
@@ -98,8 +108,18 @@ public class CommentViewModel extends AndroidViewModel {
         }).start();
     }
 
+    public void loadMoreComments() {
+        if (currentPostId <= 0) {
+            return;
+        }
+        visibleRootComments += COMMENTS_PAGE_SIZE;
+        loadComments(currentPostId, currentUserId);
+    }
+
     public void loadComments(int postId, int currentUserId) {
         if (postId <= 0) return;
+        this.currentPostId = postId;
+        this.currentUserId = currentUserId;
         new Thread(() -> {
             Post post = postLiveData.getValue();
             List<Comment> rawComments = commentRepository.getCommentsForPost(postId, currentUserId);
@@ -126,24 +146,8 @@ public class CommentViewModel extends AndroidViewModel {
     /**
      * Construction complète des éléments d'écran style Facebook (Post Header, Comments, Replies, Load More, Deleted).
      */
-    private static final int MAX_COMMENT_DEPTH = 5;
 
-    private List<CommentScreenItem> buildScreenItems(Post post, List<Comment> allComments) {
-        List<CommentScreenItem> screenItems = new ArrayList<>();
-
-        if (post != null) {
-            screenItems.add(
-                    new CommentScreenItem(
-                            CommentScreenItem.TYPE_POST_HEADER,
-                            post
-                    )
-            );
-        }
-
-        if (allComments == null || allComments.isEmpty()) {
-            return screenItems;
-        }
-
+    private CommentTree buildCommentTree(List<Comment> allComments) {
         Map<Integer, Comment> commentMap = new HashMap<>();
         Map<Integer, List<Comment>> childrenMap = new HashMap<>();
         List<Comment> rootComments = new ArrayList<>();
@@ -191,12 +195,6 @@ public class CommentViewModel extends AndroidViewModel {
             boolean parentMissing = !isRoot && !commentMap.containsKey(parentId);
 
             if (isRoot || parentMissing) {
-                if (parentMissing) {
-                    // Repair orphan: treat as root comment
-                    comment.setParentId(null);
-                    comment.setRootCommentId(comment.getId());
-                    comment.setDepth(0);
-                }
                 rootComments.add(comment);
             } else {
                 childrenMap
@@ -210,116 +208,216 @@ public class CommentViewModel extends AndroidViewModel {
             return c1.getCreatedAt().compareTo(c2.getCreatedAt());
         });
 
-        Set<Integer> globalVisited = new HashSet<>();
-
-        for (Comment root : rootComments) {
-            addCommentAndChildren(root, 0, childrenMap, commentMap, screenItems, globalVisited, new HashSet<>());
-        }
-
-        // Second pass: pure cycles or unreachable subtrees
-        for (Comment comment : allComments) {
-            if (comment == null) {
-                continue;
-            }
-            int commentId = comment.getId();
-            if (!globalVisited.contains(commentId)) {
-                android.util.Log.w("CommentTree", "Sous-arbre inaccessible ou cycle pur détecté. Promotion en racine : " + commentId);
-                addCommentAndChildren(comment, 0, childrenMap, commentMap, screenItems, globalVisited, new HashSet<>());
-            }
-        }
-
-        if (rootComments.size() + allComments.size() > 50) {
-            int remaining = Math.max(0, allComments.size() - 50);
-            if (remaining > 0) {
-                screenItems.add(
-                        new CommentScreenItem(
-                                CommentScreenItem.TYPE_LOAD_MORE_COMMENTS,
-                                new LoadMoreCommentsItem(remaining)
-                        )
-                );
-            }
-        }
-
-        return screenItems;
+        return new CommentTree(rootComments, commentMap, childrenMap);
     }
 
-    private void addCommentAndChildren(
-            Comment comment,
-            int level,
-            Map<Integer, List<Comment>> childrenMap,
-            Map<Integer, Comment> commentMap,
-            List<CommentScreenItem> items,
-            Set<Integer> globalVisited,
-            Set<Integer> currentPath) {
+    private List<CommentScreenItem> buildScreenItems(
+            Post post,
+            List<Comment> allComments) {
 
-        if (comment == null) return;
-        int commentId = comment.getId();
+        List<CommentScreenItem> items = new ArrayList<>();
 
-        if (currentPath.contains(commentId)) {
-            android.util.Log.e("CommentTree", "Cycle détecté : " + currentPath + " -> " + commentId);
-            return;
+        if (post != null) {
+            items.add(new CommentScreenItem(
+                    CommentScreenItem.TYPE_POST_HEADER,
+                    post
+            ));
         }
 
-        if (globalVisited.contains(commentId)) {
-            return;
+        if (allComments == null || allComments.isEmpty()) {
+            return items;
         }
 
-        if (level > MAX_COMMENT_DEPTH) {
-            return;
-        }
+        CommentTree tree = buildCommentTree(allComments);
 
-        globalVisited.add(commentId);
-        currentPath.add(commentId);
+        int totalRoots = tree.roots.size();
 
-        int itemType = (level == 0) ? CommentScreenItem.TYPE_COMMENT : (comment.isDeleted() ? CommentScreenItem.TYPE_DELETED_COMMENT : CommentScreenItem.TYPE_REPLY);
-
-        Comment directParent = comment.getParentId() != null ? commentMap.get(comment.getParentId()) : null;
-        if (directParent != null) {
-            if (directParent.isDeleted()) {
-                comment.setParentAuthorName("Commentaire supprimé");
-            } else {
-                comment.setParentAuthorName(directParent.getAuthorName() != null ? directParent.getAuthorName() : "Utilisateur");
-            }
-        }
-
-        items.add(
-                new CommentScreenItem(
-                        itemType,
-                        comment,
-                        level
-                )
+        int visibleRoots = Math.min(
+                visibleRootComments,
+                totalRoots
         );
 
-        List<Comment> children = childrenMap.get(commentId);
-        if (children != null && !children.isEmpty()) {
-            children.sort((c1, c2) -> {
-                if (c1.getCreatedAt() == null || c2.getCreatedAt() == null) return 0;
-                return c1.getCreatedAt().compareTo(c2.getCreatedAt());
-            });
+        Set<Integer> visited = new HashSet<>();
 
-            boolean expanded = expandedCommentIds.contains(commentId);
-            int maxVisible = 3;
-            int visibleCount = expanded ? children.size() : Math.min(maxVisible, children.size());
-
-            for (int i = 0; i < visibleCount; i++) {
-                Comment child = children.get(i);
-                addCommentAndChildren(child, level + 1, childrenMap, commentMap, items, globalVisited, currentPath);
-            }
-
-            int hiddenCount = children.size() - visibleCount;
-            if (hiddenCount > 0 || expanded) {
-                items.add(
-                        new CommentScreenItem(
-                                CommentScreenItem.TYPE_LOAD_MORE_REPLIES,
-                                new LoadMoreRepliesItem(commentId, hiddenCount, expanded),
-                                level + 1
-                        )
-                );
-            }
+        for (int i = 0; i < visibleRoots; i++) {
+            appendVisibleThread(
+                    tree.roots.get(i),
+                    tree,
+                    items,
+                    visited
+            );
         }
 
-        currentPath.remove(commentId);
+        int remaining = totalRoots - visibleRoots;
+
+        if (remaining > 0) {
+            items.add(new CommentScreenItem(
+                    CommentScreenItem.TYPE_LOAD_MORE_COMMENTS,
+                    new LoadMoreCommentsItem(remaining)
+            ));
+        }
+
+        return items;
     }
+
+    private static class CommentTree {
+        final List<Comment> roots;
+        final Map<Integer, Comment> comments;
+        final Map<Integer, List<Comment>> children;
+
+        CommentTree(List<Comment> roots, Map<Integer, Comment> comments, Map<Integer, List<Comment>> children) {
+            this.roots = roots;
+            this.comments = comments;
+            this.children = children;
+        }
+    }
+
+    private static class DisplayNode {
+
+        final Comment comment;
+        final LoadMoreRepliesItem button;
+        final int level;
+
+        DisplayNode(Comment comment, int level) {
+            this.comment = comment;
+            this.button = null;
+            this.level = level;
+        }
+
+        DisplayNode(LoadMoreRepliesItem button, int level) {
+            this.comment = null;
+            this.button = button;
+            this.level = level;
+        }
+    }
+
+    private void appendVisibleThread(
+            Comment root,
+            CommentTree tree,
+            List<CommentScreenItem> items,
+            Set<Integer> visited) {
+
+        if (root == null) return;
+
+        ArrayDeque<DisplayNode> stack = new ArrayDeque<>();
+
+        stack.push(new DisplayNode(root, 0));
+
+        while (!stack.isEmpty()) {
+
+            DisplayNode node = stack.pop();
+
+            // Le bouton appartient au commentaire qui l'a créé.
+            if (node.button != null) {
+
+                items.add(new CommentScreenItem(
+                        CommentScreenItem.TYPE_LOAD_MORE_REPLIES,
+                        node.button,
+                        node.level
+                ));
+
+                continue;
+            }
+
+            Comment comment = node.comment;
+
+            if (comment == null) continue;
+
+            int commentId = comment.getId();
+
+            // Empêche les doublons et les cycles.
+            if (!visited.add(commentId)) {
+                continue;
+            }
+
+            int level = node.level;
+
+            comment.setDepth(level);
+
+            Integer parentId = comment.getParentId();
+
+            Comment parent = parentId != null
+                    ? tree.comments.get(parentId)
+                    : null;
+
+            if (parent != null) {
+
+                String parentName = parent.isDeleted()
+                        ? "Commentaire supprimé"
+                        : parent.getAuthorName();
+
+                comment.setParentAuthorName(
+                        parentName != null
+                                ? parentName
+                                : "Utilisateur"
+                );
+            }
+
+            int type;
+
+            if (comment.isDeleted()) {
+                type = CommentScreenItem.TYPE_DELETED_COMMENT;
+            } else if (level == 0) {
+                type = CommentScreenItem.TYPE_COMMENT;
+            } else {
+                type = CommentScreenItem.TYPE_REPLY;
+            }
+
+            items.add(new CommentScreenItem(
+                    type,
+                    comment,
+                    level
+            ));
+
+            List<Comment> children =
+                    tree.children.get(commentId);
+
+            if (children == null || children.isEmpty()) {
+                continue;
+            }
+
+            boolean expanded =
+                    expandedCommentIds.contains(commentId);
+
+            int visibleCount = expanded
+                    ? children.size()
+                    : Math.min(
+                    INITIAL_REPLIES_COUNT,
+                    children.size()
+            );
+
+            int hiddenCount =
+                    children.size() - visibleCount;
+
+            // Ajouter le bouton AVANT les enfants dans la pile.
+            // Il sera donc affiché APRÈS leurs sous-arbres.
+            if (hiddenCount > 0 || expanded) {
+
+                stack.push(new DisplayNode(
+                        new LoadMoreRepliesItem(
+                                commentId,
+                                hiddenCount,
+                                expanded
+                        ),
+                        level + 1
+                ));
+            }
+
+            // LIFO : insertion inverse pour conserver l'ordre.
+            for (int i = visibleCount - 1; i >= 0; i--) {
+
+                Comment child = children.get(i);
+
+                if (child != null) {
+                    stack.push(new DisplayNode(
+                            child,
+                            level + 1
+                    ));
+                }
+            }
+        }
+    }
+
 
     /**
      * Organise une liste plate de commentaires en threads (Comment parent + ses réponses).
@@ -332,7 +430,8 @@ public class CommentViewModel extends AndroidViewModel {
 
         for (Comment c : flatComments) {
             if (c.getParentId() == null || c.getParentId() == 0) {
-                CommentThread thread = new CommentThread(c);
+                boolean expanded = expandedThreadIds.contains(c.getId());
+                CommentThread thread = new CommentThread(c, new ArrayList<>(), expanded);
                 parentMap.put(c.getId(), thread);
                 rootThreads.add(thread);
             }
@@ -344,7 +443,8 @@ public class CommentViewModel extends AndroidViewModel {
                 if (parentThread != null) {
                     parentThread.addReply(c);
                 } else {
-                    CommentThread thread = new CommentThread(c);
+                    boolean expanded = expandedThreadIds.contains(c.getId());
+                    CommentThread thread = new CommentThread(c, new ArrayList<>(), expanded);
                     parentMap.put(c.getId(), thread);
                     rootThreads.add(thread);
                 }
@@ -352,6 +452,33 @@ public class CommentViewModel extends AndroidViewModel {
         }
 
         return rootThreads;
+    }
+
+    public void toggleRepliesExpansion(int parentCommentId) {
+        if (!expandedThreadIds.add(parentCommentId)) {
+            expandedThreadIds.remove(parentCommentId);
+        }
+
+        List<CommentThread> currentThreads = commentThreadsLiveData.getValue();
+        if (currentThreads == null) return;
+
+        List<CommentThread> updatedThreads = new ArrayList<>();
+
+        for (CommentThread thread : currentThreads) {
+            if (thread == null || thread.getParent() == null) {
+                continue;
+            }
+
+            if (thread.getParent().getId() == parentCommentId) {
+                thread.setExpanded(
+                        expandedThreadIds.contains(parentCommentId)
+                );
+            }
+
+            updatedThreads.add(thread);
+        }
+
+        commentThreadsLiveData.setValue(updatedThreads);
     }
 
     public void submitComment(int postId, int userId, String content, Uri imageUri, Integer parentId, Runnable onSuccess, Runnable onError) {

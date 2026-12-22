@@ -25,6 +25,8 @@ public class ChatViewModel extends AndroidViewModel {
     private final ConversationRepository conversationRepository;
     private final UserRepository userRepository;
 
+    private int activeConversationId = -1;
+    private int activeUserId = -1;
     private final MutableLiveData<List<Message>> messagesLiveData = new MutableLiveData<>();
     private final MutableLiveData<Boolean> isOtherTypingLiveData = new MutableLiveData<>(false);
     private final MutableLiveData<UserPresence> receiverPresenceLiveData = new MutableLiveData<>();
@@ -59,6 +61,11 @@ public class ChatViewModel extends AndroidViewModel {
     }
 
     public void init(android.content.Context context, int conversationId, int receiverId, int currentUserId) {
+        if (activeConversationId > 0 && activeConversationId != conversationId) {
+            messageRepository.stopListeningToMessages(activeConversationId);
+        }
+        activeConversationId = conversationId;
+        activeUserId = currentUserId;
         loadMessagesPage(conversationId, currentUserId);
         listenToCloudMessages(conversationId, currentUserId);
         observeReceiverPresence(receiverId);
@@ -79,13 +86,16 @@ public class ChatViewModel extends AndroidViewModel {
         }
 
         List<Message> list = messageRepository.getMessages(conversationId);
-        messagesLiveData.setValue(list);
+        if (activeConversationId != conversationId || activeUserId != currentUserId) return;
+        messagesLiveData.postValue(new java.util.ArrayList<>(list));
     }
 
     public void listenToCloudMessages(int conversationId, int currentUserId) {
         if (conversationId <= 0) return;
         messageRepository.loadMessagesFromCloud(conversationId, () -> {
-            loadMessages(conversationId, currentUserId);
+            if (activeConversationId == conversationId && activeUserId == currentUserId) {
+                loadMessages(conversationId, currentUserId);
+            }
         });
     }
 
@@ -116,9 +126,9 @@ public class ChatViewModel extends AndroidViewModel {
                 try {
                     com.google.firebase.database.FirebaseDatabase.getInstance().getReference("conversations")
                             .child(String.valueOf(conversationId))
-                            .child("typing")
+                            .child("activity")
                             .child(String.valueOf(senderId))
-                            .setValue(false);
+                            .setValue("online");
                 } catch (Exception ignored) {}
                 new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> loadMessages(conversationId, senderId));
             }
@@ -142,6 +152,11 @@ public class ChatViewModel extends AndroidViewModel {
                 new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> loadMessages(conversationId, senderId));
             }
         }).start();
+    }
+
+    @Override protected void onCleared() {
+        messageRepository.stopAllMessageListeners();
+        super.onCleared();
     }
 
     public boolean deleteMessage(int messageId, int conversationId, int currentUserId) {

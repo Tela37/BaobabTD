@@ -280,12 +280,12 @@ public class WaveformView extends HorizontalScrollView {
             try {
                 playedColor = ContextCompat.getColor(context, R.color.audio_bar_played);
             } catch (Exception e) {
-                playedColor = Color.parseColor("#4CAF50");
+                playedColor = ContextCompat.getColor(context, R.color.color_4caf50);
             }
             try {
                 normalColor = ContextCompat.getColor(context, R.color.audio_bar_unplayed);
             } catch (Exception e) {
-                normalColor = Color.parseColor("#D0D0D0");
+                normalColor = ContextCompat.getColor(context, R.color.color_d0d0d0);
             }
 
             playedPaint.setColor(playedColor);
