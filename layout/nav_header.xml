@@ -15,8 +15,8 @@
         android:layout_height="100dp"
         android:layout_marginTop="20dp"
         android:scaleType="centerCrop"
-        android:src="@drawable/ic_profile"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+    <!-- android:src="@drawable/ic_profile"-->
 
     <TextView
         android:id="@+id/navHeaderName"

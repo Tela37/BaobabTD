@@ -123,36 +123,89 @@
         <!-- Actions Facebook -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:weightSum="3">
+            android:layout_height="wrap_content"
+            android:padding="3dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLikePost"
+                android:contentDescription="J'aime"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="44dp"
                 android:layout_weight="1"
+                android:layout_marginHorizontal="1dp"
                 android:gravity="center"
-                android:text="@string/post_action_like"
-                android:textColor="@color/text_color_bleu"
-                android:textStyle="bold"/>
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:textColor="@color/color_757575"
+                android:textAllCaps="false"
+                app:icon="@drawable/bao_like_vide"
+                app:iconGravity="textStart"
+                app:iconSize="22dp"
+                app:iconPadding="2dp"
+                app:iconTint="@null"
+                app:strokeWidth="0dp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="8dp" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCommentCount"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="44dp"
                 android:layout_weight="1"
+                android:layout_marginHorizontal="1dp"
                 android:gravity="center"
-                android:text="@string/post_action_comment"
-                android:textColor="@color/color_blue_action"/>
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:textColor="@color/color_757575"
+                android:textAllCaps="false"
+                app:icon="@drawable/bao_comment_vide"
+                app:iconGravity="textStart"
+                app:iconSize="22dp"
+                app:iconPadding="2dp"
+                app:iconTint="@null"
+                app:strokeWidth="0dp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="8dp" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSharePost"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="44dp"
                 android:layout_weight="1"
+                android:layout_marginHorizontal="1dp"
                 android:gravity="center"
-                android:text="@string/post_action_share"
-                android:textColor="@color/colorPrimary"/>
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:textColor="@color/color_757575"
+                android:textAllCaps="false"
+                app:icon="@drawable/bao_partager_vide"
+                app:iconGravity="textStart"
+                app:iconSize="22dp"
+                app:iconPadding="2dp"
+                app:iconTint="@null"
+                app:strokeWidth="0dp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="8dp" />
 
         </LinearLayout>
 
