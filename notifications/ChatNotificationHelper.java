@@ -17,6 +17,7 @@ import td.teladoum.baobab.activities.ChatActivity;
 import td.teladoum.baobab.repositories.MessageRepository;
 import td.teladoum.baobab.utils.SessionManager;
 import td.teladoum.baobab.firebase.FirebaseHelper;
+import td.teladoum.baobab.utils.ChatStateManager;
 
 /** A appeler UNIQUEMENT pour une notification de message prive. */
 public final class ChatNotificationHelper {
@@ -36,6 +37,7 @@ public final class ChatNotificationHelper {
                             int recipientId, int messageId, String senderName,
                             String messageText) {
         if (conversationId <= 0 || senderId <= 0 || recipientId <= 0 || messageId <= 0) return;
+        if (!ChatStateManager.shouldShowChatNotification(conversationId)) return;
         if (new SessionManager(context).getUserId() != recipientId) return;
 
         NotificationManager manager = (NotificationManager)
@@ -48,7 +50,7 @@ public final class ChatNotificationHelper {
             manager.createNotificationChannel(channel);
         }
 
-        int notificationId = 0x7fffffff & ("msg:" + recipientId + ":" + messageId).hashCode();
+        int notificationId = ("chat_" + conversationId).hashCode() & 0x7fffffff;
         Intent openIntent = new Intent(context, ChatActivity.class);
         openIntent.putExtra(EXTRA_CONVERSATION, conversationId);
         openIntent.putExtra("receiver_id", senderId);
@@ -81,7 +83,7 @@ public final class ChatNotificationHelper {
                 .setCategory(NotificationCompat.CATEGORY_MESSAGE)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setGroup("chat_" + recipientId + "_" + conversationId)
-                .setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true)
+                .setContentIntent(open).setAutoCancel(true)
                 .addAction(new NotificationCompat.Action.Builder(0, "Repondre", reply)
                         .addRemoteInput(input).setAllowGeneratedReplies(true).build())
                 .addAction(0, "Marquer comme lu", read)
@@ -133,13 +135,16 @@ public final class ChatNotificationHelper {
                     }
                 }).start();
             } else if (ACTION_READ.equals(action)) {
-                FirebaseHelper.getInstance().getRealtimeDb().getReference("messages")
-                        .child(String.valueOf(conversation)).child(String.valueOf(message))
-                        .child("read").setValue(true)
-                        .addOnSuccessListener(unused ->
-                                NotificationManagerCompat.from(context).cancel(notification))
-                        .addOnFailureListener(error ->
-                                Log.e("ChatNotification", "Lecture non enregistree", error));
+                com.google.firebase.database.DatabaseReference ref = FirebaseHelper.getInstance()
+                        .getRealtimeDb().getReference("messages")
+                        .child(String.valueOf(conversation)).child(String.valueOf(message));
+                ref.get().addOnSuccessListener(snapshot -> {
+                    Integer actualSender = snapshot.child("senderId").getValue(Integer.class);
+                    if (actualSender == null || actualSender == recipient) return;
+                    ref.child("read").setValue(true)
+                            .addOnSuccessListener(unused -> NotificationManagerCompat.from(context).cancel(notification))
+                            .addOnFailureListener(error -> Log.e("ChatNotification", "Lecture non enregistree", error));
+                });
             }
         }
     }

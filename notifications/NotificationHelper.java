@@ -20,6 +20,7 @@ import td.teladoum.baobab.activities.CallActivity;
 import td.teladoum.baobab.activities.ChatActivity;
 import td.teladoum.baobab.activities.GroupChatActivity;
 import td.teladoum.baobab.activities.NotificationActivity;
+import td.teladoum.baobab.utils.ChatStateManager;
 
 public class NotificationHelper {
 
@@ -90,19 +91,20 @@ public class NotificationHelper {
     }
 
     public static void showChatNotification(Context context,
-                                          String title,
-                                          String body,
-                                          int conversationId,
-                                          String receiverName) {
+                                            String title,
+                                            String body,
+                                            int conversationId,
+                                            String receiverName) {
         showChatNotification(context, title, body, conversationId, receiverName, null);
     }
 
     public static void showChatNotification(Context context,
-                                          String title,
-                                          String body,
-                                          int conversationId,
-                                          String receiverName,
-                                          String profileImageUrl) {
+                                            String title,
+                                            String body,
+                                            int conversationId,
+                                            String receiverName,
+                                            String profileImageUrl) {
+        if (conversationId > 0 && !ChatStateManager.shouldShowChatNotification(conversationId)) return;
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
@@ -118,7 +120,7 @@ public class NotificationHelper {
         intent.putExtra("receiver_name", receiverName);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
-        int notifId = conversationId != 0 ? Math.abs(("chat_" + conversationId).hashCode()) : 100;
+        int notifId = conversationId != 0 ? (("chat_" + conversationId).hashCode() & 0x7fffffff) : 100;
 
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
@@ -171,8 +173,8 @@ public class NotificationHelper {
                 context.getString(R.string.btn_reply),
                 replyPendingIntent
         )
-        .addRemoteInput(remoteInput)
-        .build();
+                .addRemoteInput(remoteInput)
+                .build();
 
         // 2. J'aime 👍
         Intent likeIntent = new Intent(context, NotificationReplyReceiver.class);
@@ -234,11 +236,12 @@ public class NotificationHelper {
     }
 
     public static void showGroupChatNotification(Context context,
-                                               String title,
-                                               String body,
-                                               int groupId,
-                                               String groupName,
-                                               String profileImageUrl) {
+                                                 String title,
+                                                 String body,
+                                                 int groupId,
+                                                 String groupName,
+                                                 String profileImageUrl) {
+        if (groupId > 0 && !ChatStateManager.shouldShowGroupNotification(groupId)) return;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
@@ -252,7 +255,7 @@ public class NotificationHelper {
         intent.putExtra("group_id", groupId);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
-        int notifId = groupId != 0 ? Math.abs(("group_" + groupId).hashCode()) : 200;
+        int notifId = groupId != 0 ? (("group_" + groupId).hashCode() & 0x7fffffff) : 200;
 
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
@@ -390,9 +393,9 @@ public class NotificationHelper {
     }
 
     public static void showIncomingCallNotification(Context context,
-                                                  String callerName,
-                                                  String targetUserId,
-                                                  String callId) {
+                                                    String callerName,
+                                                    String targetUserId,
+                                                    String callId) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
