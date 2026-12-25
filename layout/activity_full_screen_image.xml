@@ -38,13 +38,26 @@
         android:id="@+id/btnClose"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_gravity="top|end"
+        android:layout_gravity="top|start"
         android:layout_margin="16dp"
         android:background="@color/color_overlay_66000000"
         android:contentDescription="@string/close"
         android:elevation="6dp"
         android:padding="12dp"
         android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="@android:color/white" />
+
+    <ImageButton
+        android:id="@+id/btnMoreOptions"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:background="@color/color_overlay_66000000"
+        android:contentDescription="Options"
+        android:elevation="6dp"
+        android:padding="12dp"
+        android:src="@drawable/ic_more_dots"
         app:tint="@android:color/white" />
 
     <!-- Container inférieur Facebook-style pour les publications -->
