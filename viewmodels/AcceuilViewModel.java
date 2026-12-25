@@ -185,13 +185,36 @@ public class AcceuilViewModel extends AndroidViewModel {
         return success;
     }
 
+    private String uploadVideoToFirebaseStorage(android.net.Uri videoUri) {
+        if (videoUri == null) return null;
+        try {
+            com.google.firebase.storage.StorageReference storageRef = com.google.firebase.storage.FirebaseStorage.getInstance().getReference()
+                    .child("post_videos/video_" + System.currentTimeMillis() + "_" + java.util.UUID.randomUUID().toString() + ".mp4");
+            
+            com.google.android.gms.tasks.Task<com.google.firebase.storage.UploadTask.TaskSnapshot> uploadTask = storageRef.putFile(videoUri);
+            com.google.android.gms.tasks.Tasks.await(uploadTask);
+            
+            com.google.android.gms.tasks.Task<android.net.Uri> urlTask = storageRef.getDownloadUrl();
+            android.net.Uri downloadUri = com.google.android.gms.tasks.Tasks.await(urlTask);
+            return downloadUri != null ? downloadUri.toString() : null;
+        } catch (Exception e) {
+            android.util.Log.e("AcceuilViewModel", "Failed to upload video to Firebase Storage", e);
+            return null;
+        }
+    }
+
     public void publishNewPost(int userId, String content, List<android.net.Uri> imageUris, android.net.Uri singleImageUri, android.net.Uri videoUri, boolean isSensitive) {
         postPublishLoadingLiveData.postValue(true);
 
         new Thread(() -> {
             String videoPath = null;
             if (videoUri != null) {
-                videoPath = td.teladoum.baobab.utils.ImageUtils.saveVideoToInternalStorage(getApplication(), videoUri);
+                if (PostRepository.isNetworkAvailable(getApplication())) {
+                    videoPath = uploadVideoToFirebaseStorage(videoUri);
+                }
+                if (videoPath == null) {
+                    videoPath = td.teladoum.baobab.utils.ImageUtils.saveVideoToInternalStorage(getApplication(), videoUri);
+                }
             }
 
             String imagePath = null;
