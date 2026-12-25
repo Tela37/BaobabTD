@@ -2,6 +2,7 @@ package td.teladoum.baobab.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -181,7 +182,12 @@ public class PersonnelProfilActivity extends AppCompatActivity {
             amiBtnProfilAct.setText(getString(R.string.friends_count_format, friendsCount));
         }
         if (blocageBtnProfil != null) {
-            blocageBtnProfil.setText(getString(R.string.blocked_count_format, blockedCount));
+            if (blockedCount > 0) {
+                blocageBtnProfil.setVisibility(View.VISIBLE);
+                blocageBtnProfil.setText(getString(R.string.blocked_count_format, blockedCount));
+            } else {
+                blocageBtnProfil.setVisibility(View.GONE);
+            }
         }
 
         User user = userRepository.getUserById(currentUserId);

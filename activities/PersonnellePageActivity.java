@@ -498,6 +498,20 @@ public class PersonnellePageActivity extends AppCompatActivity {
             imgPersonalPostImageIcon.setOnClickListener(v -> launchPostImageCropper());
         }
 
+        Button btnPostTypePost = findViewById(R.id.btnPostTypePost);
+        Button btnPostTypeLive = findViewById(R.id.btnPostTypeLive);
+        Button btnManagePosts = findViewById(R.id.btnManagePosts);
+
+        if (btnPostTypePost != null) {
+            btnPostTypePost.setOnClickListener(v -> showCreatePostDialog(null));
+        }
+        if (btnPostTypeLive != null) {
+            btnPostTypeLive.setOnClickListener(v -> Toasty.info(this, "Démarrage d'une vidéo en direct (Live)...", Toast.LENGTH_SHORT).show());
+        }
+        if (btnManagePosts != null) {
+            btnManagePosts.setOnClickListener(v -> showManagePostsDialog());
+        }
+
         // Tabs listeners
         if (tabPhotos != null) {
             tabPhotos.setOnClickListener(v -> showUserPhotosDialog());
@@ -926,13 +940,9 @@ public class PersonnellePageActivity extends AppCompatActivity {
         if (cardReelsSection != null) cardReelsSection.setVisibility(View.VISIBLE);
 
         for (Post post : videoPosts) {
-            View reelCard = LayoutInflater.from(this).inflate(R.layout.item_photo, layoutReelsContainer, false);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dpToPx(110), dpToPx(170));
-            params.setMargins(0, 0, dpToPx(8), 0);
-            reelCard.setLayoutParams(params);
-
-            ImageView imgPhoto = reelCard.findViewById(R.id.imgItemPhoto);
-            TextView tvLabel = reelCard.findViewById(R.id.tvPhotoLabel);
+            View reelCard = LayoutInflater.from(this).inflate(R.layout.item_reel_card, layoutReelsContainer, false);
+            ImageView imgPhoto = reelCard.findViewById(R.id.imgReelThumbnail);
+            TextView tvLabel = reelCard.findViewById(R.id.tvReelCardLabel);
 
             if (tvLabel != null) {
                 tvLabel.setText("Reel");
@@ -1511,5 +1521,63 @@ public class PersonnellePageActivity extends AppCompatActivity {
 
     private int dpToPx(int dp) {
         return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+
+    private void showManagePostsDialog() {
+        List<Post> userPosts = postRepository.getPostsByUserId(currentUserId, currentUserId);
+        if (userPosts.isEmpty()) {
+            Toasty.info(this, "Aucune publication à gérer", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] postTitles = new String[userPosts.size()];
+        for (int i = 0; i < userPosts.size(); i++) {
+            Post p = userPosts.get(i);
+            String snippet = p.getContent() != null && !p.getContent().isEmpty() ? p.getContent() : "Publication média";
+            if (snippet.length() > 30) snippet = snippet.substring(0, 30) + "...";
+            postTitles[i] = (p.isPinned() ? "📌 [Épinglé] " : "") + snippet + " (" + (p.getCreatedAt() != null ? p.getCreatedAt() : "") + ")";
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Gérer vos publications")
+                .setItems(postTitles, (dialog, which) -> {
+                    Post selectedPost = userPosts.get(which);
+                    showSinglePostManagementDialog(selectedPost);
+                })
+                .setNegativeButton("Fermer", null)
+                .show();
+    }
+
+    private void showSinglePostManagementDialog(Post post) {
+        String[] actions = {
+            post.isPinned() ? "Désépingler du profil" : "Épingler au profil",
+            "Supprimer la publication",
+            "Annuler"
+        };
+        new AlertDialog.Builder(this)
+                .setTitle("Action sur la publication")
+                .setItems(actions, (dialog, which) -> {
+                    if (which == 0) {
+                        boolean pinned = postRepository.togglePinPost(post.getId(), currentUserId);
+                        Toasty.info(this, pinned ? "Publication épinglée" : "Publication désépinglée", Toast.LENGTH_SHORT).show();
+                        loadUserDataAndPosts();
+                    } else if (which == 1) {
+                        new AlertDialog.Builder(this)
+                                .setTitle("Supprimer")
+                                .setMessage("Voulez-vous vraiment supprimer cette publication ?")
+                                .setPositiveButton("Supprimer", (d, w) -> {
+                                    boolean deleted = postRepository.deletePost(post.getId(), currentUserId);
+                                    if (deleted) {
+                                        Toasty.success(this, "Publication supprimée", Toast.LENGTH_SHORT).show();
+                                        loadUserDataAndPosts();
+                                    } else {
+                                        Toasty.error(this, "Erreur de suppression", Toast.LENGTH_SHORT).show();
+                                    }
+                                })
+                                .setNegativeButton("Annuler", null)
+                                .show();
+                    }
+                })
+                .show();
     }
 }

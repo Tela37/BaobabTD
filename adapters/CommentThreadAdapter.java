@@ -168,12 +168,14 @@ public class CommentThreadAdapter extends RecyclerView.Adapter<RecyclerView.View
                 imgPostImage.setVisibility(View.GONE);
             }
 
-            tvLikesCount.setText(post.getLikesCount() + " J'aime");
+            tvLikesCount.setText(ctx.getString(R.string.likes_count_format, post.getLikesCount()));
             if (tvCommentsCount != null) {
-                tvCommentsCount.setText(post.getCommentsCount() + " commentaires");
+                tvCommentsCount.setText(ctx.getString(R.string.comments_count_format, post.getCommentsCount()));
             }
             if (tvSharesCount != null) {
-                tvSharesCount.setText(post.getSharesCount() + " partages");
+                int shares = post.getSharesCount();
+                tvSharesCount.setText(String.valueOf(shares));
+                tvSharesCount.setVisibility(shares > 0 ? View.VISIBLE : View.GONE);
             }
 
             if (btnLikePost != null) {

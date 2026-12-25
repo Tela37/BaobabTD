@@ -224,6 +224,8 @@ public class FirebaseHelper {
         putIfNotNull(map, "city", user.getCity());
         putIfNotNull(map, "country", user.getCountry());
         putIfNotNull(map, "profile_image", user.getProfileImage());
+        putIfNotNull(map, "cover_image", user.getCoverImage());
+        putIfNotNull(map, "coverImage", user.getCoverImage());
         putIfNotNull(map, "profession", user.getProfession());
         putIfNotNull(map, "relationship_status", user.getRelationshipStatus());
         putIfNotNull(map, "gender", user.getGender());
@@ -452,29 +454,10 @@ public class FirebaseHelper {
             return;
         }
 
-        String firebaseUid = null;
-        try {
-            UserRepository userRepo = new UserRepository();
-            User u = userRepo.getUserById(userId);
-            if (u != null && u.getFirebaseUid() != null && !u.getFirebaseUid().isEmpty()) {
-                firebaseUid = u.getFirebaseUid();
-            }
-        } catch (Exception ignored) {}
-        if (firebaseUid == null || firebaseUid.isEmpty()) {
-            try {
-                if (auth.getCurrentUser() != null) {
-                    firebaseUid = auth.getCurrentUser().getUid();
-                }
-            } catch (Exception ignored) {}
-        }
-        if (firebaseUid == null || firebaseUid.isEmpty()) {
-            firebaseUid = String.valueOf(userId);
-        }
-
         DatabaseReference ref =
                 realtimeDb.getReference("post_reactions")
                         .child(String.valueOf(postId))
-                        .child(firebaseUid);
+                        .child(String.valueOf(userId));
 
         boolean remove =
                 reactionType == null

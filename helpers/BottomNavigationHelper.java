@@ -24,6 +24,7 @@ import td.teladoum.baobab.utils.SessionManager;
 public class BottomNavigationHelper {
 
     public static final String TAB_HOME = "HOME";
+    public static final String TAB_REELS = "REELS";
     public static final String TAB_LIBRARY = "LIBRARY";
     public static final String TAB_FRIENDS = "FRIENDS";
     public static final String TAB_MARKETPLACE = "MARKETPLACE";
@@ -35,6 +36,7 @@ public class BottomNavigationHelper {
         if (activity == null) return;
 
         View btnHome = activity.findViewById(R.id.btnNavHome);
+        View btnReels = activity.findViewById(R.id.btnNavReels);
         View btnLibrary = activity.findViewById(R.id.btnNavLibrary);
         View btnFriends = activity.findViewById(R.id.btnNavFriends);
         View btnMarketplace = activity.findViewById(R.id.btnNavMarketplace);
@@ -42,6 +44,7 @@ public class BottomNavigationHelper {
         View btnProfile = activity.findViewById(R.id.btnNavProfile);
 
         ImageView imgHome = activity.findViewById(R.id.imgNavHome);
+        ImageView imgReels = activity.findViewById(R.id.imgNavReels);
         ImageView imgLibrary = activity.findViewById(R.id.imgNavLibrary);
         ImageView imgFriends = activity.findViewById(R.id.imgNavFriends);
         ImageView imgMarketplace = activity.findViewById(R.id.imgNavMarketplace);
@@ -52,12 +55,13 @@ public class BottomNavigationHelper {
         int inactiveColor = ContextCompat.getColor(activity, R.color.nav_icon_color);
 
         if (imgHome != null) imgHome.setColorFilter(TAB_HOME.equals(activeTab) ? activeColor : inactiveColor);
+        if (imgReels != null) imgReels.setColorFilter(TAB_REELS.equals(activeTab) ? activeColor : inactiveColor);
         if (imgLibrary != null) imgLibrary.setColorFilter(TAB_LIBRARY.equals(activeTab) ? activeColor : inactiveColor);
         if (imgFriends != null) imgFriends.setColorFilter(TAB_FRIENDS.equals(activeTab) ? activeColor : inactiveColor);
         if (imgMarketplace != null) imgMarketplace.setColorFilter(TAB_MARKETPLACE.equals(activeTab) ? activeColor : inactiveColor);
         if (imgInstitutions != null) imgInstitutions.setColorFilter(TAB_INSTITUTIONS.equals(activeTab) ? activeColor : inactiveColor);
 
-        // Chargement de la photo de profil de l'utilisateur sur l'icône Profil
+        // Chargement de la photo de profil et de l'indicateur vidéo story sur l'icône Profil
         SessionManager sessionManager = new SessionManager(activity);
         int userId = sessionManager.getUserId();
 
@@ -66,6 +70,42 @@ public class BottomNavigationHelper {
             td.teladoum.baobab.models.User user = userRepo.getUserById(userId);
             String avatar = (user != null && user.getProfileImage() != null) ? user.getProfileImage() : sessionManager.getProfileImage();
             ImageUtils.loadProfileImage(activity, avatar, imgProfileAvatar);
+
+            td.teladoum.baobab.repositories.StoryRepository storyRepo = new td.teladoum.baobab.repositories.StoryRepository(activity);
+            storyRepo.loadStoriesFromCloud(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                java.util.List<td.teladoum.baobab.models.Story> recentStories = storyRepo.getRecentStories();
+                boolean hasActiveStory = false;
+                boolean hasUnreadStory = false;
+                for (td.teladoum.baobab.models.Story s : recentStories) {
+                    if (s.getUserId() == userId) {
+                        hasActiveStory = true;
+                        boolean viewed = false;
+                        if (s.getViews() != null) {
+                            for (td.teladoum.baobab.models.StoryView sv : s.getViews().values()) {
+                                if (sv.getUserId() == userId) {
+                                    viewed = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!viewed) {
+                            hasUnreadStory = true;
+                        }
+                    }
+                }
+                if (hasActiveStory) {
+                    if (hasUnreadStory) {
+                        imgProfileAvatar.setBackgroundResource(R.drawable.bg_story_ring_blue);
+                    } else {
+                        imgProfileAvatar.setBackgroundResource(R.drawable.bg_story_ring_gray);
+                    }
+                    imgProfileAvatar.setPadding(6, 6, 6, 6);
+                } else {
+                    imgProfileAvatar.setBackgroundResource(android.R.color.transparent);
+                    imgProfileAvatar.setPadding(0, 0, 0, 0);
+                }
+            });
         }
 
         // Écouteurs de clics pour la navigation directe
@@ -74,6 +114,15 @@ public class BottomNavigationHelper {
                 if (!TAB_HOME.equals(activeTab)) {
                     Intent intent = new Intent(activity, AcceuilActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    activity.startActivity(intent);
+                }
+            });
+        }
+
+        if (btnReels != null) {
+            btnReels.setOnClickListener(v -> {
+                if (!TAB_REELS.equals(activeTab)) {
+                    Intent intent = new Intent(activity, td.teladoum.baobab.activities.ReelsActivity.class);
                     activity.startActivity(intent);
                 }
             });

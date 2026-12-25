@@ -254,11 +254,11 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             android.util.Log.e(
                     "CommentScreenAdapter",
-                    "Incohérence DiffUtil : "
-                            + preparedItems.size()
-                            + " éléments contre "
-                            + newSnapshots.size()
-                            + " instantanés"
+                    String.format(java.util.Locale.ROOT,
+                            "Incohérence DiffUtil :" +
+                                    " %d éléments contre %d instantanés",
+                            preparedItems.size(),
+                            newSnapshots.size())
             );
 
             return;
@@ -465,8 +465,12 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
                 tvPostContent.setVisibility(View.GONE);
             }
 
-            tvCommentsCount.setText(post.getCommentsCount() + " commentaires");
-            tvSharesCount.setText(post.getSharesCount() + " partages");
+            tvCommentsCount.setText(ctx.getString(R.string.comments_count_format, post.getCommentsCount()));
+            if (tvSharesCount != null) {
+                int shares = post.getSharesCount();
+                tvSharesCount.setText(String.valueOf(shares));
+                tvSharesCount.setVisibility(shares > 0 ? View.VISIBLE : View.GONE);
+            }
 
             updateLikeState(post, this);
             bindImages(post, this, listener);
@@ -512,7 +516,7 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
                 holder.btnLikePost.setContentDescription("J'aime");
             }
 
-            holder.tvLikesCount.setText(post.getLikesCount() + " J'aime");
+            holder.tvLikesCount.setText(holder.itemView.getContext().getString(R.string.likes_count_format, post.getLikesCount()));
         }
 
         private void bindImages(Post post, PostHeaderViewHolder holder, OnCommentScreenListener listener) {
@@ -678,7 +682,7 @@ public class CommentScreenAdapter extends RecyclerView.Adapter<RecyclerView.View
             }
 
             tvCommentLikesCount.setVisibility(View.VISIBLE);
-            tvCommentLikesCount.setText(comment.getLikesCount() + " J'aime");
+            tvCommentLikesCount.setText(ctx.getString(R.string.likes_count_format, comment.getLikesCount()));
 
             if (comment.getImagePath() != null && !comment.getImagePath().trim().isEmpty() && !comment.getImagePath().equalsIgnoreCase("null")) {
                 imgCommentImage.setVisibility(View.VISIBLE);

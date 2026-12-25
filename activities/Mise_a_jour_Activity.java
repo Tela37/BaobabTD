@@ -28,6 +28,8 @@ import com.canhub.cropper.CropImageView;
 import java.util.Calendar;
 
 import es.dmoral.toasty.Toasty;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import td.teladoum.baobab.R;
 import td.teladoum.baobab.firebase.FirebaseHelper;
 import td.teladoum.baobab.models.User;
@@ -145,7 +147,7 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerGender.setAdapter(adapter);
 
-        populateUserData();
+        populateUserData(true);
 
         userRepository.syncAllUsersFromCloud(() -> {
             if (isFinishing() || isDestroyed()) return;
@@ -153,7 +155,7 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
             if (currentUser == null && sessionManager.getEmail() != null && !sessionManager.getEmail().isEmpty()) {
                 currentUser = userRepository.getUserByEmail(sessionManager.getEmail());
             }
-            populateUserData();
+            populateUserData(false);
         });
 
         imgUpdateProfileAvatar.setOnClickListener(v -> launchImageCropper());
@@ -206,7 +208,11 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
      * Remplit les champs de l'interface avec les informations existantes de l'utilisateur.
      */
     private void populateUserData() {
-        if (userEditedForm || saving) return;
+        populateUserData(false);
+    }
+
+    private void populateUserData(boolean force) {
+        if (!force && (userEditedForm || saving)) return;
         applyingProfile = true;
         try {
             if (currentUser == null) {
@@ -222,11 +228,11 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
                 return;
             }
 
-            if (currentUser.getLastName() != null && !currentUser.getLastName().isEmpty()) {
-                etUpdateLastName.setText(currentUser.getLastName());
+            if (etUpdateLastName != null) {
+                etUpdateLastName.setText(currentUser.getLastName() != null ? currentUser.getLastName() : "");
             }
-            if (currentUser.getFirstName() != null && !currentUser.getFirstName().isEmpty()) {
-                etUpdateFirstName.setText(currentUser.getFirstName());
+            if (etUpdateFirstName != null) {
+                etUpdateFirstName.setText(currentUser.getFirstName() != null ? currentUser.getFirstName() : "");
             }
             if ((currentUser.getLastName() == null || currentUser.getLastName().isEmpty()) &&
                     (currentUser.getFirstName() == null || currentUser.getFirstName().isEmpty()) &&
@@ -236,24 +242,24 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
                 if (parts.length > 1 && etUpdateLastName != null) etUpdateLastName.setText(parts[1]);
             }
 
-            if (currentUser.getDob() != null) etUpdateDob.setText(currentUser.getDob());
-            if (currentUser.getProfession() != null) etUpdateProfession.setText(currentUser.getProfession());
-            if (currentUser.getBio() != null) etUpdateBio.setText(currentUser.getBio());
-            if (currentUser.getRelationshipStatus() != null) etUpdateRelationshipStatus.setText(currentUser.getRelationshipStatus());
-            if (currentUser.getPhone() != null) etUpdateTelephone.setText(currentUser.getPhone());
+            if (etUpdateDob != null) etUpdateDob.setText(currentUser.getDob() != null ? currentUser.getDob() : "");
+            if (etUpdateProfession != null) etUpdateProfession.setText(currentUser.getProfession() != null ? currentUser.getProfession() : "");
+            if (etUpdateBio != null) etUpdateBio.setText(currentUser.getBio() != null ? currentUser.getBio() : "");
+            if (etUpdateRelationshipStatus != null) etUpdateRelationshipStatus.setText(currentUser.getRelationshipStatus() != null ? currentUser.getRelationshipStatus() : "");
+            if (etUpdateTelephone != null) etUpdateTelephone.setText(currentUser.getPhone() != null ? currentUser.getPhone() : "");
 
             String emailToDisplay = currentUser.getEmail() != null ? currentUser.getEmail() : sessionManager.getEmail();
             if (emailToDisplay != null && tvUpdateEmail != null) tvUpdateEmail.setText(emailToDisplay);
 
-            if (currentUser.getNeighborhood() != null) etUpdateNeighborhood.setText(currentUser.getNeighborhood());
-            if (currentUser.getCity() != null) etUpdateCity.setText(currentUser.getCity());
-            if (currentUser.getCountry() != null) etUpdateCountry.setText(currentUser.getCountry());
-            if (currentUser.getProfileImage() != null && !currentUser.getProfileImage().isEmpty()) {
+            if (etUpdateNeighborhood != null) etUpdateNeighborhood.setText(currentUser.getNeighborhood() != null ? currentUser.getNeighborhood() : "");
+            if (etUpdateCity != null) etUpdateCity.setText(currentUser.getCity() != null ? currentUser.getCity() : "");
+            if (etUpdateCountry != null) etUpdateCountry.setText(currentUser.getCountry() != null ? currentUser.getCountry() : "");
+            if (currentUser.getProfileImage() != null && !currentUser.getProfileImage().isEmpty() && imgUpdateProfileAvatar != null) {
                 ImageUtils.loadProfileImage(this, currentUser.getProfileImage(), imgUpdateProfileAvatar);
             }
 
             String gender = currentUser.getGender();
-            if (gender != null && spinnerGender != null) {
+            if (gender != null && !gender.isEmpty() && spinnerGender != null) {
                 ArrayAdapter adapter = (ArrayAdapter) spinnerGender.getAdapter();
                 if (adapter != null) {
                     int position = adapter.getPosition(gender);
@@ -389,7 +395,7 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
         String city = etUpdateCity.getText().toString().trim();
         String country = etUpdateCountry.getText().toString().trim();
 
-        if (spinnerGender.getSelectedItemPosition() == 0 || gender.isEmpty() || gender.contains("Choisir") || gender.contains("Select") || gender.contains("اختر") || gender.contains("选择")) {
+        if (spinnerGender.getSelectedItemPosition() == 0 || gender.isEmpty()) {
             Toasty.warning(this, getString(R.string.toast_select_gender), Toasty.LENGTH_SHORT).show();
             return;
         }
@@ -442,6 +448,20 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
                                        String neighborhood, String city, String country, String imagePath,
                                        String profession, String relationshipStatus, String gender,
                                        String telephone, String bio) {
+        FirebaseUser fbUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (fbUser == null) {
+            android.util.Log.e("Mise_a_jour_Activity", getString(R.string.unauthenticated_user));
+            showSaving(false);
+            Toasty.error(this, getString(R.string.unauthenticated_user), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String uid = fbUser.getUid();
+
+        User u = userRepository.getUserById(currentUserId);
+        if (u != null) {
+            u.setFirebaseUid(uid);
+        }
+
         boolean updated = userRepository.updateUserProfile(
                 currentUserId, firstName, lastName, dob, neighborhood, city, country,
                 imagePath, profession, relationshipStatus, gender, telephone, bio
@@ -452,11 +472,12 @@ public class Mise_a_jour_Activity extends AppCompatActivity {
             String combinedName = ((lastName != null ? lastName : "") + " " + (firstName != null ? firstName : "")).trim();
             User updatedUser = currentUser != null ? currentUser : userRepository.getUserById(currentUserId);
             if (updatedUser != null) {
+                updatedUser.setFirebaseUid(uid);
                 FirebaseHelper.getInstance().syncUserToRealtimeDbWithListener(
                         updatedUser,
                         aVoid -> {
                             if (isFinishing() || isDestroyed()) return;
-                            sessionManager.createSession(currentUserId, combinedName, sessionManager.getEmail(), imagePath, updatedUser.getFirebaseUid() != null ? updatedUser.getFirebaseUid() : sessionManager.getFirebaseUid());
+                            sessionManager.createSession(currentUserId, combinedName, sessionManager.getEmail(), imagePath, uid);
                             setResult(RESULT_OK);
                             Toasty.success(this, getString(R.string.toast_profile_updated), Toast.LENGTH_SHORT).show();
                             finish();

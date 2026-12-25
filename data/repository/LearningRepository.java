@@ -263,36 +263,29 @@ public class LearningRepository {
     }
 
     public void toggleFavorite(String livreId, OnFavoriteToggleListener listener) {
-        Livre l = livreCache.get(livreId);
-        if (l != null) {
-            boolean newState = !l.isFavorite();
-            l.setFavorite(newState);
-
-            if (context != null) {
-                try {
-                    SessionManager sm = new SessionManager(context);
-                    int userId = sm.getUserId();
-                    if (userId > 0) {
-                        FirebaseHelper.getInstance()
-                                .getRealtimeDb()
-                                .getReference("favorites")
-                                .child(String.valueOf(userId))
-                                .child(livreId)
-                                .setValue(newState);
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Erreur persistance favori Firebase", e);
-                }
-            }
-
-            if (listener != null) {
-                listener.onResult(true, newState);
-            }
-        } else {
-            if (listener != null) {
-                listener.onResult(false, false);
-            }
+        Livre livre = livreCache.get(livreId);
+        if (livre == null || context == null) {
+            if (listener != null) listener.onResult(false, false);
+            return;
         }
+        int userId = new SessionManager(context).getUserId();
+        if (userId <= 0) {
+            if (listener != null) listener.onResult(false, livre.isFavorite());
+            return;
+        }
+        boolean next = !livre.isFavorite();
+        FirebaseHelper.getInstance().getRealtimeDb().getReference("favorites")
+                .child(String.valueOf(userId))
+                .child(FirebaseKeyUtils.encodeKey(livreId))
+                .setValue(next ? true : null)
+                .addOnSuccessListener(unused -> {
+                    livre.setFavorite(next);
+                    if (listener != null) listener.onResult(true, next);
+                })
+                .addOnFailureListener(error -> {
+                    Log.e(TAG, "Favori non enregistre", error);
+                    if (listener != null) listener.onResult(false, livre.isFavorite());
+                });
     }
 
     private void notifyError(RepositoryCallback<?> callback, String message, Exception e) {
@@ -602,7 +595,7 @@ public class LearningRepository {
         if (context == null) return questions;
         questions.add(new QuizQuestion("q1", context.getString(R.string.quiz_q1_text), List.of(context.getString(R.string.quiz_q1_opt1), context.getString(R.string.quiz_q1_opt2), context.getString(R.string.quiz_q1_opt3), context.getString(R.string.quiz_q1_opt4)), 0, context.getString(R.string.quiz_q1_explanation), context.getString(R.string.subject_math), context.getString(R.string.level_lycee)));
         questions.add(new QuizQuestion("q2", context.getString(R.string.quiz_q2_text), List.of(context.getString(R.string.quiz_q2_opt1), context.getString(R.string.quiz_q2_opt2), context.getString(R.string.quiz_q2_opt3), context.getString(R.string.quiz_q2_opt4)), 1, context.getString(R.string.quiz_q2_explanation), context.getString(R.string.subject_history), context.getString(R.string.level_college)));
-        questions.add(new QuizQuestion("q3", context.getString(R.string.quiz_q3_text), List.of(context.getString(R.string.quiz_q3_opt1), context.getString(R.string.quiz_q3_opt2), context.getString(R.string.quiz_q3_opt3), context.getString(R.string.quiz_q3_opt4)), 1, context.getString(R.string.quiz_q3_explanation), context.getString(R.string.subject_physics), context.getString(R.string.level_lycee)));
+
         questions.add(new QuizQuestion("q3", context.getString(R.string.quiz_q3_text), List.of(context.getString(R.string.quiz_q3_opt1), context.getString(R.string.quiz_q3_opt2), context.getString(R.string.quiz_q3_opt3), context.getString(R.string.quiz_q3_opt4)), 1, context.getString(R.string.quiz_q3_explanation), context.getString(R.string.subject_physics), context.getString(R.string.level_lycee)));
         return questions;
     }

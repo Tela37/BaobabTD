@@ -467,12 +467,12 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             holder.btnLikePost.setText("🥰");
             holder.btnLikePost.setContentDescription("Solidaire");
         } else if (isLike) {
-            holder.btnLikePost.setIconResource(R.drawable.bao_like_rempli);
+            holder.btnLikePost.setIconResource(R.drawable.ic_like_facebook_active);
             holder.btnLikePost.setIconTint(android.content.res.ColorStateList.valueOf(greenColor));
             holder.btnLikePost.setContentDescription("Annuler J'aime");
         } else {
-            holder.btnLikePost.setIconResource(R.drawable.bao_like_vide);
-            holder.btnLikePost.setIconTint(android.content.res.ColorStateList.valueOf(grayColor));
+            holder.btnLikePost.setIconResource(R.drawable.ic_like_facebook);
+            holder.btnLikePost.setIconTint(null);
         }
         // Espacement entre l'icône et le texte
         int spacing = (int) (
@@ -481,6 +481,16 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         );
 
         holder.btnLikePost.setCompoundDrawablePadding(spacing);
+
+        int likesCount = Math.max(0, post.getLikesCount());
+        if (holder.btnLikePost != null) {
+            String currentText = holder.btnLikePost.getText().toString();
+            if (!currentText.isEmpty() && !currentText.matches("\\d+")) {
+                holder.btnLikePost.setText(currentText + (likesCount > 0 ? " " + likesCount : ""));
+            } else {
+                holder.btnLikePost.setText(likesCount > 0 ? String.valueOf(likesCount) : "");
+            }
+        }
 
         holder.btnLikePost.setOnClickListener(v -> {
             animateLikeButton(holder.btnLikePost);
@@ -501,7 +511,8 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         });
 
         if (holder.btnCommentPost != null) {
-            holder.btnCommentPost.setText(String.valueOf(post.getCommentsCount()));
+            int cCount = Math.max(0, post.getCommentsCount());
+            holder.btnCommentPost.setText(cCount > 0 ? String.valueOf(cCount) : "");
             holder.btnCommentPost.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onCommentClick(post);
@@ -510,7 +521,8 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         }
 
         if (holder.btnSharePost != null) {
-            holder.btnSharePost.setText("");
+            int sCount = Math.max(0, post.getSharesCount());
+            holder.btnSharePost.setText(sCount > 0 ? String.valueOf(sCount) : "");
             holder.btnSharePost.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onShareClick(post);
@@ -518,31 +530,38 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             });
         }
 
-        if (holder.tvSharesCount != null) {
-            int sharesCount = Math.max(0, post.getSharesCount());
-            if (sharesCount > 0) {
-                holder.tvSharesCount.setVisibility(View.VISIBLE);
-                String sharesText = sharesCount == 1 ? "1 partage" : sharesCount + " partages";
-                holder.tvSharesCount.setText(sharesText);
-            } else {
-                holder.tvSharesCount.setText("");
-                holder.tvSharesCount.setVisibility(View.GONE);
-            }
-        }
-
-        if (holder.btnReportPost != null) {
-            holder.btnReportPost.setOnClickListener(v -> {
-                if (listener != null) {
-                    listener.onReportClick(post);
-                }
+        if (holder.btnSavePost != null) {
+            holder.btnSavePost.setOnClickListener(v -> {
+                PostRepository repo = new PostRepository(holder.itemView.getContext());
+                boolean saved = repo.toggleSavePost(post.getId(), currentUserId);
+                ToastUtils.showInfo(holder.itemView.getContext(), saved ? "Publication enregistrée" : "Publication retirée des enregistrés");
             });
         }
 
-        if (holder.ibEditPost != null) {
-            holder.ibEditPost.setVisibility(View.GONE);
-        }
-        if (holder.ibDeletePost != null) {
-            holder.ibDeletePost.setVisibility(View.GONE);
+        if (post.getUserId() == currentUserId) {
+            if (holder.ibEditPost != null) {
+                holder.ibEditPost.setVisibility(View.VISIBLE);
+                holder.ibEditPost.setOnClickListener(v -> {
+                    if (listener != null) {
+                        listener.onEditClick(post);
+                    }
+                });
+            }
+            if (holder.ibDeletePost != null) {
+                holder.ibDeletePost.setVisibility(View.VISIBLE);
+                holder.ibDeletePost.setOnClickListener(v -> {
+                    if (listener != null) {
+                        listener.onDeleteClick(post);
+                    }
+                });
+            }
+        } else {
+            if (holder.ibEditPost != null) {
+                holder.ibEditPost.setVisibility(View.GONE);
+            }
+            if (holder.ibDeletePost != null) {
+                holder.ibDeletePost.setVisibility(View.GONE);
+            }
         }
 
         holder.itemView.setOnLongClickListener(v -> {
@@ -552,7 +571,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
     }
 
     private void showPostActionDialog(android.content.Context context, Post post) {
-        boolean isEditable = (post.getUserId() == currentUserId) && TimeUtils.isWithinHours(post.getCreatedAt(), 1);
+        boolean isEditable = (post.getUserId() == currentUserId);
         List<String> options = new java.util.ArrayList<>();
 
         if (post.getUserId() == currentUserId) {
@@ -808,11 +827,11 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         MaterialButton btnLikePost;
         MaterialButton btnCommentPost;
         MaterialButton btnSharePost;
-        MaterialButton btnReportPost;
+        MaterialButton btnSavePost;
         TextView tvLikesCount;
         TextView tvSharesCount;
         TextView tvPostReportCount;
-        TextView tvReaction1, tvReaction2, tvReaction3;
+        TextView tvReaction1, tvReaction2;
         View viewStoryRing;
         View layoutMurDeUser2;
         TextView publicationMurU2;
@@ -846,13 +865,12 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             btnLikePost = itemView.findViewById(R.id.btnLikePost);
             btnCommentPost = itemView.findViewById(R.id.btnCommentPost);
             btnSharePost = itemView.findViewById(R.id.btnSharePost);
-            btnReportPost = itemView.findViewById(R.id.btnReportPost);
+            btnSavePost = itemView.findViewById(R.id.btnSavePost);
             tvLikesCount = itemView.findViewById(R.id.tvLikesCount);
             tvSharesCount = itemView.findViewById(R.id.tvSharesCount);
             tvPostReportCount = itemView.findViewById(R.id.tvPostReportCount);
             tvReaction1 = itemView.findViewById(R.id.tvReaction1);
             tvReaction2 = itemView.findViewById(R.id.tvReaction2);
-            tvReaction3 = itemView.findViewById(R.id.tvReaction3);
             viewStoryRing = itemView.findViewById(R.id.viewStoryRing);
             layoutMurDeUser2 = itemView.findViewById(R.id.layout_mur_de_user2);
             publicationMurU2 = itemView.findViewById(R.id.publicationMurU2);
@@ -864,24 +882,14 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         int likesCount = Math.max(0, post.getLikesCount());
         String myReaction = post.getUserReactionType();
 
-        if (likesCount == 0) {
-            if (holder.tvLikesCount != null) {
-                holder.tvLikesCount.setText("0");
-                holder.tvLikesCount.setVisibility(View.GONE);
+        if (holder.btnLikePost != null) {
+            String currentLikeText = holder.btnLikePost.getText().toString();
+            String countStr = likesCount > 0 ? " " + likesCount : "";
+            if (!currentLikeText.isEmpty() && !currentLikeText.matches("\\d+")) {
+                holder.btnLikePost.setText(currentLikeText + countStr);
+            } else {
+                holder.btnLikePost.setText(likesCount > 0 ? String.valueOf(likesCount) : "");
             }
-            if (holder.tvReaction1 != null) {
-                holder.tvReaction1.setText("");
-                holder.tvReaction1.setVisibility(View.GONE);
-            }
-            if (holder.tvReaction2 != null) {
-                holder.tvReaction2.setText("");
-                holder.tvReaction2.setVisibility(View.GONE);
-            }
-            if (holder.tvReaction3 != null) {
-                holder.tvReaction3.setText("");
-                holder.tvReaction3.setVisibility(View.GONE);
-            }
-            return;
         }
 
         List<String> emojis = new ArrayList<>();
@@ -906,29 +914,26 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             }
         }
 
-        String displayEmoji = !uniqueEmojis.isEmpty() ? uniqueEmojis.get(0) : "👍";
-        if (holder.tvLikesCount != null) {
-            holder.tvLikesCount.setText(displayEmoji + " " + likesCount);
-            holder.tvLikesCount.setVisibility(View.VISIBLE);
+        if (holder.tvReaction1 != null) {
+            if (!uniqueEmojis.isEmpty()) {
+                holder.tvReaction1.setText(uniqueEmojis.get(0));
+                holder.tvReaction1.setVisibility(View.VISIBLE);
+            } else if (likesCount > 0) {
+                holder.tvReaction1.setText("👍");
+                holder.tvReaction1.setVisibility(View.VISIBLE);
+            } else {
+                holder.tvReaction1.setText("");
+                holder.tvReaction1.setVisibility(View.GONE);
+            }
         }
 
-        TextView[] reactionViews = {
-                holder.tvReaction1,
-                holder.tvReaction2,
-                holder.tvReaction3
-        };
-
-        for (int i = 0; i < reactionViews.length; i++) {
-            TextView reactionView = reactionViews[i];
-            if (reactionView == null) {
-                continue;
-            }
-            if (i < uniqueEmojis.size()) {
-                reactionView.setText(uniqueEmojis.get(i));
-                reactionView.setVisibility(View.VISIBLE);
+        if (holder.tvReaction2 != null) {
+            if (uniqueEmojis.size() > 1) {
+                holder.tvReaction2.setText(uniqueEmojis.get(1));
+                holder.tvReaction2.setVisibility(View.VISIBLE);
             } else {
-                reactionView.setText("");
-                reactionView.setVisibility(View.GONE);
+                holder.tvReaction2.setText("");
+                holder.tvReaction2.setVisibility(View.GONE);
             }
         }
     }
@@ -966,15 +971,15 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
 
     private String getReactionEmoji(String reactionType) {
         if (reactionType == null) return "";
-        switch (reactionType.toUpperCase()) {
-            case "LIKE": case "👍": return "👍";
-            case "LOVE": case "❤️": return "❤️";
-            case "HAHA": case "😄": case "😆": return "😆";
-            case "WOW": case "😮": return "😮";
-            case "SAD": case "😢": return "😢";
-            case "ANGRY": case "😡": return "😡";
-            case "CARE": case "🥰": return "🥰";
-            default: return reactionType.equalsIgnoreCase("UNLIKE") ? "" : reactionType;
-        }
+        String upper = reactionType.toUpperCase();
+        if (upper.equals("LIKE") || upper.contains("THUMB") || upper.contains("👍")) return "👍";
+        if (upper.contains("LOVE") || upper.contains("❤️")) return "❤️";
+        if (upper.contains("HAHA") || upper.contains("😄") || upper.contains("😆")) return "😄";
+        if (upper.contains("WOW") || upper.contains("😮")) return "😮";
+        if (upper.contains("SAD") || upper.contains("😢")) return "😢";
+        if (upper.contains("ANGRY") || upper.contains("😡")) return "😡";
+        if (upper.contains("CARE") || upper.contains("🥰")) return "🥰";
+        if (upper.equalsIgnoreCase("UNLIKE")) return "";
+        return "👍";
     }
 }

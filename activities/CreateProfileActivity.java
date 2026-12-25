@@ -228,7 +228,7 @@ public class CreateProfileActivity extends AppCompatActivity {
         String city = etCity.getText().toString().trim();
         String country = etCountry.getText().toString().trim();
 
-        if (spinnerGender.getSelectedItemPosition() == 0 || gender.isEmpty() || gender.contains("Choisir") || gender.contains("Select") || gender.contains("اختر") || gender.contains("选择")) {
+        if (spinnerGender.getSelectedItemPosition() == 0 || gender.isEmpty()) {
             Toasty.warning(this, getString(R.string.toast_select_gender), Toasty.LENGTH_SHORT).show();
             return;
         }

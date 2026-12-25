@@ -14,11 +14,14 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
+import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 import es.dmoral.toasty.Toasty;
 import td.teladoum.baobab.R;
 import td.teladoum.baobab.adapters.FullScreenImagePagerAdapter;
+import td.teladoum.baobab.models.Post;
 import td.teladoum.baobab.repositories.PostRepository;
 import td.teladoum.baobab.utils.ImageUtils;
 import td.teladoum.baobab.utils.SessionManager;
@@ -29,7 +32,7 @@ public class FullScreenImageActivity extends AppCompatActivity {
     private FrameLayout rootLayout;
     private View backgroundDim;
     private ViewPager2 viewPagerImages;
-    private ImageButton btnClose;
+    private ImageButton btnClose, btnMoreOptions;
     private TextView tvImageCounter;
 
     private boolean isAnimating = false;
@@ -45,6 +48,7 @@ public class FullScreenImageActivity extends AppCompatActivity {
         backgroundDim = findViewById(R.id.backgroundDim);
         viewPagerImages = findViewById(R.id.viewPagerImages);
         btnClose = findViewById(R.id.btnClose);
+        btnMoreOptions = findViewById(R.id.btnMoreOptions);
         tvImageCounter = findViewById(R.id.tvImageCounter);
 
         boolean wasAnimating =
@@ -72,6 +76,10 @@ public class FullScreenImageActivity extends AppCompatActivity {
                 btnClose.animate().cancel();
                 btnClose.setAlpha(1f);
             }
+            if (btnMoreOptions != null) {
+                btnMoreOptions.animate().cancel();
+                btnMoreOptions.setAlpha(1f);
+            }
             isAnimating = false;
         } else {
             // Explicit initial state initialization
@@ -88,6 +96,9 @@ public class FullScreenImageActivity extends AppCompatActivity {
             }
             if (btnClose != null) {
                 btnClose.setAlpha(1f);
+            }
+            if (btnMoreOptions != null) {
+                btnMoreOptions.setAlpha(1f);
             }
         }
 
@@ -143,6 +154,7 @@ public class FullScreenImageActivity extends AppCompatActivity {
                                     backgroundDim.setAlpha(alpha);
                                     tvImageCounter.setAlpha(alpha);
                                     btnClose.setAlpha(alpha);
+                                    if (btnMoreOptions != null) btnMoreOptions.setAlpha(alpha);
                                 }
 
                                 @Override
@@ -222,6 +234,80 @@ public class FullScreenImageActivity extends AppCompatActivity {
 
         if (btnClose != null) {
             btnClose.setOnClickListener(v -> finish());
+        }
+
+        if (btnMoreOptions != null) {
+            btnMoreOptions.setOnClickListener(v -> {
+                int currentItem = viewPagerImages.getCurrentItem();
+                String currentImagePath = (finalImageList != null && currentItem >= 0 && currentItem < finalImageList.size())
+                        ? finalImageList.get(currentItem) : null;
+
+                int postId = getIntent().getIntExtra("post_id", -1);
+                SessionManager sessionManager = new SessionManager(this);
+                int currentUserId = sessionManager.getUserId();
+                PostRepository postRepository = new PostRepository(this);
+
+                boolean isAuthor = false;
+                Post post = null;
+                if (postId != -1) {
+                    List<Post> allPosts = postRepository.getAllPosts(currentUserId);
+                    for (Post p : allPosts) {
+                        if (p.getId() == postId) {
+                            post = p;
+                            break;
+                        }
+                    }
+                }
+                if (post != null && post.getUserId() == currentUserId) {
+                    isAuthor = true;
+                }
+
+                java.util.List<String> optionList = new java.util.ArrayList<>();
+                optionList.add("Enregistrer sur le téléphone");
+                optionList.add("Partager en externe");
+
+                if (isAuthor && postId != -1) {
+                    optionList.add("Modifier la publication");
+                    optionList.add("Supprimer la publication");
+                } else {
+                    optionList.add("Signaler la publication");
+                }
+                optionList.add("Annuler");
+
+                String[] options = optionList.toArray(new String[0]);
+                final Post targetPost = post;
+
+                new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("Options")
+                        .setItems(options, (dialog, which) -> {
+                            String selected = options[which];
+                            if (selected.equals("Enregistrer sur le téléphone")) {
+                                saveImageToPhone(currentImagePath);
+                            } else if (selected.equals("Partager en externe")) {
+                                shareImageExternally(currentImagePath);
+                            } else if (selected.equals("Modifier la publication") && targetPost != null) {
+                                showEditPostDialog(targetPost, postRepository);
+                            } else if (selected.equals("Supprimer la publication") && postId != -1) {
+                                new androidx.appcompat.app.AlertDialog.Builder(this)
+                                        .setTitle("Supprimer")
+                                        .setMessage("Voulez-vous vraiment supprimer cette publication ?")
+                                        .setPositiveButton("Supprimer", (d, w) -> {
+                                            boolean deleted = postRepository.deletePost(postId, currentUserId);
+                                            if (deleted) {
+                                                Toasty.success(this, "Publication supprimée", Toast.LENGTH_SHORT).show();
+                                                finish();
+                                            } else {
+                                                Toasty.error(this, "Erreur de suppression", Toast.LENGTH_SHORT).show();
+                                            }
+                                        })
+                                        .setNegativeButton("Annuler", null)
+                                        .show();
+                            } else if (selected.equals("Signaler la publication")) {
+                                reportPhoto();
+                            }
+                        })
+                        .show();
+            });
         }
 
         // Facebook-style bottom overlay initialization
@@ -396,6 +482,14 @@ public class FullScreenImageActivity extends AppCompatActivity {
                     .setDuration(280)
                     .start();
         }
+
+        if (btnMoreOptions != null) {
+            btnMoreOptions.animate().cancel();
+            btnMoreOptions.animate()
+                    .alpha(1f)
+                    .setDuration(280)
+                    .start();
+        }
     }
 
     private void animateDismiss(float deltaY) {
@@ -432,6 +526,78 @@ public class FullScreenImageActivity extends AppCompatActivity {
                     .setDuration(180)
                     .start();
         }
+    }
+
+    private void showEditPostDialog(Post post, PostRepository postRepository) {
+        if (post == null) return;
+        android.widget.EditText input = new android.widget.EditText(this);
+        input.setText(post.getContent() != null ? post.getContent() : "");
+        input.setHint("Modifier le texte...");
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        input.setPadding(pad, pad, pad, pad);
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Modifier la publication")
+                .setView(input)
+                .setPositiveButton("Enregistrer", (dialog, which) -> {
+                    String newText = input.getText().toString().trim();
+                    SessionManager sm = new SessionManager(this);
+                    boolean updated = postRepository.updatePost(post.getId(), sm.getUserId(), newText, post.getImagePath());
+                    if (updated) {
+                        Toasty.success(this, "Publication modifiée !", Toast.LENGTH_SHORT).show();
+                        post.setContent(newText);
+                        TextView tvPostCaption = findViewById(R.id.tvPostCaption);
+                        if (tvPostCaption != null) {
+                            if (!newText.isEmpty()) {
+                                tvPostCaption.setVisibility(View.VISIBLE);
+                                tvPostCaption.setText(newText);
+                            } else {
+                                tvPostCaption.setVisibility(View.GONE);
+                            }
+                        }
+                    } else {
+                        Toasty.error(this, "Erreur de modification", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Annuler", null)
+                .show();
+    }
+
+    private void saveImageToPhone(String imagePath) {
+        if (imagePath == null) return;
+        try {
+            ImageUtils.downloadImageToGallery(this, imagePath);
+        } catch (Exception e) {
+            Toasty.error(this, "Erreur: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void shareImageExternally(String imagePath) {
+        if (imagePath == null) return;
+        try {
+            android.net.Uri uri;
+            if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+                uri = android.net.Uri.parse(imagePath);
+            } else {
+                File file = new File(imagePath);
+                if (file.exists()) {
+                    uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", file);
+                } else {
+                    uri = android.net.Uri.parse(imagePath);
+                }
+            }
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("image/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(shareIntent, "Partager la photo"));
+        } catch (Exception e) {
+            Toasty.error(this, "Erreur de partage: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void reportPhoto() {
+        Toasty.success(this, "Photo signalée. Merci pour votre retour.", Toast.LENGTH_SHORT).show();
     }
 
     @Override

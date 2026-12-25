@@ -549,7 +549,7 @@ public class AcceuilActivity extends AppCompatActivity {
 
             if (result.success) {
                 if (result.isOffline) {
-                    Toasty.warning(this, "Mode Hors-Ligne : Publication enregistrée localement ! Elle sera envoyée au Cloud dès le retour du réseau.", Toasty.LENGTH_LONG).show();
+                    Toasty.warning(this, "Vous êtes hors ligne. Votre publication sera en ligne dès que la connexion sera rétablie.", Toasty.LENGTH_LONG).show();
                 } else {
                     Toasty.success(this, "Publication partagée !", Toasty.LENGTH_SHORT).show();
                 }

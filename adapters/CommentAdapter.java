@@ -259,7 +259,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         if (comment.getUserId() == currentUserId) {
             holder.tvReplyComment.setVisibility(View.VISIBLE);
             holder.replySousComment.setVisibility(View.GONE);
-            holder.tvReplyComment.setText("Modifier");
+            holder.tvReplyComment.setText(holder.itemView.getContext().getString(R.string.btn_edit));
             holder.tvReplyComment.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onEditClick(comment);
@@ -270,7 +270,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
             holder.tvReplyComment.setVisibility(View.GONE);
             if (holder.replySousComment != null) {
                 holder.replySousComment.setVisibility(View.VISIBLE);
-                holder.replySousComment.setText("Répondre");
+                holder.replySousComment.setText(holder.itemView.getContext().getString(R.string.comment));
                 holder.replySousComment.setOnClickListener(v -> {
                     if (listener != null) {
                         listener.onReplyClick(comment);
