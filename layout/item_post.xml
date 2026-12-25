@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -72,7 +71,6 @@
                     android:textStyle="bold" />
 
                 <!-- Publication sur le mur d'un autre utilisateur -->
-
                 <LinearLayout
                     android:id="@+id/layout_mur_de_user2"
                     android:layout_width="match_parent"
@@ -212,7 +210,6 @@
                     app:strokeColor="@color/white" />
 
             </LinearLayout>
-
         </FrameLayout>
 
         <!-- ====================================== -->
@@ -238,8 +235,8 @@
                     android:id="@+id/imgGrid1"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
                     android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     android:scaleType="centerCrop" />
@@ -248,8 +245,8 @@
                     android:id="@+id/imgGrid2"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
                     android:layout_marginStart="2dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     android:scaleType="centerCrop" />
@@ -268,8 +265,8 @@
                     android:id="@+id/imgGrid3"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
                     android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     android:scaleType="centerCrop" />
@@ -277,8 +274,8 @@
                 <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="2dp">
+                    android:layout_marginStart="2dp"
+                    android:layout_weight="1">
 
                     <ImageView
                         android:id="@+id/imgGrid4"
@@ -305,9 +302,7 @@
                         android:visibility="gone" />
 
                 </FrameLayout>
-
             </LinearLayout>
-
         </LinearLayout>
 
         <!-- ====================================== -->
@@ -340,20 +335,12 @@
 
         </FrameLayout>
 
-        <!-- ====================================== -->
-        <!-- 6. SEPARATEUR -->
-        <!-- ====================================== -->
-
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="8dp"
             android:background="@color/grey_eeeeee" />
-
-        <!-- ====================================== -->
-        <!-- 7. BARRE DES QUATRE BOUTONS BAOBABTD -->
-        <!-- ====================================== -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -363,233 +350,159 @@
             android:paddingStart="3dp"
             android:paddingEnd="3dp">
 
-
-
-            <!-- ================================== -->
-            <!-- BOUTON J'AIME -->
-            <!-- ================================== -->
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLikePost"
-                android:contentDescription="J'aime"
-                style="?attr/materialButtonOutlinedStyle"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="1dp"
-                android:gravity="center"
-                android:singleLine="true"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:textColor="@color/color_757575"
-                android:textAllCaps="false"
-                app:icon="@drawable/bao_like_vide"
-                app:iconGravity="textStart"
-                app:iconSize="22dp"
-                app:iconPadding="2dp"
-                app:iconTint="@null"
-                app:strokeWidth="0dp"
-                app:backgroundTint="@android:color/transparent"
-                app:cornerRadius="8dp" />
-
-            <!-- ================================== -->
-            <!-- BOUTON COMMENTER -->
-            <!-- ================================== -->
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCommentPost"
-                style="?attr/materialButtonOutlinedStyle"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="1dp"
-
-                android:gravity="center"
-                android:singleLine="true"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp"
-
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:textColor="@color/color_757575"
-                android:textAllCaps="false"
-
-                app:icon="@drawable/bao_comment_vide"
-                app:iconGravity="textStart"
-                app:iconSize="22dp"
-                app:iconPadding="2dp"
-                app:iconTint="@null"
-
-                app:strokeWidth="0dp"
-                app:backgroundTint="@android:color/transparent"
-                app:cornerRadius="8dp" />
-
-            <!-- ================================== -->
-            <!-- BOUTON PARTAGER -->
-            <!-- ================================== -->
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSharePost"
-                style="?attr/materialButtonOutlinedStyle"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="1dp"
-                android:gravity="center"
-                android:singleLine="true"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:textColor="@color/color_757575"
-                app:icon="@drawable/bao_partager_vide"
-                app:iconGravity="textStart"
-                app:iconSize="22dp"
-                app:iconPadding="2dp"
-                app:iconTint="@null"
-
-                app:strokeWidth="0dp"
-                app:backgroundTint="@android:color/transparent"
-                app:cornerRadius="8dp" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-            <!-- ================================== -->
-            <!-- BOUTON SIGNALER -->
-            <!-- ================================== -->
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnReportPost"
-                style="?attr/materialButtonOutlinedStyle"
-
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="1dp"
-
-                android:gravity="center"
-                android:singleLine="true"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:textColor="@color/color_757575"
-                android:textAllCaps="false"
-                app:icon="@drawable/bao_signaler_vide"
-                app:iconGravity="textStart"
-                app:iconSize="22dp"
-                app:iconPadding="2dp"
-                app:iconTint="@null"
-                app:strokeWidth="0dp"
-                app:backgroundTint="@android:color/transparent"
-                app:cornerRadius="8dp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/ll_post_nombre"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!-- Nombre de J'aime -->
-
-            <TextView
-                android:id="@+id/tvLikesCount"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="@string/reactions_zero"
-                android:textColor="@color/grey_555555"
-                android:textSize="12sp" />
+                android:gravity="center_vertical"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:paddingStart="3dp">
 
-            <TextView
-                android:id="@+id/tvSharesCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:textColor="@color/grey_555555"
-                android:textSize="12sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLikePost"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_weight="1"
+                    android:contentDescription="J'aime"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
+                    android:textColor="@color/color_757575"
+                    app:backgroundTint="@android:color/transparent"
+                    app:cornerRadius="8dp"
+                    app:icon="@drawable/ic_like_facebook"
+                    app:iconGravity="textStart"
+                    app:iconPadding="2dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@null"
+                    app:strokeWidth="0dp" />
 
-            <!-- Espace flexible -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCommentPost"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
+                    android:textColor="@color/color_757575"
+                    app:backgroundTint="@android:color/transparent"
+                    app:cornerRadius="8dp"
+                    app:icon="@drawable/bao_comment_vide"
+                    app:iconGravity="textStart"
+                    app:iconPadding="2dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@null"
+                    app:strokeWidth="0dp" />
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSharePost"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_757575"
+                    app:backgroundTint="@android:color/transparent"
+                    app:cornerRadius="8dp"
+                    app:icon="@drawable/bao_partager_vide"
+                    app:iconGravity="textStart"
+                    app:iconPadding="1dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@null"
+                    app:strokeWidth="0dp" />
 
-            <!-- ================================== -->
-            <!-- REACTIONS LES PLUS UTILISEES -->
-            <!-- ================================== -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSavePost"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="1dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:singleLine="true"
+                    android:textColor="@color/color_757575"
+                    app:backgroundTint="@android:color/transparent"
+                    app:cornerRadius="8dp"
+                    app:icon="@drawable/ic_bookmark"
+                    app:iconGravity="textStart"
+                    app:iconPadding="1dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@null"
+                    app:strokeWidth="0dp" />
+
+            </LinearLayout>
+
 
             <LinearLayout
                 android:id="@+id/layoutTopReactions"
-                android:layout_width="wrap_content"
+                android:layout_width="200sp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:gravity="center_vertical"
+                android:gravity="end"
+                android:layout_weight="1"
+                android:layout_marginEnd="15sp"
                 android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/tvReaction1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
                     android:text=""
-                    android:textSize="16sp"
-                    android:gravity="center"
-                    android:includeFontPadding="false" />
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvReaction2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
+                    android:layout_marginStart="-4dp"
+                    android:includeFontPadding="false"
                     android:text=""
-                    android:textSize="16sp"
-                    android:gravity="center"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/tvReaction3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
-                    android:text=""
-                    android:textSize="16sp"
-                    android:gravity="center"
-                    android:includeFontPadding="false" />
-
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- ================================== -->
-            <!-- NOMBRE DE SIGNALEMENTS ADMIN -->
-            <!-- ================================== -->
-
-            <TextView
-                android:id="@+id/tvPostReportCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/color_dark_red"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
-
         </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/tvPostReportCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:textColor="@color/color_dark_red"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
