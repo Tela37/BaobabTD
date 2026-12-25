@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ========================================== -->
+    <!-- 1. BRAND & PRIMARY COLORS                  -->
+    <!-- ========================================== -->
+    <color name="colorPrimary">#2E7D32</color>
+    <color name="colorPrimaryDark">#1B5E20</color>
+    <color name="colorAccent">#4CAF50</color>
+
+    <!-- Aliases -->
+    <color name="primary">#2E7D32</color>
+    <color name="primaryDark">#1B5E20</color>
+    <color name="accent">#4CAF50</color>
+    <color name="primaryColor">#2E7D32</color>
+    <color name="secondaryColor">#4CAF50</color>
+    <color name="nav_icon_selected">#2E7D32</color>
+    <color name="colorProfile">#2E7D32</color>
+    <color name="chat_toolbar_bg">#2E7D32</color>
+    <color name="chat_reply_banner_text">#2E7D32</color>
+
+    <!-- ========================================== -->
+    <!-- 2. NEUTRALS & GREYS (Unified & Merged)     -->
+    <!-- ========================================== -->
+    <color name="black">#FF000000</color>
+    <color name="black_hex">#000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Near Blacks (Merged) -->
+    <color name="color_212121">#212121</color>
+    <color name="color_111111">#212121</color>
+    <color name="color_222222">#212121</color>
+    <color name="color_dd212121">#DD212121</color>
+
+    <!-- Standard Greys & Dividers (Merged) -->
+    <color name="grey">#88888888</color>
+    <color name="color_light_grey">#E0E0E0</color>
+    <color name="color_dark_grey">#424242</color>
+    <color name="grey_777777">#777777</color>
+    <color name="grey_616161">#616161</color>
+    <color name="grey_555555">#555555</color>
+    <color name="grey_bdbdbd">#BDBDBD</color>
+    <color name="grey_444444">#444444</color>
+    <color name="color_bobec5">#B0BEC5</color>
+    <color name="nav_icon_color">#757575</color>
+    <color name="text_hint_color">#757575</color>
+
+    <!-- Merged Light Greys for Borders/Dividers -->
+    <color name="grey_eeeeee">#E0E0E0</color>
+    <color name="grey_eaeaea">#E0E0E0</color>
+    <color name="grey_dddddd">#E0E0E0</color>
+    <color name="grey_cccccc">#E0E0E0</color>
+    <color name="grey_d0d0d0">#E0E0E0</color>
+
+    <!-- ========================================== -->
+    <!-- 3. ACCENTS & FEEDBACK COLORS               -->
+    <!-- ========================================== -->
+    <color name="green">#FF4CAF50</color>
+    <color name="color_green_action">#43A047</color>
+    <color name="color_green_block">#388E3C</color>
+    <color name="chat_typing_indicator">#C8E6C9</color>
+    <color name="color_status_green_bg">#C8E6C9</color>
+
+    <color name="red">#FFE53935</color>
+    <color name="badge_red">#E53935</color>
+    <color name="color_like_red">#FF3B30</color>
+    <color name="color_dark_red">#B71C1C</color>
+    <color name="color_google_red">#EA4335</color>
+    <color name="color_red_d32f2f">#D32F2F</color>
+    <color name="color_red_c62828">#C62828</color>
+    <color name="color_ffebee">#FFEBEE</color>
+    <color name="color_status_red_bg">#FFCDD2</color>
+
+    <color name="text_color_bleu">#2196F3</color>
+    <color name="color_blue_action">#2196F3</color>
+    <color name="color_blue_1976d2">#1976D2</color>
+    <color name="color_blue_0288d1">#0288D1</color>
+    <color name="color_blue_90caf9">#90CAF9</color>
+    <color name="chat_file_bg">#E3F2FD</color>
+    <color name="color_status_blue_bg">#E3F2FD</color>
+    <color name="color_status_blue_text">#1565C0</color>
+    <color name="chat_file_text">#0D47A1</color>
+
+    <color name="color_orange_reaction">#FF9800</color>
+    <color name="color_amber_ffc107">#FFC107</color>
+    <color name="color_status_yellow_bg">#FFF8E1</color>
+    <color name="color_status_yellow_text">#F57F17</color>
+    <color name="color_fff3e0">#FFF3E0</color>
+    <color name="color_e65100">#E65100</color>
+    <color name="color_f57c00">#F57C00</color>
+    <color name="chat_locked_banner_bg">#FFE0B2</color>
+    <color name="chat_locked_banner_text">#E65100</color>
+
+    <color name="color_purple_reaction">#9C27B0</color>
+    <color name="color_purple_7b1fa2">#7B1FA2</color>
+
+    <color name="color_whatsapp_teal">#075E54</color>
+    <color name="color_whatsapp_green">#25D366</color>
+    <color name="color_facebook_blue">#1877F2</color>
+
+    <!-- ========================================== -->
+    <!-- 4. CHAT, UI & BACKGROUND COLORS (Merged)   -->
+    <!-- ========================================== -->
+    <color name="chat_toolbar_title">#FFFFFF</color>
+    <color name="chat_toolbar_subtitle">#E0E0E0</color>
+    <color name="chat_reply_banner_bg">#E8F5E9</color>
+    <color name="chat_message_text_primary">#000000</color>
+    <color name="chat_message_text_secondary">#888888</color>
+    <color name="chat_counter_text">#666666</color>
+    <color name="chat_quote_text_dark">#333333</color>
+    <color name="color_video_bg">#333333</color>
+
+    <!-- Merged Light Background Tints -->
+    <color name="color_fafafa">#F0F2F5</color>
+    <color name="color_f0f2f5">#F0F2F5</color>
+    <color name="color_f2f2f2">#F0F2F5</color>
+    <color name="color_f8f9fa">#F0F2F5</color>
+    <color name="color_f5f5f5">#F0F2F5</color>
+    <color name="unread_notification_bg">#FFE7F3FF</color>
+
+    <!-- ========================================== -->
+    <!-- 5. OVERLAYS & WHATSAPP AUDIO               -->
+    <!-- ========================================== -->
+    <color name="color_overlay_40000000">#40000000</color>
+    <color name="color_overlay_80000000">#80000000</color>
+    <color name="color_overlay_99000000">#99000000</color>
+    <color name="color_overlay_ee000000">#EE000000</color>
+
+    <!-- WhatsApp Audio Colors (#37474F, #B0BEC5, #007AFF) -->
+    <color name="audio_bar_played">#37474F</color>
+    <color name="audio_bar_unplayed">#B0BEC5</color>
+    <color name="audio_cursor_blue">#007AFF</color>
+
+    <!-- Additional Refactoring Colors -->
+    <color name="color_1e1e1e">#1E1E1E</color>
+    <color name="color_2a2a2a">#2A2A2A</color>
+    <color name="color_30ffffff">#30FFFFFF</color>
+    <color name="color_15000000">#15000000</color>
+    <color name="color_25000000">#25000000</color>
+    <color name="color_31a24c">#31A24C</color>
+    <color name="color_f0f0f0">#F0F0F0</color>
+    <color name="color_121212">#121212</color>
+    <color name="color_181818">#181818</color>
+    <color name="color_f3e5f5">#F3E5F5</color>
+    <color name="color_c2185b">#C2185B</color>
+    <color name="color_close_friend_green">#00C853</color>
+    <color name="color_eeeeee">#EEEEEE</color>
+    <color name="color_overlay_66000000">#66000000</color>
+    <color name="color_757575">#757575</color>
+    <color name="crop_guidelines_color">#C8FFFFFF</color>
+    <color name="color_4caf50">#4CAF50</color>
+    <color name="color_d0d0d0">#D0D0D0</color>
+</resources>

@@ -1,0 +1,1529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <!-- ============================================================ -->
+ <!-- 通用应用 (General Application) -->
+ <!-- ============================================================ -->
+ <string name="app_name">BaobabTD</string>
+ <string name="app_title_login">Baobab TD</string>
+ <string name="cd_logo_baobab">Baobab 图标</string>
+ <string name="or_divider">或</string>
+ <string name="delete">删除</string>
+ <string name="cancel">取消</string>
+ <string name="accept">接受</string>
+ <string name="decline">拒绝</string>
+ <string name="remove">移除</string>
+ <string name="add">添加</string>
+ <string name="send">发送</string>
+ <string name="publish">发布</string>
+ <string name="publish_action">发布</string>
+ <string name="btn_save">保存</string>
+ <string name="welcome_user">欢迎 %s</string>
+ <string name="action_search">搜索</string>
+ <string name="new_conversation">新对话</string>
+ <string name="select_contact">选择联系人</string>
+
+ <!-- ============================================================ -->
+ <!-- 登录 (LoginActivity & layout activity_login.xml) -->
+ <!-- ============================================================ -->
+ <string name="hint_email_telephone">电子邮件</string>
+ <string name="hint_email_or_phone">电子邮箱或手机号</string>
+ <string name="toast_phone_verification_required">需要进行手机验证</string>
+ <string name="hint_password">密码</string>
+ <string name="show_password">显示密码</string>
+ <string name="forgot_password">忘记密码？</string>
+ <string name="login_button">登录</string>
+ <string name="create_account_button">创建新账号</string>
+ <string name="login_with_google">使用 Google 登录</string>
+ <string name="login_with_facebook">使用 Facebook 登录</string>
+ <string name="label_select_language">语言 / Language / 语言:</string>
+ <string name="toast_invalid_credentials">电子邮箱或密码不正确</string>
+ <string name="toast_email_required">需要输入电子邮箱</string>
+ <string name="toast_no_account_email">没有与此邮箱关联的账号</string>
+ <string name="toast_password_reset_success">密码重置成功</string>
+ <string name="toast_password_reset_error">重置密码出错</string>
+ <string name="toast_google_email_error">无法获取 Google 电子邮箱</string>
+ <string name="toast_google_cancel">Google 登录已取消或不可用 (%d)</string>
+ <string name="toast_social_login_error">社交账号登录出错</string>
+
+ <!-- Facebook Config -->
+ <string name="facebook_app_id">1364686782246432</string>
+ <string name="facebook_client_token">38d731bf0e763f7ff0223a8fa8c0282e</string>
+ <string name="fb_login_protocol_scheme">fb1364686782246432</string>
+
+ <!-- LoginActivity additions -->
+ <string name="btn_continue">继续</string>
+ <string name="validate_code">验证</string>
+ <string name="login_biometric_cancelled">生物识别登录已取消</string>
+ <string name="login_reset_email_hint">请输入您的电子邮件地址</string>
+ <string name="login_forgot_password_title">忘记密码？</string>
+ <string name="login_forgot_password_msg">输入您账户的电子邮件地址以重置密码。</string>
+ <string name="login_toast_email_required">需要电子邮件</string>
+ <string name="login_toast_no_account_associated">没有与此电子邮件关联的账户</string>
+ <string name="login_new_password_hint">新密码</string>
+ <string name="login_reset_password_title">重置密码</string>
+ <string name="login_account_prefix">账户：</string>
+ <string name="login_btn_reset">重置</string>
+ <string name="login_google_email_error">无法检索 Google 邮箱</string>
+ <string name="login_google_sha1_error">Google 错误 (%d)：必须在 Firebase 控制台中添加应用的 SHA-1 指纹。</string>
+ <string name="login_google_cancelled">Google 登录已取消</string>
+ <string name="login_google_unavailable">Google 登录不可用（代码：%d）</string>
+ <string name="login_google_user_default">Google 用户</string>
+ <string name="login_facebook_user_default">Facebook 用户</string>
+ <string name="login_facebook_profile_error">Facebook 个人资料处理错误</string>
+ <string name="login_facebook_auth_error_format">Firebase Facebook 身份验证失败：%s</string>
+ <string name="login_facebook_error_format">Facebook 错误：%s</string>
+ <string name="login_social_error">社交登录出错</string>
+ <string name="login_security_alert_format"> 安全警报：检测到新设备 (%s) 可疑登录</string>
+ <string name="login_security_notification_format"> 检测到来自设备 %s 的可疑登录</string>
+ <string name="login_email_not_verified"> 您的邮箱尚未验证。验证邮件已发送。</string>
+ <string name="login_biometric_success_format">生物识别登录成功！欢迎 %s</string>
+ <string name="login_biometric_no_account">没有注册用于生物识别登录的账户。请使用密码登录。</string>
+ <string name="login_activity_context_required">验证需要活动上下文</string>
+ <string name="verify_whatsapp"> 通过 WhatsApp 验证</string>
+ <string name="verify_sms_otp"> 通过短信验证码 (Firebase) 验证</string>
+ <string name="login_verify_phone_title_format">号码验证 (%s)</string>
+ <string name="login_whatsapp_code_msg_format">BaobabTD 验证码：%s</string>
+ <string name="login_whatsapp_open_error">无法打开 WhatsApp</string>
+ <string name="login_sms_sending_format">正在发送验证短信至 %s...</string>
+ <string name="login_sms_verified_success">短信验证号码成功！</string>
+ <string name="login_auto_verify_failed">自动验证失败</string>
+ <string name="login_sms_send_error_format">短信发送错误：%s</string>
+ <string name="login_sms_sent_success">短信验证码发送成功！</string>
+ <string name="login_enter_4_digit_code">请输入 4 位验证码</string>
+ <string name="login_enter_whatsapp_code_title">输入 WhatsApp 验证码</string>
+ <string name="login_enter_whatsapp_code_msg">验证码已通过 WhatsApp 发送。请在下方输入：</string>
+ <string name="login_phone_verified_whatsapp_success">手机号码验证成功！</string>
+ <string name="login_code_incorrect">验证码不正确。请重试。</string>
+ <string name="login_enter_6_digit_code">请输入 6 位验证码</string>
+ <string name="login_sms_otp_verification_title">短信验证码验证 (Firebase)</string>
+ <string name="login_sms_otp_verification_msg">请输入收到的 6 位短信验证码：</string>
+ <string name="login_code_invalid">无效验证码</string>
+ <string name="login_phone_verified_auth_success">手机号码验证及身份验证成功！</string>
+ <string name="login_code_incorrect_or_expired">验证码不正确或已过期。</string>
+
+ <!-- ============================================================ -->
+ <!-- 注册 (RegisterActivity & layout activity_register.xml) -->
+ <!-- ============================================================ -->
+ <string name="hint_confirm_password">确认密码</string>
+ <string name="terms_privacy_agreement">注册即表示您同意我们的\n隐私政策 </string>
+ <string name="already_have_account">已有账号？点击登录</string>
+ <string name="toast_password_too_short">密码长度必须至少为 4 个字符</string>
+ <string name="toast_passwords_dont_match">两次输入的密码不匹配</string>
+
+ <!-- ============================================================ -->
+ <!-- 创建个人资料 (CreateProfileActivity & layout activity_create_profile.xml) -->
+ <!-- ============================================================ -->
+ <string name="create_profile_title">创建我的资料</string>
+ <string name="btn_create_profile">创建个人资料</string>
+ <string name="hint_last_name">姓氏</string>
+ <string name="hint_first_name">名字</string>
+ <string name="hint_dob_gender">出生日期与性别</string>
+ <string name="dob_placeholder">日/月/年</string>
+ <string name="hint_profession">职业</string>
+ <string name="hint_bio">个人简介</string>
+ <string name="hint_relationship_status">感情状态</string>
+ <string name="hint_phone">电话号码</string>
+ <string name="hint_neighborhood">社区/街区</string>
+ <string name="hint_city">城市</string>
+ <string name="hint_country">国家</string>
+ <string name="toast_crop_error">裁剪图片出错</string>
+ <string name="toast_profile_created">个人资料创建成功</string>
+ <string name="toast_profile_create_error">创建个人资料出错</string>
+
+ <!-- ============================================================ -->
+ <!-- 编辑资料 (Mise_a_jour_Activity & layout activity_mise_a_jour.xml) -->
+ <!-- ============================================================ -->
+ <string name="update_profile_title">编辑我的资料</string>
+ <string name="btn_edit_profile">保存修改</string>
+ <string name="toast_profile_updated">资料已更新</string>
+ <string name="toast_profile_update_error">更新资料出错</string>
+
+ <!-- ============================================================ -->
+ <!-- 首页 (AcceuilActivity & layout activity_acceuil.xml) -->
+ <!-- ============================================================ -->
+ <string name="navigation_drawer_open">打开导航菜单</string>
+ <string name="navigation_drawer_close">关闭导航菜单</string>
+ <string name="feed_placeholder">分享你的想法...</string>
+ <string name="label_sensitive_image"> 将图片标记为敏感内容（需确认后模糊显示）</string>
+ <string name="toast_empty_post">请输入内容或选择图片/视频</string>
+ <string name="toast_post_shared">动态已分享！</string>
+ <string name="toast_story_published">快照已发布！</string>
+ <string name="toast_story_prep_error">准备快照出错</string>
+ <string name="toast_publish_error">发布失败</string>
+ <string name="toast_post_saved_offline">无网络连接。您的动态已保存，将在恢复网络后自动发送！ </string>
+ <string name="toast_offline_posts_synced">离线动态已成功同步！ </string>
+ <string name="toast_logout_success">已成功退出登录</string>
+
+ <!-- ============================================================ -->
+ <!-- 个人主页 (ProfileActivity & layout activity_profile.xml) -->
+ <!-- ============================================================ -->
+ <string name="mon_profile">我的资料</string>
+ <string name="deconnexion">退出登录</string>
+ <string name="bref_details">个人概况</string>
+ <string name="btn_posts_count">动态</string>
+ <string name="btn_friends_count">好友</string>
+ <string name="btn_blocked_count">黑名单</string>
+ <string name="hint_full_name">全名</string>
+ <string name="hint_dob_and_gender">出生日期和性别</string>
+ <string name="hint_gender_placeholder">性别</string>
+ <string name="hint_bio_or_quote">签名或格言</string>
+
+ <!-- ============================================================ -->
+ <!-- 聊天 (ChatActivity & layout activity_chat.xml) -->
+ <!-- ============================================================ -->
+ <string name="chat_title">聊天</string>
+ <string name="status_online">在线</string>
+ <string name="status_typing">正在输入...</string>
+ <string name="cancel_reply">取消回复</string>
+ <string name="attach_photo">发送图片</string>
+ <string name="attach_video">发送视频</string>
+ <string name="record_audio">录制语音消息</string>
+ <string name="hint_write_message">输入消息...</string>
+ <string name="char_counter">0/500</string>
+ <string name="toast_recording_audio">正在录音... 再次点击发送 </string>
+ <string name="toast_mic_start_error">启动麦克风失败</string>
+ <string name="toast_audio_sent">语音消息已发送</string>
+ <string name="toast_audio_record_error">录制语音失败</string>
+ <string name="toast_audio_playing">正在播放语音 </string>
+ <string name="toast_audio_play_error">无法播放语音</string>
+ <string name="toast_enter_message">请输入消息</string>
+ <string name="toast_image_prep_error">准备图片出错</string>
+ <string name="toast_image_send_error">发送图片失败</string>
+ <string name="toast_max_photos">仅发送了前 10 张图片</string>
+ <string name="toast_photos_sent">图片发送成功</string>
+ <string name="toast_photos_send_error">发送图片失败</string>
+ <string name="toast_video_save_error">保存视频出错</string>
+ <string name="toast_mic_permission_denied">未获得麦克风权限</string>
+
+ <!-- ============================================================ -->
+ <!-- 评论 (CommenterActivity & layout activity_commenter.xml) -->
+ <!-- ============================================================ -->
+ <string name="title_comments">评论列表</string>
+ <string name="header_comments">评论</string>
+ <string name="toast_post_not_found">未找到该动态</string>
+ <string name="toast_enter_comment">请输入评论内容</string>
+ <string name="toast_comment_added">评论已发表</string>
+ <string name="toast_comment_add_error">发表评论失败</string>
+ <string name="toast_post_reported">已向管理员举报该内容</string>
+ <string name="toast_report_error">举报失败</string>
+
+ <!-- ============================================================ -->
+ <!-- 设置 (ParametreActivity & layout activity_parametre.xml) -->
+ <!-- ============================================================ -->
+ <string name="title_settings">设置</string>
+ <string name="general_preferences">常规偏好设置</string>
+ <string name="language_setting_title">显示语言 </string>
+ <string name="language_setting_desc">选择应用语言 (Français, English, العربية, 中文)</string>
+ <string name="online_presence">在线状态 </string>
+ <string name="online_presence_desc">在线时显示绿色图标</string>
+ <string name="notifications_title">通知提醒 </string>
+ <string name="notifications_desc">接收新消息提醒</string>
+ <string name="dark_mode">夜间模式 </string>
+ <string name="dark_mode_desc">切换至深色主题</string>
+ <string name="enable_ads">开启广告 </string>
+ <string name="enable_ads_desc">显示横幅和原生广告</string>
+ <string name="security_account">安全与账号</string>
+ <string name="change_email">修改电子邮箱</string>
+ <string name="change_phone">修改手机号</string>
+ <string name="verify_email">电子邮箱验证</string>
+ <string name="verify_phone">验证手机号码</string>
+ <string name="change_password">修改密码</string>
+ <string name="privacy_policy">隐私政策 </string>
+ <string name="app_update_available">有可用更新 </string>
+ <string name="privacy_settings">隐私设置（隐藏个人信息）</string>
+ <string name="private_profile_mode">私密资料模式 </string>
+ <string name="private_profile_desc">隐藏个人数据（邮箱、生日、位置、电话），显示为 ********</string>
+ <string name="hide_email">隐藏电子邮箱 </string>
+ <string name="hide_dob">隐藏出生日期 </string>
+ <string name="hide_location">隐藏社区、城市和国家 </string>
+ <string name="admin_panel_setting">管理后台 </string>
+ <string name="delete_account">注销我的账号</string>
+ <string name="toast_privacy_saved">隐私设置已保存</string>
+ <string name="toast_account_deleted">账号已成功注销</string>
+ <string name="toast_account_delete_error">无法注销账号</string>
+ <string name="toast_email_updated">电子邮箱已更新</string>
+ <string name="toast_email_in_use">该电子邮箱已被使用</string>
+ <string name="toast_fields_incomplete">信息填写不完整</string>
+ <string name="toast_current_password_incorrect">当前密码不正确</string>
+ <string name="toast_password_changed">密码修改成功</string>
+
+ <!-- ============================================================ -->
+ <!-- 管理后台 (AdminActivity & layout activity_admin.xml) -->
+ <!-- ============================================================ -->
+ <string name="admin_panel_title">管理后台</string>
+ <string name="tab_reports">举报管理</string>
+ <string name="tab_users">用户管理</string>
+ <string name="switch_show_admin_controls">显示\'降级\'与\'限发\'选项</string>
+ <string name="admin_announcement_hint">输入公告信息或更新内容...</string>
+ <string name="admin_publierUpdate">发布系统更新公告 </string>
+ <string name="publish_video_action">发布视频内容 </string>
+ <string name="toast_access_denied">拒绝访问 - 仅限管理员 </string>
+
+ <!-- ============================================================ -->
+ <!-- 好友 (AmiActivity & layout activity_ami.xml) -->
+ <!-- ============================================================ -->
+ <string name="title_my_friends">我的好友</string>
+ <string name="btn_find_new_friends"> 寻找新好友</string>
+ <string name="friends_received_requests">收到好友申请</string>
+ <string name="header_friend_suggestions">可能认识的人</string>
+ <string name="my_friends_list">好友列表</string>
+ <string name="search_friends">搜索好友...</string>
+
+ <!-- ============================================================ -->
+ <!-- 群组 (GroupListActivity, CreateGroupActivity, GroupChatActivity, GroupSettingsActivity) -->
+ <!-- ============================================================ -->
+ <string name="title_my_groups">我的群组 </string>
+ <string name="info_group_min_friends">ℹ 创建群组需要在好友列表中至少有 2 位好友。</string>
+ <string name="empty_groups">暂无群组</string>
+ <string name="title_create_group">创建新群组</string>
+ <string name="hint_group_name_input">群组名称...</string>
+ <string name="label_select_group_members">从好友中选择群成员：</string>
+ <string name="btn_create_group_action">立即创建群组 </string>
+ <string name="title_group_management">群组管理 </string>
+ <string name="header_group_info">群组信息</string>
+ <string name="msg_group_locked"> 该群组已被管理员锁定，仅管理员可发送消息。</string>
+ <string name="group_chat_default_name">群组名称</string>
+ <string name="group_members_placeholder">成员...</string>
+ <string name="group_settings_desc">群组设置</string>
+ <string name="hint_group_message">发送群消息...</string>
+ <string name="lock_group">锁定群组 </string>
+ <string name="lock_group_desc">仅管理员可发送消息</string>
+ <string name="voice_messages_title">语音消息 </string>
+ <string name="voice_messages_desc">允许群成员发送语音消息</string>
+ <string name="group_members_title">群小组成员</string>
+ <string name="add_friends_to_group">邀请好友加入群组 </string>
+ <string name="clear_group_chat">清空群聊天记录 </string>
+ <string name="toast_min_friends_group">您需要至少 2 位好友才能创建群组。</string>
+ <string name="toast_select_friend_group">请至少选择 1 位好友</string>
+ <string name="toast_group_created">群组创建成功！ </string>
+ <string name="toast_group_create_error">创建群组失败</string>
+ <string name="toast_voice_disabled">管理员已禁言语音消息 </string>
+ <string name="error_group_name_required">请输入群组名称</string>
+
+ <!-- ============================================================ -->
+ <!-- 通话 (CallActivity & layout activity_call.xml) -->
+ <!-- ============================================================ -->
+ <string name="label_video_active">实时视频流</string>
+ <string name="label_me">我</string>
+ <string name="label_contact_name">联系人名称</string>
+ <string name="label_ringing">正在响铃...</string>
+ <string name="cd_mute">静音</string>
+ <string name="cd_hangup">挂断</string>
+ <string name="cd_camera">摄像头</string>
+ <string name="toast_call_ended">通话已结束</string>
+ <string name="toast_call_permissions_required">通话需要获得录音和摄像头权限</string>
+
+ <!-- ============================================================ -->
+ <!-- 广告 & 合作伙伴 (PubliciteActivity & layout activity_publicite.xml) -->
+ <!-- ============================================================ -->
+ <string name="title_ads_partners">广告与合作 </string>
+ <string name="sponsored_space">赞助专区</string>
+ <string name="sponsored_ad">赞助广告</string>
+ <string name="ad_fullscreen_msg">您可以观看全屏广告。</string>
+ <string name="watch_ad">观看广告</string>
+ <string name="rewarded_video">激励视频</string>
+ <string name="rewarded_video_desc">观看完整视频可获得个人资料徽章。</string>
+ <string name="watch_rewarded_video">观看激励视频 (+1 徽章)</string>
+ <string name="rewards_obtained">已获得奖励: 0 </string>
+ <string name="sponsor_info">欢迎来到广告与合作专区。\n展示广告有助于维持应用免费使用。</string>
+
+ <!-- ============================================================ -->
+ <!-- 通知 (NotificationActivity & layout activity_notification.xml) -->
+ <!-- ============================================================ -->
+ <string name="title_notifications">通知提醒 </string>
+ <string name="cd_no_notifications">暂无通知</string>
+ <string name="no_notifications">暂时没有新通知</string>
+ <string name="toast_notifications_read">所有通知均已标记为已读</string>
+
+ <!-- ============================================================ -->
+ <!-- 适配器与项布局 (Adapters & Item Layouts) -->
+ <!-- ============================================================ -->
+ <string name="btn_like_action">点赞</string>
+ <string name="btn_share_action">分享</string>
+ <string name="btn_report_action">举报</string>
+ <string name="label_author">作者</string>
+ <string name="label_just_now">刚刚</string>
+ <string name="label_reply_to_user">回复用户...</string>
+ <string name="friend_name_placeholder">好友姓名</string>
+ <string name="placeholder_user_name">用户名</string>
+ <string name="header_user_posts">动态</string>
+ <string name="hint_write_post_on_profile">在该主页发布动态...</string>
+ <string name="messages_title">消息</string>
+ <string name="no_messages">暂无消息</string>
+ <string name="start_chat">发起对话</string>
+ <string name="audio_play_desc">语音播放</string>
+ <string name="waveform_desc">声波图</string>
+ <string name="audio_duration_default">0:00</string>
+
+ <!-- Form Errors / setError -->
+ <string name="error_name_required">请输入姓氏</string>
+ <string name="error_firstname_required">请输入名字</string>
+ <string name="error_email_required">请输入电子邮箱</string>
+ <string name="error_password_required">请输入密码</string>
+ <string name="error_passwords_dont_match">两次输入的密码不一致</string>
+ <string name="error_email_exists">该电子邮箱已被占用</string>
+ <string name="messages">消息</string>
+ <string name="publier_une_annonce">发布公告</string>
+ <string name="publier_sur_ce_profil">在该主页发布...</string>
+
+ <!-- Dynamic Toasts & Dialogs -->
+ <string name="toast_video_selected">已选择手机本地视频 </string>
+ <string name="toast_report_ignored">已忽略举报</string>
+ <string name="toast_cannot_delete_primary_admin">无法删除第一超级管理员（创始人） </string>
+ <string name="toast_only_primary_can_delete_super_admin">只有第一超级管理员才能删除其他超级管理员 </string>
+ <string name="toast_cannot_suspend_primary_admin">无法封禁第一超级管理员（创始人） </string>
+ <string name="toast_user_reactivated">账号已恢复使用</string>
+ <string name="toast_user_suspended">用户已被封禁</string>
+ <string name="toast_cannot_restrict_primary_admin">无法限制第一超级管理员（创始人） </string>
+ <string name="toast_cannot_demote_primary_admin">无法降级第一超级管理员（创始人） </string>
+ <string name="toast_cannot_revoke_primary_certification">无法撤销创始人认证 </string>
+ <string name="toast_only_primary_can_demote_super_admin">只有第一超级管理员才能修改其他超级管理员身份 </string>
+ <string name="toast_no_other_users_available">没有其他可用用户</string>
+ <string name="toast_announcement_updated">公告更新成功！ </string>
+ <string name="toast_announcement_deleted">公告删除成功！ </string>
+ <string name="toast_announcement_published">公告发布成功！ </string>
+ <string name="toast_update_announcement_published">更新公告发布成功！ </string>
+ <string name="toast_video_published">视频发布成功！ </string>
+ <string name="toast_select_video_or_url">请选择视频文件或输入链接</string>
+ <string name="toast_request_accepted">已接受好友申请！</string>
+ <string name="toast_request_declined">已拒绝好友申请</string>
+ <string name="btn_saved_posts"> 已保存的动态</string>
+ <string name="toast_friend_removed">已删除该好友</string>
+ <string name="toast_invitation_sent">好友邀请已发送！</string>
+ <string name="toast_request_canceled">已取消申请</string>
+ <string name="toast_mic_disabled">麦克风已禁用</string>
+ <string name="toast_mic_enabled">麦克风已开启</string>
+ <string name="toast_camera_enabled">摄像头已开启</string>
+ <string name="toast_camera_disabled">摄像头已关闭</string>
+ <string name="toast_message_deleted">消息已删除</string>
+ <string name="toast_message_edited">消息已修改</string>
+ <string name="toast_conversation_deleted">对话已删除</string>
+ <string name="toast_group_history_cleared">群聊天记录已清空</string>
+ <string name="toast_group_name_updated">群组名称已更新</string>
+ <string name="dialog_title_delete_account">注销账号 </string>
+ <string name="dialog_title_suspend_user">封禁用户 </string>
+ <string name="dialog_title_nominate_super_admin"> 管理超级管理员身份</string>
+ <string name="dialog_title_edit_announcement">编辑公告 </string>
+ <string name="dialog_title_delete_announcement">删除公告 </string>
+ <string name="dialog_title_publish_video">发布电影 / 剧集 / 视频 </string>
+ <string name="dialog_title_remove_friend">删除好友</string>
+ <string name="dialog_title_attach_file">添加附件 </string>
+ <string name="dialog_title_message_options">消息选项</string>
+ <string name="dialog_title_edit_message">编辑消息</string>
+ <string name="dialog_title_delete_conversation">删除对话 </string>
+ <string name="dialog_title_clear_history">清空记录 </string>
+ <string name="dialog_msg_delete_conversation">您确定要删除该对话吗？所有消息记录将被彻底清除。</string>
+ <string name="dialog_msg_clear_group_history">您确定要清空该群组的所有消息记录吗？</string>
+ <string name="dialog_msg_delete_announcement">您确定要删除当前生效的公告吗？</string>
+ <string name="_0_r_ponses_d_aide"> 0 réponses d\'aide</string>
+
+ <string-array name="gender_array">
+ <item>男</item>
+ <item>女</item>
+ <item>其他</item>
+ </string-array>
+
+ <!-- ============================================================ -->
+ <!-- Phase 1: Institutions Domain -->
+ <!-- ============================================================ -->
+ <string name="title_canal_institutions">官方机构频道</string>
+ <string name="hint_search_institution">搜索机构...</string>
+ <string name="btn_create_page">创建主页</string>
+ <string name="title_institution">机构</string>
+ <string name="label_institution_name">机构名称</string>
+ <string name="label_institution_type_city">类型 • 城市</string>
+ <string name="label_institution_description_placeholder">详细描述...</string>
+ <string name="label_institution_contact_placeholder">电话:... | 邮箱:...</string>
+ <string name="btn_modify">修改</string>
+ <string name="title_create_institution">创建机构主页</string>
+ <string name="title_edit_institution">编辑机构</string>
+ <string name="btn_choose_logo">选择徽标</string>
+ <string name="hint_institution_name_ex">机构名称（例如：Félix Eboué 中学）</string>
+ <string name="hint_institution_city_ex">城市（例如：恩贾梅纳）</string>
+ <string name="hint_institution_address">完整地址</string>
+ <string name="hint_institution_phone">联系电话</string>
+ <string name="hint_institution_email">官方邮箱</string>
+ <string name="hint_institution_description">机构简介 / 描述...</string>
+ <string name="btn_publish_institution">发布官方主页</string>
+ <string name="title_publish_content">发布内容</string>
+ <string name="hint_content_title_ex">标题（例如：竞赛结果 / 会议）</string>
+ <string name="hint_content_details">详情 / 内容...</string>
+ <string name="hint_content_extra">日期、地点或网址链接（可选）</string>
+ <string-array name="institution_types">
+ <item>学校</item>
+ <item>初中</item>
+ <item>高中</item>
+ <item>大学</item>
+ <item>高等学院</item>
+ <item>培训中心</item>
+ </string-array>
+
+ <!-- ============================================================ -->
+ <!-- Phase 2: Marketplace Domain -->
+ <!-- ============================================================ -->
+ <string name="title_marketplace">乍得集市 </string>
+ <string name="hint_search_marketplace">搜索物品、服务、工作...</string>
+ <string name="title_marketplace_detail">商品详情 </string>
+ <string name="label_achat">购买</string>
+ <string name="label_seller"> 卖家: %s</string>
+ <string name="label_views"> %d 次浏览</string>
+ <string name="title_publish_marketplace">发布商品 </string>
+ <string name="hint_photo_add">添加商品图片</string>
+ <string name="label_listing_title">商品标题 *</string>
+ <string name="hint_listing_title">例如：三星 Galaxy A12 手机</string>
+ <string name="label_category">分类 *</string>
+ <string name="label_price_fcfa">价格 (FCFA) *</string>
+ <string name="hint_price_fcfa">例如：45000（如免费或求职请输入0）</string>
+ <string name="label_city_chad">乍得城市 *</string>
+ <string name="label_seller_phone_whatsapp">联系电话 / WhatsApp *</string>
+ <string name="hint_seller_phone">例如：+235 66 00 11 22</string>
+ <string name="label_item_description">详细描述</string>
+ <string name="hint_item_description">描述商品或服务的状态和特点...</string>
+ <string name="btn_ai_description_help">AI 写作助手 </string>
+ <string name="btn_publish_listing">发布商品</string>
+
+ <!-- ============================================================ -->
+ <!-- Phase 3 & 4: Community, Groups, Messaging & Calls -->
+ <!-- ============================================================ -->
+ <string name="title_mes_amis">我的好友</string>
+ <string name="btn_trouver_amis">查找新朋友</string>
+ <string name="hint_search_friends">在好友中搜索...</string>
+ <string name="header_received_requests">收到的好友请求</string>
+ <string name="header_sent_requests">查看发出的好友请求</string>
+ <string name="header_suggestions">可能认识的人</string>
+ <string name="header_friends_list">我的好友列表</string>
+ <string name="title_trouver_amis">查找好友</string>
+ <string name="btn_sync_contacts">同步手机联系人</string>
+ <string name="hint_search_users_to_befriend">通过姓名或邮箱搜索...</string>
+ <string name="hint_group_name">群组名称。</string>
+ <string name="title_mes_groupes">我的群组 </string>
+ <string name="info_min_friends_group">ℹ 您的好友列表中必须至少有 2 个好友才能创建群组。</string>
+ <string name="msg_no_groups">暂无群组</string>
+ <string name="cd_create_group">创建群组</string>
+ <string name="title_appels">通话</string>
+ <string name="cd_call_link">通话链接</string>
+ <string name="btn_create_call_link">创建通话链接</string>
+ <string name="header_recent_calls">最近通话</string>
+ <string name="cd_new_call">新通话</string>
+ <string name="title_messages">消息</string>
+ <string name="msg_no_messages">暂无消息</string>
+ <string name="btn_start_discussion">开始对话</string>
+ <string name="title_discussion">对话</string>
+ <string name="cd_audio_call">语音通话</string>
+ <string name="cd_video_call">视频通话</string>
+ <string name="banner_pinned_message">置顶消息 </string>
+ <string name="cd_cancel_reply">取消回复</string>
+ <string name="cd_attach_image">添加照片</string>
+ <string name="cd_voice_message">语音消息</string>
+ <string name="hint_message_input">Aa</string>
+ <string name="title_group_chat">群组名称</string>
+ <string name="subtitle_group_members">成员...</string>
+ <string name="cd_audio_call_group">群语音通话</string>
+ <string name="cd_video_call_group">群视频通话</string>
+ <string name="cd_group_settings">群设置</string>
+ <string name="cd_unpin">取消置顶</string>
+ <string name="hint_group_message_chat">消息</string>
+ <string name="title_group_gestion">群组管理 </string>
+ <string name="label_total_members">成员总数: %d</string>
+ <string name="header_group_rules">群规</string>
+ <string name="msg_no_rules">未定义群规。</string>
+ <string name="hint_define_rules">设定群规则...</string>
+ <string name="btn_update_rules">更新规则</string>
+ <string name="label_lock_group">锁定群组</string>
+ <string name="desc_lock_group">仅管理员可发送消息</string>
+ <string name="label_block_conversations">屏蔽对话 </string>
+ <string name="desc_block_conversations">完全屏蔽群内交流</string>
+ <string name="label_voice_messages">语音消息</string>
+ <string name="desc_voice_messages">允许成员发送语音</string>
+ <string name="header_group_members">群成员</string>
+ <string name="btn_add_friends_group">添加好友入群 </string>
+ <string name="btn_clear_group_history">清空群聊天记录 </string>
+ <string name="btn_leave">退出</string>
+ <string name="btn_report">举报</string>
+
+ <!-- ============================================================ -->
+ <!-- Phase 5 & 6: Gemini AI & Feed Extras -->
+ <!-- ============================================================ -->
+ <string name="title_gemini_assistant">Gemini AI 助手 </string>
+ <string name="info_gemini_card_title"> 您想要撰写或分析什么？</string>
+ <string name="info_gemini_card_desc">请 Gemini AI 帮您撰写销售广告、帖子、翻译文本或总结信息。</string>
+ <string name="btn_quick_sale"> 销售广告</string>
+ <string name="btn_quick_post"> 吸引人的帖子</string>
+ <string name="btn_quick_service"> 服务提供</string>
+ <string name="hint_ai_prompt">例如：为恩贾梅纳的一部 iPhone 13 撰写销售广告，价格 350,000 FCFA...</string>
+ <string name="btn_generate_ai">使用 Gemini AI 生成 </string>
+ <string name="title_ai_result"> 生成结果:</string>
+ <string name="btn_copy_text">复制文本 </string>
+ <string name="label_active_announcement"> 当前在线公告:</string>
+ <string name="title_commentaires">评论</string>
+ <string name="btn_like"> 点赞</string>
+ <string name="btn_share">分享</string>
+ <string name="btn_report_post"> 举报</string>
+ <string name="empty_certification_requests">暂无待处理的认证请求</string>
+ <string name="quiz_score_format">得分: %d</string>
+ <string name="quiz_loading">正在加载问题...</string>
+ <string name="quiz_option_a">选项 A</string>
+ <string name="quiz_option_b">选项 B</string>
+ <string name="quiz_option_c">选项 C</string>
+ <string name="quiz_option_d">选项 D</string>
+ <string name="btn_validate_answer">验证答案</string>
+ <string name="splash_app_title">Baobab TD </string>
+ <string name="title_pdf_viewer">PDF 阅读器 </string>
+ <string name="page_info_placeholder">第 1 / 1 页</string>
+ <string name="default_user">用户</string>
+ <string name="friend_default_name">好友</string>
+ <string name="fcm_default_notification_body">收到新消息</string>
+
+ <!-- CallHistoryActivity.java -->
+ <string name="call_log_deleted_toast">已从历史记录中删除通话</string>
+ <string name="call_link_clip_label">通话链接</string>
+ <string name="call_link_copied_toast">通话链接已复制到剪贴板！</string>
+ <string name="call_history_cleared_toast">历史记录已清空</string>
+ <string name="call_option_audio">语音通话 </string>
+ <string name="call_option_video">视频通话 </string>
+ <string name="correspondant_default">对方</string>
+ <string name="recently">最近</string>
+
+ <!-- CommenterActivity -->
+ <string name="comment_image_attached_toast">图片已附加到评论 </string>
+ <string name="comment_reported_success_toast">评论已被举报</string>
+ <string name="reaction_remove"> 取消我的反应</string>
+ <string name="default_someone">某人</string>
+ <string name="comment_mention_notification_format"> %s 在评论中提到了你：“%s”</string>
+ <string name="offline_comment_saved_toast"> 离线模式：评论已本地保存！</string>
+ <string name="share_post_text_format">%s 在 BaobabTD 上的动态：\n%s</string>
+ <string name="report_reason_hint_commenter">举报原因（垃圾信息、不当内容...）</string>
+
+ <!-- Certification Requests & Management -->
+ <string name="cert_dialog_title_badge">认证申请（蓝V认证）</string>
+ <string name="cert_hint_full_name">全名</string>
+ <string name="cert_hint_doc_number">身份证件号码</string>
+ <string name="cert_btn_recto">上传证件正面</string>
+ <string name="cert_btn_verso">上传证件背面</string>
+ <string name="cert_files_none">未添加附件</string>
+ <string name="cert_btn_selfie">与证件合影自拍</string>
+ <string name="cert_selfie_preview_desc">自拍预览</string>
+ <string name="cert_crop_recto">裁剪正面</string>
+ <string name="cert_crop_verso">裁剪背面</string>
+ <string name="admin_cert_request_option_1">1. 认证申请</string>
+ <string name="admin_cert_request_option_2">2. 取消认证</string>
+ <string name="admin_cert_management_title">认证管理</string>
+ <string name="admin_cert_revoke_message_format">您确定要取消 %s 的蓝V认证吗？</string>
+ <string name="admin_cert_loading_error_format">加载请求出错：%s</string>
+ <string name="remove_member_desc">移除成员</string>
+
+ <!-- ============================================================ -->
+ <!-- Class GroupChatActivity -->
+ <!-- ============================================================ -->
+ <string name="group_chat_msg_unpinned">消息已取消置顶</string>
+ <string name="group_chat_jump_to_pinned">跳转至置顶消息 </string>
+ <string name="group_chat_pinned_not_found">未找到置顶消息</string>
+ <string name="group_chat_media_placeholder">[媒体]</string>
+ <string name="group_chat_member">成员</string>
+ <string name="group_chat_photo_emoji">照片 </string>
+ <string name="group_chat_video_emoji">视频 </string>
+ <string name="group_chat_crop_title">裁剪图片</string>
+ <string name="group_chat_max_photos_warning">仅发送了前10张照片</string>
+ <string name="group_chat_photos_sent">群组照片已发送</string>
+ <string name="group_chat_photos_send_error">发送照片时出错</string>
+ <string name="group_chat_video_save_error">保存视频时出错</string>
+ <string name="group_chat_pdf_save_error">保存PDF时出错</string>
+ <string name="group_chat_group_label">群组</string>
+ <string name="group_chat_voice_call_progress">群组语音通话中... </string>
+ <string name="group_chat_video_call_progress">群组视频通话中... </string>
+ <string name="group_chat_members_count_format">%d 位成员</string>
+ <string name="group_chat_blocked_admin"> 该群组的对话已被管理员屏蔽。</string>
+ <string name="group_chat_locked_admin"> 该群组已被管理员锁定。只有管理员可以发送消息。</string>
+ <string name="group_chat_blocked_warning">该群组的对话已被屏蔽 </string>
+ <string name="group_chat_locked_warning">群组已被管理员锁定 </string>
+ <string name="group_chat_send_error">发送消息出错</string>
+ <string name="group_chat_file_send_error">发送文档时出错</string>
+ <string name="group_chat_voice_hint">正在录音... 再次点击发送 </string>
+ <string name="group_chat_mic_error">麦克风启动错误</string>
+ <string name="group_chat_voice_sent">语音消息已发送</string>
+ <string name="group_chat_audio_error">音频录制错误</string>
+ <string name="group_chat_audio_playing">正在播放音频 </string>
+ <string name="group_chat_audio_play_error">无法播放音频</string>
+ <string name="group_chat_media_opt_1">拍照</string>
+ <string name="group_chat_media_opt_2">选择照片</string>
+ <string name="group_chat_media_opt_3">选择并发送视频</string>
+ <string name="group_chat_media_opt_4">发送PDF文档</string>
+ <string name="group_chat_attach_title">附件</string>
+ <string name="group_chat_attach_photo_title">添加群照片</string>
+ <string name="group_chat_translate_none">没有要翻译的文本</string>
+ <string name="group_chat_delete_error">无法删除：超出时间限制或未授权</string>
+ <string name="group_chat_pdf_app_error">找不到打开此PDF的应用程序</string>
+ <string name="group_chat_like_toast">赞 </string>
+ <string name="group_chat_menu_ai_summary"> 群组AI摘要（150条消息）</string>
+ <string name="group_chat_menu_search"> 搜索消息</string>
+ <string name="group_chat_menu_voice_call"> 群组语音通话</string>
+ <string name="group_chat_menu_video_call"> 群组视频通话</string>
+ <string name="group_chat_search_dialog_title">在群组中搜索 </string>
+ <string name="group_chat_call_config_voice">语音通话配置中</string>
+ <string name="group_chat_call_config_video">视频通话配置中</string>
+ <string name="group_chat_ai_no_messages">该群组没有可总结的消息</string>
+ <string name="group_chat_ai_generating">正在使用Gemini AI生成群组摘要...</string>
+ <string name="group_chat_ai_summary_title"> Gemini 群组AI摘要</string>
+ <string name="group_chat_reply_mention">你回复了</string>
+ <string name="group_chat_reply_mention_other">%s 回复了</string>
+
+ <!-- CreateInstitutionContentActivity -->
+ <string-array name="institution_content_types">
+ <item>新闻</item>
+ <item>结果</item>
+ <item>活动</item>
+ </string-array>
+ <string name="institution_event_default_location">地点待定</string>
+
+ <!-- InstitutionDetailActivity -->
+ <string name="institution_action_edit_news">编辑新闻</string>
+ <string name="institution_action_delete_news">删除新闻</string>
+ <string name="institution_publication_options_title">发布选项</string>
+ <string name="hint_title">标题</string>
+ <string name="hint_content">内容</string>
+ <string name="institution_edit_publication_title">编辑发布</string>
+ <string name="institution_toast_news_updated">新闻更新成功！</string>
+ <string name="institution_msg_delete_news">您确定要删除这条新闻吗？</string>
+ <string name="institution_toast_news_deleted">新闻已删除</string>
+ <string name="institution_share_news">分享新闻</string>
+ <string name="institution_opening_document">正在打开文档...</string>
+ <string name="institution_no_document_attached">此结果未附加文档</string>
+ <string name="institution_share_result">分享结果</string>
+ <string name="institution_rsvp_recorded">您的参与已被记录 </string>
+ <string name="institution_calendar_scheduled">已为该活动安排提醒 </string>
+ <string name="institution_date_prefix">日期：</string>
+ <string name="institution_location_prefix"> • 地点：</string>
+ <string name="institution_share_event">分享活动</string>
+ <string name="close">关闭</string>
+ <string name="institution_comment_deleted">评论已删除</string>
+ <string name="institution_comment_reported">评论已向管理员举报</string>
+
+ <!-- CreateProfileActivity -->
+ <string name="crop_activity_title">裁剪</string>
+ <string name="toast_select_gender">请选择性别</string>
+ <string name="default_user_name">用户</string>
+ <string name="toast_cloud_save_error">云端保存失败：%s</string>
+
+ <!-- GroupSettingsActivity additions -->
+ <string name="group_settings_clear_history_title">清除历史记录 </string>
+ <string name="group_settings_clear_history_msg">您确定要清除此群组中的所有消息吗？</string>
+ <string name="group_settings_btn_clear">清除</string>
+ <string name="group_settings_history_cleared_toast">群组历史记录已清除</string>
+ <string name="group_settings_clear_error_toast">清除出错</string>
+ <string name="group_settings_view_profile">查看资料</string>
+ <string name="group_settings_remove_from_group">移出群组</string>
+ <string name="group_settings_locked_toast">群组已锁定 </string>
+ <string name="group_settings_unlocked_toast">群组已解锁 </string>
+ <string name="group_settings_state_error_toast">状态更改出错</string>
+ <string name="group_settings_conv_blocked_toast">对话已屏蔽 </string>
+ <string name="group_settings_conv_unlocked_toast">对话已解除屏蔽 </string>
+ <string name="group_settings_conv_block_error_toast">屏蔽对话出错</string>
+ <string name="group_settings_voice_enabled_toast">语音消息已开启 </string>
+ <string name="group_settings_voice_disabled_toast">语音消息已关闭 </string>
+ <string name="group_settings_name_updated_toast">群组名称已更新</string>
+ <string name="group_settings_update_error_toast">更新出错</string>
+ <string name="group_settings_rules_updated_toast">群规已更新 </string>
+ <string name="group_settings_no_rules">未定义规则。</string>
+ <string name="group_settings_rules_error_toast">更新群规出错</string>
+ <string name="group_settings_btn_leave">退出</string>
+ <string name="group_settings_left_toast">您已退出群组</string>
+ <string name="group_settings_action_error_toast">操作出错</string>
+ <string name="group_settings_report_hint">举报原因（例如：垃圾信息、不当内容...）</string>
+ <string name="group_settings_btn_report">举报</string>
+ <string name="group_settings_default_report_reason">未指定原因</string>
+ <string name="group_settings_reported_toast">已向管理员举报该群组。谢谢！</string>
+ <string name="group_settings_report_error_toast">举报出错</string>
+ <string name="group_settings_you_are_admin_toast">您是群组管理员</string>
+ <string name="group_settings_btn_remove">移除</string>
+ <string name="group_settings_member_removed_toast">已将 %s 移出群组</string>
+ <string name="group_settings_all_friends_in_group_toast">您的所有好友已在群组中</string>
+ <string name="group_settings_btn_add">添加</string>
+ <string name="group_settings_friends_added_toast">已添加 %d 位好友到群组</string>
+ <string name="group_member_admin_creator_suffix"> (管理员 / 创建者)</string>
+ <string name="group_name_default">群组名称</string>
+ <string name="group_last_message_default">最后一条消息...</string>
+ <string name="group_member_count_default">3 位成员</string>
+
+ <!-- Marketplace Activities Additions -->
+ <string name="marketplace_default_title">无标题</string>
+ <string name="marketplace_default_category">购买</string>
+ <string name="marketplace_default_city">恩贾梅纳</string>
+ <string name="marketplace_no_description">未提供描述。</string>
+ <string name="marketplace_toast_item_deleted">商品成功删除</string>
+ <string name="marketplace_toast_no_phone">没有可用的电话号码</string>
+ <string name="marketplace_toast_call_error">无法拨打电话</string>
+ <string name="marketplace_toast_no_whatsapp">没有可用的WhatsApp号码</string>
+ <string name="marketplace_whatsapp_message_format">你好 %s，我通过 BaobabTD 集市联系你。</string>
+ <string name="marketplace_toast_whatsapp_error">无法打开 WhatsApp</string>
+ <string name="marketplace_toast_seller_not_found">找不到应用内聊天卖家</string>
+ <string name="marketplace_default_seller">卖家</string>
+ <string name="marketplace_toast_image_select_error">图片选择错误</string>
+ <string name="marketplace_ai_generating">正在使用 Gemini AI 生成描述...</string>
+ <string name="marketplace_ai_generated_success">AI生成描述成功！</string>
+ <string name="marketplace_ai_error_format">AI 错误：%s</string>
+ <string name="marketplace_toast_title_required">请输入商品标题</string>
+ <string name="marketplace_toast_phone_required">请输入联系电话号码</string>
+ <string name="marketplace_default_user">用户</string>
+ <string name="marketplace_toast_published_success">商品发布成功！</string>
+ <string name="marketplace_toast_publish_error">发布商品出错</string>
+
+ <string-array name="marketplace_publish_categories">
+ <item>出售（物品与货物）</item>
+ <item>求购（搜索 / 需求）</item>
+ <item>服务（劳务与自由职业）</item>
+ <item>房地产（房屋、土地、公寓）</item>
+ <item>工作（招聘与求职）</item>
+ </string-array>
+
+ <string-array name="marketplace_publish_cities">
+ <item>恩贾梅纳</item>
+ <item>蒙杜</item>
+ <item>阿贝歇</item>
+ <item>萨尔</item>
+ <item>库姆拉</item>
+ <item>凯洛</item>
+ <item>安蒂曼</item>
+ <item>邦戈尔</item>
+ <item>帕拉</item>
+ <item>多巴</item>
+ <item>阿蒂</item>
+ <item>蒙戈</item>
+ <item>法亚拉热乌</item>
+ <item>乍得其他城市</item>
+ </string-array>
+
+ <string name="gender_male">男</string>
+ <string name="error_generic">错误</string>
+
+ <!-- Class NotificationActivity -->
+ <string name="toast_loading_previous_notifications">正在加载以前的通知...</string>
+ <string name="menu_mark_all_read">全部标为已读</string>
+ <string name="toast_notification_search">搜索通知</string>
+ <string name="toast_all_notifications_read">所有通知已标为已读</string>
+ <!-- PersonnellePageActivity -->
+ <string name="crop_image_title">裁剪图片</string>
+ <string name="crop_photo_title">裁剪照片</string>
+ <string name="profile_cover_updated">封面照片已更新！</string>
+ <string name="profile_avatar_updated">个人头像已更新</string>
+ <string name="title_personal_page">我的个人主页</string>
+ <string name="video_prefix">视频：</string>
+ <string name="profile_add_story_redirect">请前往首页添加快拍</string>
+ <string name="profile_view_friends_format">查看我的好友 (%d)</string>
+ <string name="profile_view_posts_format">查看我的动态 (%d)</string>
+ <string name="profile_stats_title">我的统计数据</string>
+ <string name="profile_reels_info">您的视频短片</string>
+ <string name="profile_events_info">即将举行的活动</string>
+ <string name="profile_default_bio">BaobabTD 活跃成员</string>
+ <string name="profile_not_specified">未填写</string>
+ <string name="profile_stats_summary_format">%d 位好友 • %d 条动态</string>
+ <string name="profile_enter_text_or_image">请输入文字或添加图片。</string>
+ <string name="toast_post_added">动态发布成功！</string>
+ <string name="profile_post_add_error">无法发布动态。</string>
+ <string name="photo_type_profile">头像</string>
+ <string name="photo_type_cover">封面照片</string>
+ <string name="profile_post_photo_format">动态 (%s)</string>
+ <string name="profile_no_photos">您还没有照片。</string>
+ <string name="profile_view_avatar">查看头像</string>
+ <string name="profile_change_avatar">更改头像</string>
+ <string name="profile_no_avatar_defined">未设置头像。</string>
+ <string name="profile_view_cover">查看封面照片</string>
+ <string name="profile_change_cover">更改封面照片</string>
+ <string name="profile_no_cover_defined">未设置封面照片。</string>
+ <string name="profile_no_photo_available">暂无可用照片</string>
+ <string name="profile_photo_share_subject">BaobabTD 照片</string>
+ <string name="profile_avatar_updated_success">头像更新成功！</string>
+ <string name="profile_story_published_success">照片成功发布为快拍！</string>
+ <string name="profile_story_publish_error">发布快拍时出错</string>
+ <string name="profile_delete_photo_title">删除照片</string>
+ <string name="profile_delete_photo_msg">您确定要删除这张照片吗？</string>
+ <string name="profile_photo_deleted">照片已删除</string>
+ <string name="profile_post_updated_success">动态修改成功</string>
+ <string name="profile_delete_post_title">删除动态</string>
+ <string name="profile_delete_error">删除时出错</string>
+ <string name="profile_dashboard_title"> 个人仪表盘</string>
+ <string name="profile_dashboard_summary_format">您的活动摘要：\n\n• 动态：%1$d\n• 好友：%2$d\n• 已拉黑账户：%3$d\n\n您的个人主页汇总了您的所有动态与互动。</string>
+ <string name="profile_friends_hidden_private">好友列表已隐藏（已启用私密主页模式 ）</string>
+
+ <!-- PubliciteActivity -->
+ <string name="default_cher_utilisateur">亲爱的用户</string>
+ <string name="toast_loading_ad">正在加载广告...</string>
+ <string name="toast_ad_support_thanks">感谢您支持我们的应用！</string>
+ <string name="toast_loading_rewarded_video">正在加载奖励视频...</string>
+ <string name="reward_badge_success_format">获得支持勋章（有效30天）！总计：%d </string>
+ <string name="toast_loading_rewarded_interstitial">正在加载奖励插页广告...</string>
+ <string name="rewarded_interstitial_badge_success_format">获得奖励插页勋章！总计：%d </string>
+ <string name="profile_default_user_name">用户</string>
+ <string name="profile_not_specified_feminine">未填写</string>
+ <string name="profile_default_bio_member">BaobabTD 成员</string>
+ <string name="register_google_error_format">谷歌错误 (%d)：必须将应用的 SHA-1 指纹添加到 Firebase 控制台。</string>
+ <string name="register_google_cancelled">谷歌登录已取消</string>
+ <string name="register_google_unavailable_format">谷歌登录不可用（代码：%d）</string>
+
+ <!-- PublishMarketplaceActivity -->
+ <string name="marketplace_ai_prompt_prefix">请为以下商品的出售编写一份完整且专业的描述：</string>
+ <string name="marketplace_ai_default_item">一件商品</string>
+ <string name="marketplace_ai_prompt_at"> 在 </string>
+ <string name="default_city_ndjamena">恩贾梅纳</string>
+ <string name="marketplace_ai_prompt_price_prefix"> 价格为 </string>
+ <string name="currency_fcfa"> FCFA</string>
+ <!-- TrouverAmisActivity -->
+ <string name="friend_invitation_sent_toast">邀请已发送！</string>
+ <string name="friend_send_error_toast">发送错误</string>
+ <string name="friend_request_canceled_toast">请求已取消</string>
+ <string name="friend_cancel_error_toast">取消错误</string>
+ <string name="permission_contacts_denied_toast">联系人访问权限被拒绝</string>
+ <string name="contacts_none_found_toast">通讯录中未找到联系人</string>
+ <string name="contact_on_app_suffix"> (在 BaobabTD 上)</string>
+ <string name="contacts_dialog_title_format"> 手机联系人 (%d)</string>
+ <string name="contact_action_chat"> 聊天</string>
+ <string name="contact_action_call"> 呼叫</string>
+ <string name="contact_action_view_profile"> 查看个人资料</string>
+ <string name="contact_action_add_friend"> 添加好友</string>
+ <string name="friend_invitation_sent_to_format">邀请已发送给 %s</string>
+ <string name="contact_invite_title_format">邀请 %s</string>
+ <string name="contact_not_registered_msg">该联系人尚未注册 BaobabTD。您要向其发送邀请吗？</string>
+ <string name="contact_btn_invite">邀请 </string>
+ <string name="contact_invite_sms_format">加入我的 BaobabTD！在此处下载应用：https://play.google.com/store/apps/details?id=%s</string>
+ <string name="contact_invite_error_toast">发送邀请时出错</string>
+
+ <!-- UserPageActivity -->
+ <string name="user_page_image_load_error">加载图片时出错</string>
+ <string name="user_page_share_post_format">%1$s 在 BaobabTD 上的动态:\n%2$s</string>
+ <string name="status_offline">离线</string>
+ <string name="user_page_no_photos">该用户暂无照片。</string>
+
+ <!-- VideoPlayerActivity -->
+ <string name="video_player_default_title">视频播放器 </string>
+ <string name="video_url_not_found">找不到视频网址</string>
+ <string name="video_play_error_format">视频播放错误：%s</string>
+ <string name="video_pip_menu"> 画中画</string>
+
+ <!-- LibraryActivity Arrays -->
+ <string-array name="library_niveaux">
+ <item>全部</item>
+ <item>小学</item>
+ <item>初中</item>
+ <item>高中</item>
+ <item>大学</item>
+ <item>职业培训</item>
+ </string-array>
+ <string-array name="library_matieres">
+ <item>全部</item>
+ <item>数学</item>
+ <item>法语</item>
+ <item>物理</item>
+ <item>生物</item>
+ <item>历史</item>
+ <item>地理</item>
+ <item>英语</item>
+ <item>计算机</item>
+ <item>经济学</item>
+ </string-array>
+ <string-array name="library_book_niveaux">
+ <item>小学</item>
+ <item>初中</item>
+ <item>高中</item>
+ <item>大学</item>
+ <item>职业培训</item>
+ <item>竞赛</item>
+ </string-array>
+ <string-array name="library_book_types">
+ <item>图书</item>
+ <item>课程</item>
+ <item>历年真题</item>
+ <item>参考答案</item>
+ </string-array>
+ <string-array name="library_categories">
+ <item>数学</item>
+ <item>法语</item>
+ <item>物理</item>
+ <item>生物</item>
+ <item>历史</item>
+ <item>地理</item>
+ <item>英语</item>
+ <item>计算机</item>
+ <item>经济学</item>
+ </string-array>
+
+ <!-- TimeUtils -->
+ <string name="time_expired">已过期</string>
+ <string name="time_hours_remaining_format">剩余 %d 小时</string>
+ <string name="time_minutes_remaining_format">剩余 %d 分钟</string>
+
+ <!-- LoginViewModel -->
+ <string name="login_vm_fill_fields">请输入有效的电子邮箱和密码</string>
+ <string name="login_vm_auth_failure">认证失败</string>
+ <string name="login_vm_reset_success">SUCCESS: 重置密码邮件已发送</string>
+ <string name="login_vm_reset_error">重置错误</string>
+ <string name="register_vm_failure">注册失败</string>
+
+ <!-- ActivityAdmin Additions -->
+ <string name="admin_config_phone_verify_title"> 电话验证配置</string>
+ <string name="admin_config_phone_verify_desc">为所有用户选择激活的验证方法：</string>
+ <string name="admin_verify_option_user_choice">1. 允许用户选择（WhatsApp / 短信）</string>
+ <string name="admin_verify_option_force_whatsapp">2. 仅强制 WhatsApp</string>
+ <string name="admin_verify_option_force_sms">3. 仅强制短信验证码 (Firebase)</string>
+
+ <!-- CommenterActivity Additions -->
+ <string name="comments_title">评论</string>
+ <string name="author_label">作者</string>
+ <string name="just_now">刚刚</string>
+ <string name="like_button"> 赞</string>
+ <string name="replying_to_user_hint">回复用户...</string>
+ <string name="image_preview_desc">图片预览</string>
+ <string name="delete_image">删除图片</string>
+ <string name="hint_write_comment">写评论...</string>
+ <string name="attach_image">添加图片</string>
+ <string name="msg_no_notifications">暂无通知</string>
+
+ <!-- ItemInstitutionNews Additions -->
+ <string name="comment_button"> 评论</string>
+ <string name="share_button"> 分享</string>
+ <string name="date_label">日期</string>
+ <string name="news_title_sample">新闻标题</string>
+ <string name="news_content_sample">新闻内容...</string>
+
+ <!-- GroupSettings Layout Additions -->
+ <string name="title_group_settings">群组管理 </string>
+ <string name="group_info_section">群组信息</string>
+ <string name="group_total_members_format">成员总数：%d</string>
+ <string name="group_rules_section">群规</string>
+ <string name="group_settings_rules_hint">设置群规...</string>
+ <string name="group_settings_update_rules">更新群规</string>
+ <string name="group_lock_section">锁定群组</string>
+ <string name="group_lock_desc">只有管理员才能发送消息</string>
+ <string name="group_block_section">屏蔽对话 </string>
+ <string name="group_block_desc">完全屏蔽群内交流</string>
+ <string name="group_voice_section">语音消息</string>
+ <string name="group_voice_desc">允许成员发送语音</string>
+ <string name="group_members_section">群组成员</string>
+ <string name="group_add_friends_action">添加好友到群组 </string>
+ <string name="group_clear_history_action">清除群组历史记录 </string>
+
+ <!-- PubliciteActivity Layout Additions -->
+ <string name="title_publicite">广告与合作伙伴 </string>
+ <string name="sponsor_space_title">赞助空间</string>
+ <string name="sponsored_ad_title">赞助广告</string>
+ <string name="fullscreen_ad_desc">如果您愿意，可以观看全屏广告。</string>
+ <string name="btn_watch_ad">观看广告</string>
+ <string name="rewarded_video_title">奖励视频</string>
+ <string name="btn_watch_rewarded_video">观看视频（+1徽章）</string>
+ <string name="btn_suivre_pub">观看广告 </string>
+ <string name="reward_status_sample">获得的奖励：0 </string>
+ <string name="reward_badge_note">（简单的宝树个人资料徽章）</string>
+ <string name="rewarded_interstitial_title">奖励插页式广告</string>
+ <string name="rewarded_interstitial_desc">观看奖励插页式广告以赚取奖励。</string>
+ <string name="rewarded_interstitial_status_sample">获得的奖励插页：0 </string>
+ <string name="comment_content_placeholder">评论内容</string>
+ <string name="comment_image_description">评论图片</string>
+ <string name="btn_reply">回复</string>
+ <string name="report_count_default">举报: 0</string>
+ <string name="action_reply_quote"> 回复（引用）</string>
+ <string name="action_translate_ai">翻译（Gemini AI）</string>
+ <string name="action_pin_message"> 置顶消息</string>
+ <string name="story_insights_title">快拍数据分析</string>
+ <string name="tab_views">浏览量</string>
+ <string name="story_photo_description">快拍照片</string>
+ <string name="story_zero_views"> 0 浏览</string>
+ <string name="react_prompt">反应：</string>
+ <string name="reply_story_hint">回复快拍...</string>
+ <string name="title_my_photos">我的照片</string>
+ <string name="video_player_close_description">关闭视频播放器</string>
+ <string name="default_username">用户名</string>
+ <string name="sample_email">email@example.com</string>
+ <string name="role_admin">管理员</string>
+ <string name="limit_sharing">限制分享</string>
+ <string name="demote">降职</string>
+ <string name="call_log_default_name">对方姓名</string>
+ <string name="call_log_date_sample">7月29日 08:14</string>
+ <string name="relaunch_audio_call">重新拨打语音电话</string>
+ <string name="relaunch_video_call">重新拨打视频电话</string>
+ <string name="institution_name_placeholder">机构名称</string>
+ <string name="institution_type_city_placeholder">类型 • 城市</string>
+ <string name="institution_desc_placeholder">简短描述...</string>
+ <string name="event_title_placeholder">活动标题</string>
+ <string name="event_desc_placeholder">活动描述...</string>
+ <string name="event_date_location_placeholder">日期 • 地点</string>
+ <string name="btn_rsvp">我参加</string>
+ <string name="btn_reminder">提醒</string>
+ <string name="group_message_placeholder">群组消息</string>
+ <string name="sample_pdf_name">文档.pdf</string>
+ <string name="call_icon_description">通话图标</string>
+ <string name="cd_audio_play">音频播放</string>
+ <string name="cd_waveform">声波</string>
+ <string name="kyc_dialog_title"> KYC 验证与认证</string>
+ <string name="kyc_applicant_placeholder">申请人：姓名 (电子邮箱)</string>
+ <string name="kyc_doc_details_placeholder">证件类型与号码</string>
+ <string name="kyc_supporting_docs">附带证明文件：</string>
+ <string name="kyc_btn_recto"> 证件正面</string>
+ <string name="kyc_btn_verso"> 证件背面</string>
+ <string name="kyc_btn_selfie"> 实时自拍</string>
+ <string name="kyc_preview_desc">KYC 文档预览</string>
+ <string name="create_post_title">发布动态</string>
+ <string name="create_post_hint">你在想什么？</string>
+ <string name="create_post_add_photo">添加照片</string>
+ <string name="avatar_description">头像</string>
+ <string name="user_select_name_placeholder">用户名</string>
+ <string name="result_title_placeholder">结果标题</string>
+ <string name="result_details_placeholder">结果详情...</string>
+ <string name="btn_view_document"> 查看文档</string>
+ <string name="marketplace_sample_price">25,000 FCFA</string>
+ <string name="call_time_sample">20:25</string>
+ <string name="message_status_sent"></string>
+ <string name="post_wall_prefix">(你在...的主页上发布了内容</string>
+ <string name="post_wall_user2_suffix">用户2姓名)</string>
+ <string name="sensitive_content_title">敏感内容</string>
+ <string name="sensitive_content_desc">此图片已被标记为敏感内容。点击查看。</string>
+ <string name="btn_reveal">显示</string>
+ <string name="reactions_count_format">%d 个反应</string>
+ <string name="reports_count_format">举报数：%d</string>
+ <string name="ad_icon_desc">广告图标</string>
+ <string name="btn_learn_more">了解更多</string>
+ <string name="report_reporter_sample">举报人：姓名</string>
+ <string name="report_reason_sample">原因：不当内容</string>
+ <string name="report_content_sample">帖子内容...</string>
+ <string name="btn_delete_post">删除帖子</string>
+ <string name="btn_dismiss">忽略</string>
+ <string name="view_previous_notifications">查看以前的通知</string>
+ <string name="call_duration_sample">2分4秒</string>
+ <string name="reactions_zero">0 个反应</string>
+ <string name="reports_zero">举报数：0</string>
+ <string name="edit">编辑</string>
+ <string name="param_change_phone">修改手机号</string>
+ <string name="param_change_email">修改电子邮箱</string>
+ <string name="param_phone_verified">手机已验证</string>
+ <string name="param_verify_phone">验证手机号</string>
+ <string name="param_email_verified">邮箱已验证</string>
+ <string name="param_verify_email">验证邮箱</string>
+ <string name="param_online_status_enabled">在线状态已开启</string>
+ <string name="param_online_status_disabled">在线状态已关闭</string>
+ <string name="param_notifications_enabled">通知已开启</string>
+ <string name="param_notifications_disabled">通知已关闭</string>
+ <string name="param_ads_enabled">广告已开启</string>
+ <string name="param_ads_disabled">广告已关闭</string>
+ <string name="param_biometric_not_configured">此设备未配置生物识别验证</string>
+ <string name="param_biometric_enabled">生物识别登录已开启 </string>
+ <string name="param_biometric_disabled">生物识别登录已关闭</string>
+ <string name="param_phone_already_verified">您的手机号已验证</string>
+ <string name="param_email_already_verified_format">您的邮箱 (%s) 已验证</string>
+ <string name="param_email_verification_sent_format">验证邮件已发送至 %s</string>
+ <string name="param_no_firebase_user">没有连接的 Firebase 用户</string>
+ <string name="param_default_user">用户</string>
+ <string name="param_kyc_selfie_captured">KYC 自拍捕捉成功！</string>
+ <string name="param_kyc_recto_attached">正面添加成功！</string>
+ <string name="param_kyc_verso_attached">背面添加成功！</string>
+ <string name="param_kyc_status_format">正面：%s | 背面：%s</string>
+ <string name="param_camera_access_error">访问相机出错</string>
+ <string name="param_certification_dialog_title">认证申请</string>
+ <string name="demande_certificatioon">申请认证 </string>
+ <string name="certification_in_progress">认证进行中</string>
+ <string name="param_send_request">发送请求</string>
+ <string name="param_fill_all_fields_and_photos">请填写所有字段并提供所有照片（正面、背面、自拍）</string>
+ <string name="param_certification_sent">您的认证请求已发送给版主！</string>
+ <string name="param_certification_send_error">发送请求出错</string>
+ <string name="param_old_phone_hint">旧手机号</string>
+ <string name="param_new_phone_hint">新手机号</string>
+ <string name="param_change_phone_title">修改手机号</string>
+ <string name="param_change_phone_message">输入您的旧号码和新号码（如 WhatsApp 格式）。</string>
+ <string name="param_validation">验证</string>
+ <string name="param_fill_all_fields">请填写所有字段</string>
+ <string name="param_old_phone_incorrect">旧手机号不正确</string>
+ <string name="param_new_phone_identical">新手机号与旧手机号相同</string>
+ <string name="param_phone_updated_success">手机号更新成功！请进行验证。</string>
+ <string name="param_new_email_hint">新电子邮箱</string>
+ <string name="param_change_email_title">修改电子邮箱</string>
+ <string name="param_change_email_message">请输入您的新电子邮箱。</string>
+ <string name="param_email_updated_success">电子邮箱更新成功</string>
+ <string name="param_email_update_error">更新邮箱出错</string>
+ <string name="param_old_password_hint">旧密码</string>
+ <string name="param_new_password_hint">新密码</string>
+ <string name="param_change_password_title">修改密码</string>
+ <string name="param_validate">验证</string>
+ <string name="param_password_updated_success">密码更新成功</string>
+ <string name="param_old_password_incorrect">旧密码不正确</string>
+ <string name="param_no_phone_registered">没有注册的手机号</string>
+ <string name="param_sms_sending_format">正在发送验证短信至 %s...</string>
+ <string name="param_sms_phone_verified">短信验证手机号成功！</string>
+ <string name="param_auto_verification_failed">自动验证失败</string>
+ <string name="param_sms_send_error_format">短信发送错误：%s</string>
+ <string name="param_sms_code_sent">短信验证码发送成功！</string>
+ <string name="param_otp_hint">输入 6 位验证码</string>
+ <string name="param_otp_dialog_title">短信 OTP 验证 (Firebase)</string>
+ <string name="param_otp_dialog_message">输入通过短信收到的 6 位验证码：</string>
+ <string name="param_invalid_code">无效的验证码</string>
+ <string name="param_phone_verified_success">手机号码验证成功！</string>
+ <string name="param_otp_incorrect_or_expired">验证码不正确或已过期。</string>
+ <string name="param_no_blocked_users">没有被拉黑的用户</string>
+ <string name="param_blocked_users_title">已拉黑用户</string>
+ <string name="param_unblock_user_title_format">解除拉黑 %s？</string>
+ <string name="param_unblock">解除拉黑</string>
+ <string name="param_user_unblocked_format">%s 已被解除拉黑</string>
+ <string name="param_close">关闭</string>
+ <string name="param_delete_account_title">注销账号</string>
+ <string name="param_delete_account_message">您确定要注销您的账号吗？此操作不可撤销。</string>
+ <string name="param_delete">删除</string>
+ <string name="param_cancel">取消</string>
+
+ <!-- Baobab Learning & Study Q&A Additions -->
+ <string name="tab_books_courses"> 图书与课程</string>
+ <string name="tab_study_qa"> 互助与问答</string>
+ <string name="hint_question_title">主题/练习标题...</string>
+ <string name="hint_question_content">详细描述您的提问或问题...</string>
+ <string name="btn_attach_media"> 附件图片、视频或PDF</string>
+ <string name="no_file_attached">未附加文件</string>
+ <string name="dialog_title_ask_question">提问 / 求助 </string>
+ <string name="toast_fill_title_and_description">请填写标题和描述</string>
+ <string name="toast_question_published_success">主题发布成功！ </string>
+ <string name="toast_offline_question_saved">离线模式：主题已保存至内存，将在网络恢复时发送 </string>
+ <string name="toast_publication_error">发布出错，请重试。</string>
+ <string name="menu_ai_exercise_assistant"> AI 习题助手</string>
+ <string name="menu_open_pdf"> 打开 PDF...</string>
+ <string name="menu_add_book_admin"> 添加图书/链接 (管理员)</string>
+ <string name="hint_book_title">图书/课程/年鉴标题...</string>
+ <string name="hint_book_author">作者/出版社 (例如：Kouloum 教授)...</string>
+ <string name="hint_pdf_url">PDF 链接 / 资源 URL (https://...)</string>
+ <string name="hint_cover_url">封面图片链接 (可选)</string>
+ <string name="label_document_downloadable">用户可下载文档</string>
+ <string name="dialog_title_add_book">添加图书/链接 (管理员) </string>
+ <string name="toast_fill_title_and_pdf_url">请至少填写标题和 PDF 链接</string>
+ <string name="toast_book_added_success">图书/链接添加成功！ </string>
+ <string name="dialog_title_edit_document">编辑文档 (管理员) </string>
+ <string name="toast_title_cannot_be_empty">标题不能为空</string>
+ <string name="toast_document_updated_format">文档已更新！(可下载：%s)</string>
+ <string name="yes">是 </string>
+ <string name="no">否 </string>
+ <string name="library_notice_text"> 手册或链接将很快可用。不过，请使用“互助与问答”标签页寻求协助。</string>
+ <string name="btn_publish_book_admin"> 发布图书或粘贴链接 (管理员)</string>
+ <string name="hint_search_questions"> 搜索问题和教程...</string>
+ <string name="cd_ask_question">提问</string>
+ <string name="total_pages_format">总页数：%d</string>
+ <string name="toast_opening_pdf">正在打开 PDF 阅读器</string>
+ <string name="toast_cannot_open_document">无法打开此文档</string>
+ <string name="chooser_open_pdf_with">选择打开 PDF 的应用</string>
+ <string name="toast_no_external_pdf_app">未找到外部 PDF 应用</string>
+ <string name="toast_invalid_pdf_document">无效的 PDF 文档</string>
+ <string name="toast_fullscreen_enabled">全屏已启用（从边缘滑动以显示栏）</string>
+ <string name="menu_exit_fullscreen">退出全屏</string>
+ <string name="title_quiz_revision">复习测验 </string>
+ <string name="toast_select_answer">请选择一个答案</string>
+ <string name="toast_correct_answer">回答正确！ </string>
+ <string name="toast_wrong_answer_format">回答错误。%s</string>
+ <string name="quiz_finished_score_format">测验结束！您的得分：%d/%d</string>
+ <string name="quiz_question_format">问题 %d/%d\n\n%s</string>
+ <string name="quiz_score_zero">得分：0</string>
+ <string name="title_study_question_detail">主题详情 </string>
+ <string name="default_category">常规</string>
+ <string name="likes_count_format">%d 赞</string>
+ <string name="chooser_share_subject">分享主题</string>
+ <string name="dialog_title_report_question">举报问题</string>
+ <string name="dialog_message_report_question">您确定要向版主举报此问题吗？</string>
+ <string name="toast_question_reported_success">问题举报成功</string>
+ <string name="toast_like_added">点赞成功 </string>
+ <string name="toast_like_removed">已取消点赞</string>
+ <string name="cd_subject_image">主题图片</string>
+ <string name="cd_pdf_icon">PDF 图标</string>
+ <string name="label_press_to_open">按住以阅读/打开</string>
+ <string name="open">打开</string>
+ <string name="like">赞</string>
+ <string name="share">分享</string>
+ <string name="report">举报</string>
+ <string name="label_study_replies"> 帮助回复与解答：</string>
+ <string name="toast_reaction_saved">反应已保存！</string>
+ <string name="attached_media_format">附加媒体：%s</string>
+ <string name="toast_media_attached_success">媒体附加成功！</string>
+ <string name="toast_fill_reply_or_media">请输入回复或附加媒体</string>
+ <string name="toast_reply_published_success">回复发布成功！</string>
+ <string name="dialog_title_edit_reply">编辑回复</string>
+ <string name="toast_reply_updated_success">回复修改成功</string>
+ <string name="dialog_title_report_reply">举报回复</string>
+ <string name="dialog_message_report_reply">您确定要将此回复举报为不当内容或违规吗？</string>
+ <string name="toast_reply_reported_success">Reply reported and hidden</string>
+ <string name="time_just_now">刚刚</string>
+ <string name="menu_delete_subject">删除主题</string>
+ <string name="dialog_title_delete_publication">删除发布</string>
+ <string name="dialog_message_delete_publication">您确定要删除此发布吗？</string>
+ <string name="toast_publication_deleted">发布已删除</string>
+ <string name="cd_delete_media">删除媒体</string>
+ <string name="cd_attach_image_video">附加图片或视频</string>
+ <string name="hint_propose_help">提出帮助或解答...</string>
+ <string name="cd_book_cover">图书封面</string>
+ <string name="label_level">级别</string>
+ <string name="label_subject">学科</string>
+ <string name="label_online_reading_only"> 仅在线阅读</string>
+ <string name="btn_read_open_pdf">阅读 / 打开 PDF</string>
+ <string name="cd_favorite">收藏</string>
+ <string name="time_five_minutes_ago">5分钟前</string>
+ <string name="category_mathematics">数学</string>
+ <string name="hint_exercise_details">练习或问题详情...</string>
+ <string name="likes_zero">赞 (0)</string>
+ <string name="comment">评论</string>
+ <string name="label_video_tutorial">视频教程 / 演示</string>
+ <string name="title_study_resolution">互助与解答 </string>
+ <string name="remove_photo">移除照片</string>
+ <string name="welcome_ecosystem_sponsor">欢迎 %s！\n此空间专用于支持 Baobab TD 生态系统。</string>
+ <string name="active_badges_format">生效徽章（有效期30天）：%d </string>
+ <string name="rewarded_interstitials_format">奖励插页广告（有效期30天）：%d</string>
+ <string name="create_story">创建快拍</string>
+ <string name="sent_friend_requests_title">已发送的好友请求</string>
+ <string name="toast_no_sent_friend_requests">没有已发送的好友请求</string>
+ <string name="tab_all">全部</string>
+ <string name="tab_sale">出售</string>
+ <string name="tab_buy">购买</string>
+ <string name="tab_services">服务</string>
+ <string name="tab_real_estate">房地产</string>
+ <string name="tab_job">工作</string>
+ <string name="adapter_story_yours">你的快拍</string>
+ <string name="chooser_select_photos">选择照片</string>
+ <string name="dialog_option_choose_photo">选择照片</string>
+ <string name="dialog_option_multiple_photos">多张照片（最多10张）</string>
+
+ <!-- Profile and UI Layout Extractions -->
+ <string name="btn_add_to_story"> 添加到快拍</string>
+ <string name="tab_reels">Reels</string>
+ <string name="tab_photos">照片</string>
+ <string name="tab_events">活动</string>
+ <string name="section_at_a_glance">一眼概览 </string>
+ <string name="user_location_ndjamena">居住在恩贾梅纳</string>
+ <string name="user_profession_not_specified">职业：未指定</string>
+ <string name="hint_email_ellipsis">电子邮件...</string>
+ <string name="hint_phone_ellipsis">电话...</string>
+ <string name="section_featured">精选 </string>
+ <string name="title_memories">回忆</string>
+ <string name="title_friends">好友</string>
+ <string name="btn_see_all">查看全部</string>
+ <string name="btn_create_featured_content">创建精选内容</string>
+ <string name="title_all_publications">所有动态</string>
+ <string name="label_filters">筛选</string>
+ <string name="status_active">在线</string>
+ <string name="placeholder_bio">个人简介 / 座右铭</string>
+ <string name="placeholder_location">居住在...</string>
+ <string name="placeholder_profession">职业...</string>
+ <string name="placeholder_birthdate">出生日期...</string>
+ <string name="btn_publish">发布</string>
+ <string name="btn_create_my_profile">创建我的个人资料</string>
+ <string name="hint_date_format_dmy">日/月/年</string>
+ <string name="profile_badge_title">个人资料徽章</string>
+ <string name="placeholder_username">用户名</string>
+ <string name="placeholder_profile_name">资料名称</string>
+ <string name="label_birth_date">出生日期</string>
+ <string name="not_specified">未指定</string>
+ <string name="label_gender">性别</string>
+ <string name="label_profession">职业</string>
+ <string name="label_district">社区</string>
+ <string name="label_city">城市</string>
+ <string name="label_country">国家</string>
+ <string name="label_email">电子邮件</string>
+ <string name="label_phone">电话</string>
+ <string name="btn_add">添加</string>
+ <string name="btn_message">发消息</string>
+ <string name="btn_block">拉黑</string>
+ <string name="privacy_policy_title">隐私政策</string>
+ <string name="btn_i_understand">我明白了</string>
+ <string name="privacy_policy_content">BAOBABTD 隐私政策\n\n1. 数据收集：\n我们收集您在注册时提供的数据（电子邮箱、姓氏、名字、头像、可选位置）。\n\n2. 数据使用：\n您的信息用于管理您的账户、展示您的个人资料并允许您与好友沟通。\n\n3. 广告与合作伙伴（AdMob &amp; Meta）：\n本应用使用 Google AdMob 和 Facebook 登录 SDK。可能会使用匿名广告标识符来投放相关广告。\n\n4. 保护与安全：\n密码经过安全哈希处理（PBKDF2/SHA-256）。您的数据绝不会出售给第三方。\n\n5. 您的权利：\n您随时可以在设置中更改您的隐私设置或删除您的账户。</string>
+ <string name="btn_manage_posts"> 管理帖子</string>
+ <string name="btn_live"> 直播</string>
+ <string name="btn_post">动态</string>
+ <string name="user2_stats_summary_default">0 位好友 • 0 条动态</string>
+ <string name="btn_user2_friends"> 好友</string>
+ <string name="notification_new">新</string>
+ <string name="notification_today">今天</string>
+ <string name="menu_home">首页</string>
+ <string name="menu_messages">消息</string>
+ <string name="menu_calls">通话</string>
+ <string name="menu_my_friends">我的好友</string>
+ <string name="menu_friend_requests">好友请求</string>
+ <string name="menu_my_groups">我的群组</string>
+ <string name="menu_my_page">我的主页</string>
+ <string name="menu_marketplace_cart">商城 </string>
+ <string name="menu_institutions">机构与企业</string>
+ <string name="menu_digital_library">数字图书馆</string>
+ <string name="menu_ai_assistant">AI 助手 </string>
+ <string name="menu_settings">设置</string>
+ <string name="menu_ads">广告</string>
+ <string name="menu_account">账户</string>
+ <string name="menu_logout">退出登录</string>
+ <string name="btn_personal_dashboard">个人仪表盘</string>
+ <string name="label_profile_badge">个人资料徽章</string>
+ <string name="group_total_members_default">总成员数：0</string>
+ <string name="group_locked_banner_text"> 本群组已被管理员锁定。只有管理员可以发送消息。</string>
+ <string name="hello_world">你好，世界！</string>
+ <string name="placeholder_price">25,000 FCFA</string>
+ <string name="native_advanced_title"> 高级原生广告</string>
+ <string name="native_advanced_desc">Explorez notre format publicitaire natif interactif avancé</string>
+ <string name="btn_watch_native_ad">观看原生广告</string>
+ <string name="blocked_users">已拉黑用户</string>
+ <string name="biometric_login">生物识别登录</string>
+ <string name="biometric_login_desc">使用指纹或面部识别快速登录</string>
+
+ <!-- Newly extracted hardcoded dialog/UI strings -->
+ <string name="dialog_msg_logout_confirm">你真的要退出登录吗？</string>
+ <string name="dialog_title_report_publication">举报动态</string>
+ <string name="dialog_msg_report_publication">你想把这条动态举报给管理员吗？</string>
+ <string name="dialog_title_edit_publication">编辑动态</string>
+ <string name="dialog_msg_delete_publication">你真的要删除这条动态吗？</string>
+ <string name="dialog_title_delete_photo">删除照片</string>
+ <string name="dialog_msg_delete_photo">你真的要删除这张照片吗？</string>
+ <string name="dialog_title_react_to_post">回应动态</string>
+ <string name="group_chat_search_title">在群组中搜索 </string>
+ <string name="group_chat_results_format">结果 (%d)</string>
+ <string name="selection_count_format">已选择 %d 项</string>
+ <string name="personal_dashboard_title">个人仪表盘</string>
+ <string name="personal_dashboard_summary">活动摘要：\n\n</string>
+ <string name="dialog_title_report_publication_moderators">举报动态 </string>
+ <string name="dialog_msg_report_publication_moderators">你想把这条动态举报给版主吗？</string>
+ <string name="ai_translate_title">使用 Gemini AI 翻译</string>
+ <string name="ai_translation_title_format"> AI 翻译 (%s)</string>
+ <string name="ai_exercise_assistant_title">Gemini AI 练习助手</string>
+ <string name="ai_detailed_solution_title">详细解答 (AI)</string>
+ <string name="security_verification_title">需要账户验证</string>
+ <string name="security_verification_msg">为确保 BaobabTD 社区的安全并防止垃圾信息，需要验证您的账户。</string>
+ <string name="hint_search_post">搜索动态...</string>
+ <string name="story_add_music">添加音乐</string>
+ <string name="story_music_suggestions">发现推荐</string>
+ <string name="news">新闻</string>
+ <string name="results">结果</string>
+ <string name="events">活动</string>
+ <string name="already_friends">已是好友</string>
+ <string name="dialog_option_take_photo">拍照</string>
+ <string name="dialog_option_record_video">录制视频</string>
+ <string name="update">更新</string>
+ <string name="title_global_search">全局搜索 </string>
+ <string name="hint_global_search">搜索动态、好友、广告...</string>
+ <string name="title_saved_posts">已保存的动态</string>
+ <string name="toast_photo_captured">照片拍摄成功！</string>
+ <string name="toast_video_recorded">视频录制成功！</string>
+ <string name="toast_camera_start_error">相机启动错误</string>
+ <string name="toast_video_record_error">视频录制启动错误</string>
+ <string name="label_old_email">旧电子邮箱：</string>
+ <string name="toast_enter_new_email">请输入新的电子邮箱地址</string>
+ <string name="toast_email_must_be_different">新电子邮箱必须与旧电子邮箱不同！</string>
+ <string name="btn_register">注册</string>
+ <string name="institution_follow_format">你正在关注 %s</string>
+ <string name="institution_unfollow">已取消关注</string>
+ <string name="institution_no_phone">无可用电话号码</string>
+ <string name="institution_call_error">无法拨打电话</string>
+ <string name="institution_map_error">无法打开地图</string>
+ <string name="status_available_msg">状态：可用</string>
+ <string name="status_reserved_msg">状态：已预订</string>
+ <string name="status_sold_msg">状态：已售出</string>
+ <string name="msg_display_favorites">显示收藏 </string>
+ <string name="msg_all_items">所有项目</string>
+ <string name="btn_apply">应用</string>
+ <string name="rating_5"> (5/5 - 优秀)</string>
+ <string name="rating_4"> (4/5 - 很好)</string>
+ <string name="rating_3"> (3/5 - 好)</string>
+ <string name="rating_2"> (2/5 - 一般)</string>
+ <string name="rating_1"> (1/5 - 差)</string>
+ <string name="btn_liked">已赞 </string>
+ <string name="toast_reaction_updated">反应已更新！</string>
+ <string name="btn_call">拨打电话</string>
+ <string name="btn_navigation">导航 </string>
+ <string name="btn_follow">关注 </string>
+ <string name="btn_following">已关注 </string>
+ <string name="hint_image_link_optional">图片链接 (可选)</string>
+ <string name="hint_doc_link_optional">文档 / PDF 链接 (可选)</string>
+ <string name="hint_date_location">日期和地点 (例如：周六下午3点，A教室)</string>
+ <string name="restore">恢复</string>
+ <string name="title_trash_books">图书回收站</string>
+ <string name="dialog_title_delete_permanent">永久删除</string>
+ <string name="msg_confirm_delete_book_permanent">此操作不可逆。您确定要永久删除这本书吗？</string>
+ <string name="dialog_title_empty_trash">清空回收站</string>
+ <string name="msg_confirm_empty_trash">您确定要永久删除回收站中的所有图书吗？</string>
+ <string name="btn_empty">清空</string>
+ <string name="format_study_details">详情 (%d 条回复)</string>
+ <string name="format_deleted_by">由 %s 删除</string>
+ <string name="label_deleted_user">已删除用户</string>
+ <string name="label_deleted_comment">已删除评论</string>
+ <string name="action_hide_replies">隐藏回复</string>
+ <string name="format_show_replies">显示 %d 条回复</string>
+ <string name="format_more_comments">查看更多 %d 条评论</string>
+ <string name="format_marketplace_provider">服务商：%s</string>
+ <string name="format_marketplace_recruiter">招聘方：%s</string>
+ <string name="format_marketplace_owner">所有者：%s</string>
+ <string name="hint_search_country">搜索国家或区号 (+235)...</string>
+ <string name="msg_confirm_report_post">您要举报此动态吗？</string>
+ <string name="dialog_title_edit_comment">编辑评论</string>
+ <string name="dialog_title_report_comment">举报评论</string>
+ <string name="msg_confirm_report_comment">您要举报此评论吗？</string>
+ <string name="hint_report_reason_example">举报原因（例如：内容不当）</string>
+
+    <!-- Newly extracted hardcoded UI strings -->
+    <string name="login_connect_to_continue">登录以继续</string>
+    <string name="profile_birthdate_gender">出生日期与性别</string>
+    <string name="filter_all">全部</string>
+    <string name="exam_bepc">BEPC</string>
+    <string name="exam_bac">BAC</string>
+    <string name="exam_ena">ENA</string>
+    <string name="exam_iusta">IUSTA</string>
+    <string name="exam_contests">竞赛</string>
+    <string name="exam_universities">大学</string>
+    <string name="learning_path_title">🧭 学习路径（核心主题）</string>
+    <string name="my_activity_history">我的活动与历史</string>
+    <string name="profile_publications">动态</string>
+    <string name="profile_friends">好友</string>
+    <string name="profile_stories">快拍</string>
+    <string name="profile_photos">照片</string>
+    <string name="continue_reading">📖 继续</string>
+    <string name="generate_ai_quiz">🤖 使用AI生成测验</string>
+    <string name="btn_send">发送</string>
+    <string name="modify">修改</string>
+    <string name="do_exam">参加考试</string>
+    <string name="create_quiz">创建测验</string>
+    <string name="pdf_subject">PDF试题</string>
+    <string name="correction">参考答案</string>
+    <string name="comments">评论</string>
+    <string name="explore">探索</string>
+
+    <!-- Java classes extracted strings -->
+    <string name="exam_launch_mode_format">启动考试模式：%s</string>
+    <string name="exam_open_pdf_format">打开PDF试题：%s</string>
+    <string name="exam_open_correction_format">打开参考答案：%s</string>
+    <string name="exam_generate_ai_quiz_format">基于以下内容生成AI测验：%s</string>
+    <string name="path_dialog_title_format">路径：%s</string>
+    <string name="path_dialog_msg_format">%s\n\n当前进度：%d%%\n\n您想做什么？</string>
+    <string name="btn_resume_course">继续课程</string>
+    <string name="toast_opening_path">正在打开路径...</string>
+    <string name="btn_view_annales">查看历年真题</string>
+    <string name="toast_opening_annales">正在打开路径真题...</string>
+    <string name="pdf_offline_cache_toast">离线模式（来自缓存）</string>
+    <string name="quiz_ai_dialog_hint">请输入主题或课程标题（例如：数学高三）...</string>
+    <string name="quiz_btn_generate">生成</string>
+    <string name="quiz_toast_topic_required">请输入主题</string>
+    <string name="quiz_toast_generating">Gemini正在生成测验...</string>
+    <string name="quiz_dialog_title_generated">AI测验已生成</string>
+    <string name="quiz_toast_error_format">AI错误：%s</string>
+    <string name="title_edit_ad">编辑广告</string>
+    <string name="title_pdf_reader">PDF阅读器 📖</string>
+
+    <!-- ChatActivity extracted strings -->
+    <string name="share_contact_chooser">通过...分享联系人</string>
+    <string name="chat_disappearing_messages_title">消失的聊天</string>
+    <string name="chat_disappearing_toast_format">消失的聊天：%s</string>
+    <string name="chat_typing_indicator_switch">显示正在输入指示器</string>
+    <string name="chat_typing_indicator_title">正在输入指示器</string>
+    <string name="chat_typing_enabled_toast">已启用正在输入指示器</string>
+    <string name="chat_typing_disabled_toast">已禁用正在输入指示器</string>
+    <string name="chat_encryption_title">🔒 端到端加密</string>
+    <string name="chat_encryption_msg">在此聊天中交换的消息和呼叫均受到端到端加密保护。在此聊天之外的任何人（甚至 BaobabTD）都无法读取或监听它们。</string>
+    <string name="chat_block_user_title_format">拉黑 %s？</string>
+    <string name="chat_block_user_default">该用户</string>
+    <string name="chat_block_user_msg">您将不再收到他的消息或电话。</string>
+    <string name="chat_action_block">拉黑</string>
+    <string name="chat_user_blocked_toast">用户已拉黑</string>
+    <string name="chat_restrict_user_title">限制此用户</string>
+    <string name="chat_restrict_user_msg">限制会限制其活动的可见性，而不会直接拉黑。</string>
+    <string name="chat_action_restrict">限制</string>
+    <string name="chat_user_restricted_toast">用户已限制</string>
+    <string name="chat_report_conversation_title">举报对话</string>
+    <string name="chat_report_reason_hint">举报原因...</string>
+    <string name="chat_report_success_toast">举报已发送至管理员</string>
+    <string name="offline_message_saved_toast">离线模式：消息已保存在本地！</string>
+
+    <!-- GroupChatActivity extracted strings -->
+    <string name="group_chat_blocked_toast">此群聊对话已被阻止 🚫</string>
+    <string name="group_chat_locked_admin_toast">群组已被管理员锁定 🔒</string>
+    <string name="group_chat_recording_cancelled">录音已取消</string>
+    <string name="group_chat_voice_call_configuring">语音通话正在配置中</string>
+    <string name="group_chat_video_call_configuring">视频通话正在配置中</string>
+
+</resources>

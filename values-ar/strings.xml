@@ -1,0 +1,1539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <!-- ============================================================ -->
+ <!-- General Application -->
+ <!-- ============================================================ -->
+ <string name="app_name">BaobabTD</string>
+ <string name="app_title_login">Baobab TD</string>
+ <string name="cd_logo_baobab">شعار Baobab</string>
+ <string name="or_divider">أو</string>
+ <string name="delete">حذف</string>
+ <string name="cancel">إلغاء</string>
+ <string name="accept">قبول</string>
+ <string name="decline">رفض</string>
+ <string name="remove">إزالة</string>
+ <string name="add">إضافة</string>
+ <string name="send">إرسال</string>
+ <string name="publish">نشر</string>
+ <string name="publish_action">نشر</string>
+ <string name="btn_save">حفظ</string>
+ <string name="welcome_user">مرحباً %s</string>
+ <string name="action_search">بحث</string>
+ <string name="new_conversation">محادثة جديدة</string>
+ <string name="select_contact">حدد جهة اتصال</string>
+
+ <!-- ============================================================ -->
+ <!-- Class LoginActivity & layout activity_login.xml -->
+ <!-- ============================================================ -->
+ <string name="hint_email_telephone">البريد الإلكتروني</string>
+ <string name="hint_email_or_phone">البريد الإلكتروني أو الهاتف</string>
+ <string name="toast_phone_verification_required">التحقق من رقم الهاتف مطلوب</string>
+ <string name="hint_password">كلمة المرور</string>
+ <string name="show_password">إظهار كلمة المرور</string>
+ <string name="forgot_password">هل نسيت كلمة المرور؟</string>
+ <string name="login_button">تسجيل الدخول</string>
+ <string name="create_account_button">إنشاء حساب جديد</string>
+ <string name="login_with_google">تسجيل الدخول باستخدام Google</string>
+ <string name="login_with_facebook">تسجيل الدخول باستخدام Facebook</string>
+ <string name="label_select_language">اللغة / Language / Langue:</string>
+ <string name="toast_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة</string>
+ <string name="toast_email_required">البريد الإلكتروني مطلوب</string>
+ <string name="toast_no_account_email">لا يوجد حساب مرتبط بهذا البريد الإلكتروني</string>
+ <string name="toast_password_reset_success">تمت إعادة ضبط كلمة المرور بنجاح</string>
+ <string name="toast_password_reset_error">خطأ في إعادة ضبط كلمة المرور</string>
+ <string name="toast_google_email_error">تعذر استرداد بريد Google الإلكتروني</string>
+ <string name="toast_google_cancel">تم إلغاء تسجيل الدخول بـ Google (%d)</string>
+ <string name="toast_social_login_error">خطأ في تسجيل الدخول الاجتماعي</string>
+
+ <!-- Facebook Config -->
+ <string name="facebook_app_id">1364686782246432</string>
+ <string name="facebook_client_token">38d731bf0e763f7ff0223a8fa8c0282e</string>
+ <string name="fb_login_protocol_scheme">fb1364686782246432</string>
+
+ <!-- LoginActivity additions -->
+ <string name="btn_continue">متابعة</string>
+ <string name="validate_code">تحقق</string>
+ <string name="login_biometric_cancelled">تم إلغاء تسجيل الدخول بالبصمة</string>
+ <string name="login_reset_email_hint">أدخل بريدك الإلكتروني</string>
+ <string name="login_forgot_password_title">نسيت كلمة المرور؟</string>
+ <string name="login_forgot_password_msg">أدخل بريدك الإلكتروني لحسابك لإعادة تعيين كلمة المرور.</string>
+ <string name="login_toast_email_required">البريد الإلكتروني مطلوب</string>
+ <string name="login_toast_no_account_associated">لا توجد أداة مرتبطة بهذا البريد الإلكتروني</string>
+ <string name="login_new_password_hint">كلمة مرور جديدة</string>
+ <string name="login_reset_password_title">إعادة تعيين كلمة المرور</string>
+ <string name="login_account_prefix">الحساب: </string>
+ <string name="login_btn_reset">إعادة تعيين</string>
+ <string name="login_google_email_error">تعذر استرداد بريد جوجل الإلكتروني</string>
+ <string name="login_google_sha1_error">خطأ جوجل (%d): يجب إضافة بصمة SHA-1 للتطبيق في وحدة تحكم فايربيس.</string>
+ <string name="login_google_cancelled">تم إلغاء تسجيل الدخول بجوجل</string>
+ <string name="login_google_unavailable">تسجيل الدخول بجوجل غير متاح (الرمز: %d)</string>
+ <string name="login_google_user_default">مستخدم جوجل</string>
+ <string name="login_facebook_user_default">مستخدم فيسبوك</string>
+ <string name="login_facebook_profile_error">خطأ في معالجة ملف فيسبوك الشخصي</string>
+ <string name="login_facebook_auth_error_format">فشل مصادقة فايربيس فيسبوك: %s</string>
+ <string name="login_facebook_error_format">خطأ فيسبوك: %s</string>
+ <string name="login_social_error">حدث خطأ أثناء تسجيل الدخول الاجتماعي</string>
+ <string name="login_security_alert_format"> تنبيه أمني: تسجيل دخول مشبوه من جهاز جديد (%s)</string>
+ <string name="login_security_notification_format"> تم اكتشاف تسجيل دخول مشبوه من الجهاز %s</string>
+ <string name="login_email_not_verified"> بريدك الإلكتروني غير موثق. تم إرسال بريد توثيق.</string>
+ <string name="login_biometric_success_format">نجح تسجيل الدخول بالبصمة! أهلاً بك %s</string>
+ <string name="login_biometric_no_account">لا يوجد حساب مسجل لتسجيل الدخول بالبصمة. يرجى تسجيل الدخول بكلمة المرور.</string>
+ <string name="login_activity_context_required">سياق النشاط مطلوب للتحقق</string>
+ <string name="verify_whatsapp"> التحقق عبر واتساب</string>
+ <string name="verify_sms_otp"> التحقق عبر رمز التحقق بـ SMS (Firebase)</string>
+ <string name="login_verify_phone_title_format">التحقق من الرقم (%s)</string>
+ <string name="login_whatsapp_code_msg_format">رمز تحقق BaobabTD: %s</string>
+ <string name="login_whatsapp_open_error">تعذر فتح واتساب</string>
+ <string name="login_sms_sending_format">جاري إرسال رمز التحقق SMS إلى %s...</string>
+ <string name="login_sms_verified_success">تم التحقق من الرقم بنجاح عبر SMS! </string>
+ <string name="login_auto_verify_failed">فشل التحقق التلقائي</string>
+ <string name="login_sms_send_error_format">خطأ في إرسال SMS: %s</string>
+ <string name="login_sms_sent_success">تم إرسال رمز SMS بنجاح! </string>
+ <string name="login_enter_4_digit_code">أدخل الرمز المكون من 4 أرقام</string>
+ <string name="login_enter_whatsapp_code_title">أدخل رمز واتساب</string>
+ <string name="login_enter_whatsapp_code_msg">تم إرسال رمز عبر واتساب. أدخل الرمز أدناه:</string>
+ <string name="login_phone_verified_whatsapp_success">تم التحقق من رقم الهاتف بنجاح! </string>
+ <string name="login_code_incorrect">رمز غير صحيح. يرجى المحاولة مرة أخرى.</string>
+ <string name="login_enter_6_digit_code">أدخل الرمز المكون من 6 أرقام</string>
+ <string name="login_sms_otp_verification_title">التحقق من رمز SMS OTP (Firebase)</string>
+ <string name="login_sms_otp_verification_msg">أدخل الرمز المكون من 6 أرقام المستلم عبر SMS:</string>
+ <string name="login_code_invalid">رمز غير صالح</string>
+ <string name="login_phone_verified_auth_success">تم التحقق من رقم الهاتف والمصادقة بنجاح! </string>
+ <string name="login_code_incorrect_or_expired">رمز التحقق غير صحيح أو منتهي الصلاحية.</string>
+
+ <!-- ============================================================ -->
+ <!-- Class RegisterActivity & layout activity_register.xml -->
+ <!-- ============================================================ -->
+ <string name="hint_confirm_password">تأكيد كلمة المرور</string>
+ <string name="terms_privacy_agreement">بالتسجيل، فإنك توافق على\nسياسة الخصوصية الخاصة بنا </string>
+ <string name="already_have_account">لدي حساب بالفعل</string>
+ <string name="toast_password_too_short">يجب أن تتكون كلمة المرور من 4 أحرف على الأقل</string>
+ <string name="toast_passwords_dont_match">كلمات المرور غير متطابقة</string>
+
+ <!-- ============================================================ -->
+ <!-- Class CreateProfileActivity & layout activity_create_profile.xml -->
+ <!-- ============================================================ -->
+ <string name="create_profile_title">إنشاء ملفي الشخصي</string>
+ <string name="btn_create_profile">إنشاء الملف الشخصي</string>
+ <string name="hint_last_name">اللقب</string>
+ <string name="hint_first_name">الاسم الأول</string>
+ <string name="hint_dob_gender">تاريخ الميلاد والجنس</string>
+ <string name="dob_placeholder">يوم/شهر/سنة</string>
+ <string name="hint_profession">المهنة</string>
+ <string name="hint_bio">السيرة الذاتية</string>
+ <string name="hint_relationship_status">الحالة الاجتماعية</string>
+ <string name="hint_phone">رقم الهاتف</string>
+ <string name="hint_neighborhood">الحي</string>
+ <string name="hint_city">المدينة</string>
+ <string name="hint_country">البلد</string>
+ <string name="toast_crop_error">خطأ أثناء القص</string>
+ <string name="toast_profile_created">تم إنشاء الملف الشخصي بنجاح</string>
+ <string name="toast_profile_create_error">خطأ أثناء إنشاء الملف الشخصي</string>
+
+ <!-- ============================================================ -->
+ <!-- Class Mise_a_jour_Activity & layout activity_mise_a_jour.xml -->
+ <!-- ============================================================ -->
+ <string name="update_profile_title">تعديل ملفي الشخصي</string>
+ <string name="btn_edit_profile">تعديل الملف الشخصي</string>
+ <string name="toast_profile_updated">تم تحديث الملف الشخصي</string>
+ <string name="toast_profile_update_error">خطأ أثناء التحديث</string>
+
+ <!-- ============================================================ -->
+ <!-- Class AcceuilActivity & layout activity_acceuil.xml -->
+ <!-- ============================================================ -->
+ <string name="navigation_drawer_open">فتح قائمة التنقل</string>
+ <string name="navigation_drawer_close">إغلاق قائمة التنقل</string>
+ <string name="feed_placeholder">بماذا تفكر؟</string>
+ <string name="label_sensitive_image"> تعليم الصورة كحساسة (تغبيش مع التأكيد)</string>
+ <string name="toast_empty_post">اكتب نصاً أو اختر صورة/فيديو</string>
+ <string name="toast_post_shared">تمت مشاركة المنشور!</string>
+ <string name="toast_story_published">تم نشر القصة!</string>
+ <string name="toast_story_prep_error">خطأ في تحضير القصة</string>
+ <string name="toast_publish_error">خطأ أثناء النشر</string>
+ <string name="toast_post_saved_offline">لا يوجد اتصال. تم حفظ منشورك وسيتم إرساله تلقائياً فور الاتصال! </string>
+ <string name="toast_offline_posts_synced">تمت مزامنة المنشورات المحفوظة بنجاح! </string>
+ <string name="toast_logout_success">تم تسجيل الخروج بنجاح</string>
+
+ <!-- ============================================================ -->
+ <!-- Class ProfileActivity & layout activity_profile.xml -->
+ <!-- ============================================================ -->
+ <string name="mon_profile">ملفي الشخصي</string>
+ <string name="deconnexion">تسجيل الخروج</string>
+ <string name="bref_details">تفاصيل مختصرة</string>
+ <string name="btn_posts_count">منشور(ات)</string>
+ <string name="btn_friends_count">صديق/أصدقاء</string>
+ <string name="btn_blocked_count">محظور(ون)</string>
+ <string name="hint_full_name">الاسم الكامل</string>
+ <string name="hint_dob_and_gender">تاريخ الميلاد والجنس</string>
+ <string name="hint_gender_placeholder">الجنس</string>
+ <string name="hint_bio_or_quote">السيرة الذاتية أو الاقتباس</string>
+
+ <!-- ============================================================ -->
+ <!-- Class ChatActivity & layout activity_chat.xml -->
+ <!-- ============================================================ -->
+ <string name="chat_title">المحادثة</string>
+ <string name="status_online">متصل الآن</string>
+ <string name="status_typing">يكتب الآن...</string>
+ <string name="cancel_reply">إلغاء الرد</string>
+ <string name="attach_photo">إرفاق صورة</string>
+ <string name="attach_video">إرفاق فيديو</string>
+ <string name="record_audio">تسجيل رسالة صوتية</string>
+ <string name="hint_write_message">الرسالة</string>
+ <string name="char_counter">0/500</string>
+ <string name="toast_recording_audio">تسجيل صوتي... اضغط مجدداً للإرسال </string>
+ <string name="toast_mic_start_error">خطأ تشغيل الميكروفون</string>
+ <string name="toast_audio_sent">تم إرسال الرسالة الصوتية</string>
+ <string name="toast_audio_record_error">خطأ التسجيل الصوتي</string>
+ <string name="toast_audio_playing">تشغيل الصوت </string>
+ <string name="toast_audio_play_error">تعذر تشغيل الصوت</string>
+ <string name="toast_enter_message">أدخل رسالة</string>
+ <string name="toast_image_prep_error">خطأ تحضير الصورة</string>
+ <string name="toast_image_send_error">خطأ إرسال الصورة</string>
+ <string name="toast_max_photos">تم إرسال أول 10 صور فقط</string>
+ <string name="toast_photos_sent">تم إرسال الصور بنجاح</string>
+ <string name="toast_photos_send_error">خطأ في إرسال الصور</string>
+ <string name="toast_video_save_error">خطأ حفظ الفيديو</string>
+ <string name="toast_mic_permission_denied">تم رفض إذن الميكروفون</string>
+
+ <!-- ============================================================ -->
+ <!-- Class CommenterActivity & layout activity_commenter.xml -->
+ <!-- ============================================================ -->
+ <string name="title_comments">التعليقات</string>
+ <string name="header_comments">التعليقات</string>
+ <string name="toast_post_not_found">المنشور غير موجود</string>
+ <string name="toast_enter_comment">اكتب تعليقاً</string>
+ <string name="toast_comment_added">تمت إضافة التعليق</string>
+ <string name="toast_comment_add_error">خطأ إضافة التعليق</string>
+ <string name="toast_post_reported">تم الإبلاغ عن المنشور للمشرفين</string>
+ <string name="toast_report_error">خطأ أثناء الإبلاغ</string>
+
+ <!-- ============================================================ -->
+ <!-- Class ParametreActivity & layout activity_parametre.xml -->
+ <!-- ============================================================ -->
+ <string name="title_settings">الإعدادات</string>
+ <string name="general_preferences">التفضيلات العامة</string>
+ <string name="language_setting_title">لغة العرض </string>
+ <string name="language_setting_desc">اختر لغة التطبيق (Français, English, العربية)</string>
+ <string name="online_presence">التواجد متصل </string>
+ <string name="online_presence_desc">إظهار الأيقونة الخضراء عندما تكون نشطًا</string>
+ <string name="notifications_title">الإشعارات </string>
+ <string name="notifications_desc">تلقي التنبيهات للرسائل الجديدة</string>
+ <string name="dark_mode">الوضع الداكن / الليلي </string>
+ <string name="dark_mode_desc">التبديل إلى المظهر الداكن</string>
+ <string name="enable_ads">تفعيل الإعلانات </string>
+ <string name="enable_ads_desc">عرض الإعلانات البسيطة والمدمجة</string>
+ <string name="security_account">الأمان والحساب</string>
+ <string name="change_email">تغيير عنوان البريد الإلكتروني</string>
+ <string name="change_phone">تغيير رقم الهاتف</string>
+ <string name="verify_email">التحقق من البريد الإلكتروني</string>
+ <string name="verify_phone">التحقق من رقم الهاتف</string>
+ <string name="change_password">تغيير كلمة المرور</string>
+ <string name="privacy_policy">سياسة الخصوصية </string>
+ <string name="app_update_available">التحديث متوفر </string>
+ <string name="privacy_settings">إعدادات الخصوصية (إخفاء معلوماتي)</string>
+ <string name="private_profile_mode">وضع الملف الشخصي الخاص </string>
+ <string name="private_profile_desc">إخفاء البيانات الشخصية (البريد، الميلاد، الموقع، الهاتف) بـ ********</string>
+ <string name="hide_email">إخفاء عنوان البريد الإلكتروني </string>
+ <string name="hide_dob">إخفاء تاريخ الميلاد </string>
+ <string name="hide_location">إخفاء الحي والمدينة والبلد </string>
+ <string name="admin_panel_setting">لوحة الإدارة </string>
+ <string name="delete_account">حذف حسابي</string>
+ <string name="toast_privacy_saved">تم حفظ إعدادات الخصوصية</string>
+ <string name="toast_account_deleted">تم حذف الحساب بنجاح</string>
+ <string name="toast_account_delete_error">تعذر حذف الحساب</string>
+ <string name="toast_email_updated">تم تحديث البريد الإلكتروني</string>
+ <string name="toast_email_in_use">هذا البريد مستخدم بالفعل</string>
+ <string name="toast_fields_incomplete">حقول غير مكتملة</string>
+ <string name="toast_current_password_incorrect">كلمة المرور الحالية غير صحيحة</string>
+ <string name="toast_password_changed">تم تغيير كلمة المرور</string>
+
+ <!-- ============================================================ -->
+ <!-- Class AdminActivity & layout activity_admin.xml -->
+ <!-- ============================================================ -->
+ <string name="admin_panel_title">لوحة الإدارة</string>
+ <string name="tab_reports">البلاغات</string>
+ <string name="tab_users">المستخدمون</string>
+ <string name="switch_show_admin_controls">عرض \'تنزيل الرتبة\' و\'تقييد المشاركة\'</string>
+ <string name="admin_announcement_hint">أدخل المعلومة العامة أو التحديث...</string>
+ <string name="admin_publierUpdate">نشر إعلان </string>
+ <string name="publish_video_action">نشر فيديو </string>
+ <string name="toast_access_denied">تم رفض الوصول - مخصص للمسؤولين فقط </string>
+
+ <!-- ============================================================ -->
+ <!-- Class AmiActivity & layout activity_ami.xml -->
+ <!-- ============================================================ -->
+ <string name="title_my_friends">أصدقائي</string>
+ <string name="btn_find_new_friends"> البحث عن أصدقاء جدد</string>
+ <string name="friends_received_requests">طلبات الصداقة الواردة</string>
+ <string name="header_friend_suggestions">مقترحات معارف جديدة</string>
+ <string name="my_friends_list">قائمة أصدقائي</string>
+ <string name="search_friends">البحث في أصدقائي...</string>
+
+ <!-- ============================================================ -->
+ <!-- Class Groupes (GroupListActivity, CreateGroupActivity, GroupChatActivity, GroupSettingsActivity) -->
+ <!-- ============================================================ -->
+ <string name="title_my_groups">جموعاتي </string>
+ <string name="info_group_min_friends">يجب أن يكون لديك صديقان على الأقل لإنشاء مجموعة.</string>
+ <string name="empty_groups">لا توجد مجموعات حتى الآن</string>
+ <string name="title_create_group">إنشاء مجموعة جديدة</string>
+ <string name="hint_group_name_input">اسم المجموعة...</string>
+ <string name="label_select_group_members">حدد الأعضاء من أصدقائك:</string>
+ <string name="btn_create_group_action">إنشاء المجموعة </string>
+ <string name="title_group_management">إدارة المجموعة </string>
+ <string name="header_group_info">معلومات المجموعة</string>
+ <string name="msg_group_locked"> هذه المجموعة مقفلة بواسطة المسؤول. يمكن للمسؤولين فقط إرسال الرسائل.</string>
+ <string name="group_chat_default_name">اسم المجموعة</string>
+ <string name="group_members_placeholder">الأعضاء...</string>
+ <string name="group_settings_desc">إعدادات المجموعة</string>
+ <string name="hint_group_message">اكتب رسالة جماعية...</string>
+ <string name="lock_group">قفل المجموعة </string>
+ <string name="lock_group_desc">يمكن للمسؤولين فقط إرسال الرسائل</string>
+ <string name="voice_messages_title">الرسائل الصوتية </string>
+ <string name="voice_messages_desc">السماح للأعضاء بإرسال تسجيلات صوتية</string>
+ <string name="group_members_title">أعضاء المجموعة</string>
+ <string name="add_friends_to_group">إضافة أصدقاء للمجموعة </string>
+ <string name="clear_group_chat">مسح سجل المجموعة </string>
+ <string name="toast_min_friends_group">يجب أن يكون لديك صديقان على الأقل لإنشاء مجموعة.</string>
+ <string name="toast_select_friend_group">يرجى تحديد صديق واحد على الأقل</string>
+ <string name="toast_group_created">تم إنشاء المجموعة بنجاح! </string>
+ <string name="toast_group_create_error">خطأ إنشاء المجموعة</string>
+ <string name="toast_voice_disabled">تم تعطيل الرسائل الصوتية بواسطة المسؤول </string>
+ <string name="error_group_name_required">اسم المجموعة مطلوب</string>
+
+ <!-- ============================================================ -->
+ <!-- Class CallActivity & layout activity_call.xml -->
+ <!-- ============================================================ -->
+ <string name="label_video_active">البث المباشر للفيديو (الكاميرا)</string>
+ <string name="label_me">أنا</string>
+ <string name="label_contact_name">اسم المتصل</string>
+ <string name="label_ringing">جاري الاتصال...</string>
+ <string name="cd_mute">كتم</string>
+ <string name="cd_hangup">إنهاء المكالمة</string>
+ <string name="cd_camera">الكاميرا</string>
+ <string name="toast_call_ended">انتهت المكالمة</string>
+ <string name="toast_call_permissions_required">إذونات الصوت/الكاميرا مطلوبة للمكالمة</string>
+
+ <!-- ============================================================ -->
+ <!-- Class PubliciteActivity & layout activity_publicite.xml -->
+ <!-- ============================================================ -->
+ <string name="title_ads_partners">الإعلانات والشركاء </string>
+ <string name="sponsored_space">المساحة الرعائية</string>
+ <string name="sponsored_ad">إعلان برعاية</string>
+ <string name="ad_fullscreen_msg">يمكنك مشاهدة إعلان بملء الشاشة إذا كنت ترغب في ذلك.</string>
+ <string name="watch_ad">مشاهدة الإعلان</string>
+ <string name="rewarded_video">فيديو مكافأة</string>
+ <string name="rewarded_video_desc">شاهد الفيديو بالكامل للحصول على شارة ملفك الشخصي.</string>
+ <string name="watch_rewarded_video">مشاهدة فيديو المكافأة (+1 شارة)</string>
+ <string name="rewards_obtained">المكافآت المحصلة: 0 </string>
+ <string name="sponsor_info">مرحبًا بكم في مساحة الإعلانات والشركاء.\nتساعدنا الإعلانات في إبقاء التطبيق مجانيًا.</string>
+
+ <!-- ============================================================ -->
+ <!-- Class NotificationActivity & layout activity_notification.xml -->
+ <!-- ============================================================ -->
+ <string name="title_notifications">الإشعارات </string>
+ <string name="cd_no_notifications">لا توجد إشعارات</string>
+ <string name="no_notifications">لا توجد إشعارات حالياً</string>
+ <string name="toast_notifications_read">تمت علامة جميع الإشعارات كمقروءة</string>
+
+ <!-- ============================================================ -->
+ <!-- Adapters & Item Layouts -->
+ <!-- ============================================================ -->
+ <string name="btn_like_action"> أعجبني</string>
+ <string name="btn_share_action"> مشاركة</string>
+ <string name="btn_report_action"> إبلاغ</string>
+ <string name="label_author">الكاتب</string>
+ <string name="label_just_now">الآن</string>
+ <string name="label_reply_to_user">رداً على المستخدم...</string>
+ <string name="friend_name_placeholder">اسم الصديق</string>
+ <string name="placeholder_user_name">اسم المستخدم</string>
+ <string name="header_user_posts">المنشورات</string>
+ <string name="hint_write_post_on_profile">اكتب منشوراً في هذا الملف الشخصي...</string>
+ <string name="messages_title">الرسائل</string>
+ <string name="no_messages">لا توجد رسائل حتى الآن</string>
+ <string name="start_chat">بدء محادثة</string>
+ <string name="audio_play_desc">تشغيل الصوت</string>
+ <string name="waveform_desc">موجة الصوت</string>
+ <string name="audio_duration_default">0:00</string>
+
+ <!-- Form Errors / setError -->
+ <string name="error_name_required">الاسم مطلوب</string>
+ <string name="error_firstname_required">الاسم الأول مطلوب</string>
+ <string name="error_email_required">البريد الإلكتروني مطلوب</string>
+ <string name="error_password_required">كلمة المرور مطلوبة</string>
+ <string name="error_passwords_dont_match">كلمات المرور غير متطابقة</string>
+ <string name="error_email_exists">هذا البريد الإلكتروني مستخدم بالفعل</string>
+ <string name="messages">الرسائل</string>
+ <string name="publier_une_annonce">نشر إعلان</string>
+ <string name="publier_sur_ce_profil">نشر في هذا الملف الشخصي...</string>
+
+ <!-- Dynamic Toasts & Dialogs -->
+ <string name="toast_video_selected">تم تحديد الفيديو من هاتفك </string>
+ <string name="toast_report_ignored">تم تجاهل البلاغ</string>
+ <string name="toast_cannot_delete_primary_admin">تعذر حذف المسؤول الأول الفائق (المؤسس) </string>
+ <string name="toast_only_primary_can_delete_super_admin">يمكن للمسؤول الأول الفائق فقط حذف مسؤول فائق آخر </string>
+ <string name="toast_cannot_suspend_primary_admin">تعذر تعليق المسؤول الأول الفائق (المؤسس) </string>
+ <string name="toast_user_reactivated">تم إعادة تفعيل الحساب</string>
+ <string name="toast_user_suspended">تم تعليق المستخدم</string>
+ <string name="toast_cannot_restrict_primary_admin">تعذر تقييد المسؤول الأول الفائق (المؤسس) </string>
+ <string name="toast_cannot_demote_primary_admin">تعذر تنزيل رتبة المسؤول الأول الفائق (المؤسس) </string>
+ <string name="toast_cannot_revoke_primary_certification">لا يمكن إلغاء اعتماد المؤسس </string>
+ <string name="toast_only_primary_can_demote_super_admin">يمكن للمسؤول الأول الفائق فقط تعديل دور مسؤول فائق آخر </string>
+ <string name="toast_no_other_users_available">لا يوجد مستخدمون آخرون متوفرون</string>
+ <string name="toast_announcement_updated">تم تحديث الإعلان بنجاح! </string>
+ <string name="toast_announcement_deleted">تم حذف الإعلان بنجاح! </string>
+ <string name="toast_announcement_published">تم نشر الإعلان بنجاح! </string>
+ <string name="toast_update_announcement_published">تم نشر إعلان التحديث بنجاح! </string>
+ <string name="toast_video_published">تم نشر الفيديو بنجاح! </string>
+ <string name="toast_select_video_or_url">يرجى اختيار فيديو أو إدخال رابط</string>
+ <string name="toast_request_accepted">تم قبول الطلب!</string>
+ <string name="toast_request_declined">تم رفض الطلب</string>
+ <string name="btn_saved_posts"> المنشورات المحفوظة</string>
+ <string name="toast_friend_removed">تمت إزالة الصديق</string>
+ <string name="toast_invitation_sent">تم إرسال الدعوة!</string>
+ <string name="toast_request_canceled">تم إلغاء الطلب</string>
+ <string name="toast_mic_disabled">تم تعطيل الميكروفون</string>
+ <string name="toast_mic_enabled">تم تفعيل الميكروفون</string>
+ <string name="toast_camera_enabled">تم تفعيل الكاميرا</string>
+ <string name="toast_camera_disabled">تم تعطيل الكاميرا</string>
+ <string name="toast_message_deleted">تم حذف الرسالة</string>
+ <string name="toast_message_edited">تم تعديل الرسالة</string>
+ <string name="toast_conversation_deleted">تم حذف المحادثة</string>
+ <string name="toast_group_history_cleared">تم مسح سجل المجموعة</string>
+ <string name="toast_group_name_updated">تم تحديث اسم المجموعة</string>
+ <string name="dialog_title_delete_account">حذف الحساب </string>
+ <string name="dialog_title_suspend_user">تعليق المستخدم </string>
+ <string name="dialog_title_nominate_super_admin"> تعيين / إدارة المسؤولين الفائقين</string>
+ <string name="dialog_title_edit_announcement">تعديل الإعلان </string>
+ <string name="dialog_title_delete_announcement">حذف الإعلان </string>
+ <string name="dialog_title_publish_video">نشر فيلم / مسلسل / فيديو </string>
+ <string name="dialog_title_remove_friend">إزالة صديق</string>
+ <string name="dialog_title_attach_file">إرفاق ملف </string>
+ <string name="dialog_title_message_options">خيارات الرسالة</string>
+ <string name="dialog_title_edit_message">تعديل الرسالة</string>
+ <string name="dialog_title_delete_conversation">حذف المحادثة </string>
+ <string name="dialog_title_clear_history">مسح السجل </string>
+ <string name="dialog_msg_delete_conversation">هل أنت تأكد من إرادتك لحذف هذه المحادثة؟ سيتم إزالة جميع الرسائل.</string>
+ <string name="dialog_msg_clear_group_history">هل أنت تأكد من مسح جميع رسائل هذه المجموعة؟</string>
+ <string name="dialog_msg_delete_announcement">هل أنت تأكد من مسح وحذف الإعلان المنشور حالياً؟</string>
+ <string name="_0_r_ponses_d_aide"> 0 réponses d\'aide</string>
+
+ <string-array name="gender_array">
+ <item>ذكر</item>
+ <item>أنثى</item>
+ <item>آخر</item>
+ </string-array>
+
+ <!-- ============================================================ -->
+ <!-- Phase 1: Institutions Domain -->
+ <!-- ============================================================ -->
+ <string name="title_canal_institutions">القناة الرسمية للمؤسسات</string>
+ <string name="hint_search_institution">البحث عن مؤسسة...</string>
+ <string name="btn_create_page">إنشاء صفحة</string>
+ <string name="title_institution">مؤسسة</string>
+ <string name="label_institution_name">اسم المؤسسة</string>
+ <string name="label_institution_type_city">النوع • المدينة</string>
+ <string name="label_institution_description_placeholder">وصف تفصيلي...</string>
+ <string name="label_institution_contact_placeholder">هاتف:... | بريد إلكتروني:...</string>
+ <string name="btn_modify">تعديل</string>
+ <string name="title_create_institution">إنشاء صفحة مؤسسة</string>
+ <string name="title_edit_institution">تعديل المؤسسة</string>
+ <string name="btn_choose_logo">اختر الشعار</string>
+ <string name="hint_institution_name_ex">اسم المؤسسة (مثال: مدرسة فيليكس إبويه)</string>
+ <string name="hint_institution_city_ex">المدينة (مثال: نجامينا)</string>
+ <string name="hint_institution_address">العنوان الكامل</string>
+ <string name="hint_institution_phone">هاتف الاتصال</string>
+ <string name="hint_institution_email">البريد الإلكتروني الرسمي</string>
+ <string name="hint_institution_description">وصف / نبذة عن المؤسسة...</string>
+ <string name="btn_publish_institution">نشر الصفحة الرسمية</string>
+ <string name="title_publish_content">نشر محتوى</string>
+ <string name="hint_content_title_ex">العنوان (مثال: نتائج المسابقة / مؤتمر)</string>
+ <string name="hint_content_details">التفاصيل / المحتوى...</string>
+ <string name="hint_content_extra">التاريخ، المكان أو رابط URL (اختياري)</string>
+ <string-array name="institution_types">
+ <item>مدرسة</item>
+ <item>مدرسة إعدادية</item>
+ <item>مدرسة ثانوية</item>
+ <item>جامعة</item>
+ <item>معهد عالي</item>
+ <item>مركز تدريب</item>
+ </string-array>
+
+ <!-- ============================================================ -->
+ <!-- Phase 2: Marketplace Domain -->
+ <!-- ============================================================ -->
+ <string name="title_marketplace">سوق تشاد </string>
+ <string name="hint_search_marketplace">البحث عن سلع، خدمة، وظيفة...</string>
+ <string name="title_marketplace_detail">تفاصيل الإعلان </string>
+ <string name="label_achat">شراء</string>
+ <string name="label_seller"> البائع: %s</string>
+ <string name="label_views"> %d مشاهدة</string>
+ <string name="title_publish_marketplace">نشر إعلان </string>
+ <string name="hint_photo_add">إضافة صورة للإعلان</string>
+ <string name="label_listing_title">عنوان الإعلان *</string>
+ <string name="hint_listing_title">مثال: هاتف سامسونج جالاكسي A12</string>
+ <string name="label_category">الفئة *</string>
+ <string name="label_price_fcfa">السعر (فرنك CFA) *</string>
+ <string name="hint_price_fcfa">مثال: 45000 (أدخل 0 إذا كان مجانياً أو وظيفة)</string>
+ <string name="label_city_chad">المدينة في تشاد *</string>
+ <string name="label_seller_phone_whatsapp">هاتف الاتصال / واتساب *</string>
+ <string name="hint_seller_phone">مثال: +235 66 00 11 22</string>
+ <string name="label_item_description">وصف تفصيلي</string>
+ <string name="hint_item_description">صف حالة ومميزات السلعة أو الخدمة...</string>
+ <string name="btn_ai_description_help">مساعدة الكتابة بالذكاء الاصطناعي </string>
+ <string name="btn_publish_listing">نشر الإعلان</string>
+
+ <!-- ============================================================ -->
+ <!-- Phase 3 & 4: Community, Groups, Messaging & Calls -->
+ <!-- ============================================================ -->
+ <string name="title_mes_amis">أصدقائي</string>
+ <string name="btn_trouver_amis">العثور على أصدقاء جدد</string>
+ <string name="hint_search_friends">البحث في أصدقائي...</string>
+ <string name="header_received_requests">طلبات الصداقة المستلمة</string>
+ <string name="header_sent_requests">عرض طلبات الصداقة المرسلة</string>
+ <string name="header_suggestions">اقتراحات لمعارف جديدة</string>
+ <string name="header_friends_list">قائمة أصدقائي</string>
+ <string name="title_trouver_amis">البحث عن أصدقاء</string>
+ <string name="btn_sync_contacts">مزامنة جهات اتصال الهاتف</string>
+ <string name="hint_search_users_to_befriend">البحث بالاسم أو البريد الإلكتروني...</string>
+ <string name="hint_group_name">اسم المجموعة.</string>
+ <string name="title_mes_groupes">مجموعاتي </string>
+ <string name="info_min_friends_group">ℹ يجب أن تمتلك صديقين على الأقل في قائمتك لتتمكن من إنشاء مجموعة.</string>
+ <string name="msg_no_groups">لا توجد مجموعات حتى الآن</string>
+ <string name="cd_create_group">إنشاء مجموعة</string>
+ <string name="title_appels">المكالمات</string>
+ <string name="cd_call_link">رابط المكالمة</string>
+ <string name="btn_create_call_link">إنشاء رابط مكالمة</string>
+ <string name="header_recent_calls">الأخيرة</string>
+ <string name="cd_new_call">مكالمة جديدة</string>
+ <string name="title_messages">الرسائل</string>
+ <string name="msg_no_messages">لا توجد رسائل حتى الآن</string>
+ <string name="btn_start_discussion">بدء محادثة</string>
+ <string name="title_discussion">محادثة</string>
+ <string name="cd_audio_call">مكالمة صوتية</string>
+ <string name="cd_video_call">مكالمة فيديو</string>
+ <string name="banner_pinned_message">رسالة مثبتة </string>
+ <string name="cd_cancel_reply">إلغاء الرد</string>
+ <string name="cd_attach_image">إرفاق صورة</string>
+ <string name="cd_voice_message">رسالة صوتية</string>
+ <string name="hint_message_input">Aa</string>
+ <string name="title_group_chat">اسم المجموعة</string>
+ <string name="subtitle_group_members">الأعضاء...</string>
+ <string name="cd_audio_call_group">مكالمة صوتية جماعية</string>
+ <string name="cd_video_call_group">مكالمة فيديو جماعية</string>
+ <string name="cd_group_settings">إعدادات المجموعة</string>
+ <string name="cd_unpin">إلغاء التثبيت</string>
+ <string name="hint_group_message_chat">رسالة</string>
+ <string name="title_group_gestion">إدارة المجموعة </string>
+ <string name="label_total_members">إجمالي الأعضاء: %d</string>
+ <string name="header_group_rules">قواعد المجموعة</string>
+ <string name="msg_no_rules">لم يتم تحديد أي قواعد.</string>
+ <string name="hint_define_rules">تحديد قواعد المجموعة...</string>
+ <string name="btn_update_rules">تحديث القواعد</string>
+ <string name="label_lock_group">قفل المجموعة</string>
+ <string name="desc_lock_group">سيتمكن المشرفون فقط من إرسال الرسائل</string>
+ <string name="label_block_conversations">حظر المحادثات </string>
+ <string name="desc_block_conversations">حظر التبادلات في المجموعة تماماً</string>
+ <string name="label_voice_messages">الرسائل الصوتية</string>
+ <string name="desc_voice_messages">السماح للأعضاء بإرسال رسائل صوتية</string>
+ <string name="header_group_members">أعضاء المجموعة</string>
+ <string name="btn_add_friends_group">إضافة أصدقاء للمجموعة </string>
+ <string name="btn_clear_group_history">مسح سجل المجموعة </string>
+ <string name="btn_leave">مغادرة</string>
+ <string name="btn_report">إبلاغ</string>
+
+ <!-- ============================================================ -->
+ <!-- Phase 5 & 6: Gemini AI & Feed Extras -->
+ <!-- ============================================================ -->
+ <string name="title_gemini_assistant">مساعد ذكاء اصطناعي Gemini </string>
+ <string name="info_gemini_card_title"> ماذا تريد أن تكتب أو تحلل؟</string>
+ <string name="info_gemini_card_desc">اطلب من ذكاء Gemini الاصطناعي كتابة إعلان بيع، منشور، ترجمة نص أو تلخيص معلومات.</string>
+ <string name="btn_quick_sale"> إعلان بيع</string>
+ <string name="btn_quick_post"> منشور جذاب</string>
+ <string name="btn_quick_service"> عرض خدمة</string>
+ <string name="hint_ai_prompt">مثال: اكتب إعلان بيع لهاتف آيفون 13 في نجامينا، السعر 350,000 فرنك...</string>
+ <string name="btn_generate_ai">إنشاء باستخدام Gemini AI </string>
+ <string name="title_ai_result"> النتيجة المُنشأة:</string>
+ <string name="btn_copy_text">نسخ النص </string>
+ <string name="label_active_announcement"> الإعلان المنشور حالياً:</string>
+ <string name="title_commentaires">التعليقات</string>
+ <string name="btn_like"> إعجاب</string>
+ <string name="btn_share">مشاركة</string>
+ <string name="btn_report_post"> إبلاغ</string>
+ <string name="empty_certification_requests">لا توجد طلبات شهادات معلقة</string>
+ <string name="quiz_score_format">النتيجة: %d</string>
+ <string name="quiz_loading">جاري تحميل الأسئلة...</string>
+ <string name="quiz_option_a">الخيار أ</string>
+ <string name="quiz_option_b">الخيار ب</string>
+ <string name="quiz_option_c">الخيار ج</string>
+ <string name="quiz_option_d">الخيار د</string>
+ <string name="btn_validate_answer">التحقق من الإجابة</string>
+ <string name="splash_app_title">Baobab TD </string>
+ <string name="title_pdf_viewer">قارئ PDF </string>
+ <string name="page_info_placeholder">صفحة 1 / 1</string>
+ <string name="default_user">مستخدم</string>
+ <string name="friend_default_name">صدیق</string>
+ <string name="fcm_default_notification_body">تم استلام رسالة جديدة</string>
+
+ <!-- CallHistoryActivity -->
+ <string name="call_log_deleted_toast">تم حذف المكالمة من السجل</string>
+ <string name="call_link_clip_label">رابط المكالمة</string>
+ <string name="call_link_copied_toast">تم نسخ رابط المكالمة إلى الحافظة! </string>
+ <string name="call_history_cleared_toast">تم مسح السجل</string>
+ <string name="call_option_audio">مكالمة صوتية </string>
+ <string name="call_option_video">مكالمة فيديو </string>
+ <string name="correspondant_default">المراسل</string>
+ <string name="recently">مؤخراً</string>
+
+ <!-- CommenterActivity -->
+ <string name="comment_image_attached_toast">تم إرفاق الصورة بالتعليق </string>
+ <string name="comment_reported_success_toast">تم الإبلاغ عن التعليق</string>
+ <string name="reaction_remove"> إزالة تفاعلي</string>
+ <string name="default_someone">شخص ما</string>
+ <string name="comment_mention_notification_format"> قام %s بالإشارة إليك في تعليق: \"%s\"</string>
+ <string name="offline_comment_saved_toast"> وضع عدم الاتصال: تم حفظ التعليق محلياً!</string>
+ <string name="share_post_text_format">منشور بواسطة %s على BaobabTD:\n%s</string>
+ <string name="report_reason_hint_commenter">سبب الإبلاغ (سبام، محتوى غير لائق...)</string>
+
+ <!-- Certification Requests & Management -->
+ <string name="cert_dialog_title_badge">طلب توثيق (الشارة الزرقاء)</string>
+ <string name="cert_hint_full_name">الاسم الكامل</string>
+ <string name="cert_hint_doc_number">رقم وثيقة الهوية</string>
+ <string name="cert_btn_recto">إرفاق وجه البطاقة</string>
+ <string name="cert_btn_verso">إرفاق ظهر البطاقة</string>
+ <string name="cert_files_none">لا يوجد ملف مرفق</string>
+ <string name="cert_btn_selfie">التقاط صورة سيلفي مع الوثيقة</string>
+ <string name="cert_selfie_preview_desc">معاينة السيلفي</string>
+ <string name="cert_crop_recto">قص الوجه</string>
+ <string name="cert_crop_verso">قص الظهر</string>
+ <string name="admin_cert_request_option_1">1. طلبات التوثيق</string>
+ <string name="admin_cert_request_option_2">2. سحب التوثيق</string>
+ <string name="admin_cert_management_title">إدارة التوثيق</string>
+ <string name="admin_cert_revoke_message_format">هل تريد حقاً سحب توثيق الشارة الزرقاء من %s؟</string>
+ <string name="admin_cert_loading_error_format">خطأ في تحميل الطلبات: %s</string>
+ <string name="remove_member_desc">إزالة العضو</string>
+
+ <!-- ============================================================ -->
+ <!-- Class GroupChatActivity -->
+ <!-- ============================================================ -->
+ <string name="group_chat_msg_unpinned">تم إلغاء تثبيت الرسالة</string>
+ <string name="group_chat_jump_to_pinned">الانتقال إلى الرسالة المثبتة </string>
+ <string name="group_chat_pinned_not_found">لم يتم العثور على الرسالة المثبتة</string>
+ <string name="group_chat_media_placeholder">[وسائط]</string>
+ <string name="group_chat_member">عضو</string>
+ <string name="group_chat_photo_emoji">صورة </string>
+ <string name="group_chat_video_emoji">فيديو </string>
+ <string name="group_chat_crop_title">قص الصورة</string>
+ <string name="group_chat_max_photos_warning">تم إرسال أول 10 صور فقط</string>
+ <string name="group_chat_photos_sent">تم إرسال صور المجموعة</string>
+ <string name="group_chat_photos_send_error">خطأ أثناء إرسال الصور</string>
+ <string name="group_chat_video_save_error">خطأ أثناء حفظ الفيديو</string>
+ <string name="group_chat_pdf_save_error">خطأ أثناء حفظ ملف PDF</string>
+
+ <!-- InstitutionDetailActivity -->
+ <string name="institution_action_edit_news">تعديل الخبر</string>
+ <string name="institution_action_delete_news">حذف الخبر</string>
+ <string name="institution_publication_options_title">خيارات النشر</string>
+ <string name="hint_title">العنوان</string>
+ <string name="hint_content">المحتوى</string>
+ <string name="institution_edit_publication_title">تعديل المنشور</string>
+ <string name="institution_toast_news_updated">تم تحديث الخبر بنجاح!</string>
+ <string name="institution_msg_delete_news">هل تريد حقاً حذف هذا الخبر؟</string>
+ <string name="institution_toast_news_deleted">تم حذف الخبر</string>
+ <string name="institution_share_news">مشاركة الخبر</string>
+ <string name="institution_opening_document">جاري فتح المستند...</string>
+ <string name="institution_no_document_attached">لا يوجد مستند مرفق لهذه النتيجة</string>
+ <string name="institution_share_result">مشاركة النتيجة</string>
+ <string name="institution_rsvp_recorded">تم تسجيل حضورك </string>
+ <string name="institution_calendar_scheduled">تم جدولة تذكير لهذا الحدث </string>
+ <string name="institution_date_prefix">التاريخ: </string>
+ <string name="institution_location_prefix"> • الموقع: </string>
+ <string name="institution_share_event">مشاركة الحدث</string>
+ <string name="close">إغلاق</string>
+ <string name="institution_comment_deleted">تم حذف التعليق</string>
+ <string name="institution_comment_reported">تم الإبلاغ عن التعليق للمسؤولين</string>
+ <string name="group_chat_group_label">مجموعة</string>
+ <string name="group_chat_voice_call_progress">مكالمة صوتية جماعية جارية... </string>
+ <string name="group_chat_video_call_progress">مكالمة فيديو جماعية جارية... </string>
+ <string name="group_chat_members_count_format">%d أعضاء</string>
+ <string name="group_chat_blocked_admin"> تم حظر المحادثات في هذه المجموعة من قبل المسؤول.</string>
+ <string name="group_chat_locked_admin"> هذه المجموعة مقفلة من قبل المسؤول. يمكن للمسؤولين فقط إرسال الرسائل.</string>
+ <string name="group_chat_blocked_warning">المحادثات في هذه المجموعة محظورة </string>
+ <string name="group_chat_locked_warning">المجموعة مقفلة من قبل المسؤول </string>
+ <string name="group_chat_send_error">خطأ في إرسال الرسالة</string>
+ <string name="group_chat_file_send_error">خطأ أثناء إرسال المستند</string>
+ <string name="group_chat_voice_hint">تسجيل صوتي... انقر مرة أخرى للإرسال </string>
+ <string name="group_chat_mic_error">خطأ في بدء تشغيل الميكروفون</string>
+ <string name="group_chat_voice_sent">تم إرسال الرسالة الصوتية</string>
+ <string name="group_chat_audio_error">خطأ في التسجيل الصوتي</string>
+ <string name="group_chat_audio_playing">تشغيل الصوت </string>
+ <string name="group_chat_audio_play_error">تعذر تشغيل الصوت</string>
+ <string name="group_chat_media_opt_1">التقاط صورة</string>
+ <string name="group_chat_media_opt_2">تحديد الصور</string>
+ <string name="group_chat_media_opt_3">تحديد وإرسال فيديو</string>
+ <string name="group_chat_media_opt_4">إرسال مستند PDF</string>
+ <string name="group_chat_attach_title">إرفاق ملف</string>
+ <string name="group_chat_attach_photo_title">إرفاق صورة بالمجموعة</string>
+ <string name="group_chat_translate_none">لا يوجد نص للترجمة</string>
+ <string name="group_chat_delete_error">تعذر الحذف: تجاوز الحد الزمن أو غير مرخص</string>
+ <string name="group_chat_pdf_app_error">لم يتم العثور على تطبيق لفتح ملف PDF هذا</string>
+ <string name="group_chat_like_toast">إعجاب </string>
+ <string name="group_chat_menu_ai_summary"> ملخص الذكاء الاصطناعي للمجموعة (150 رسالة)</string>
+ <string name="group_chat_menu_search"> البحث عن رسالة</string>
+ <string name="group_chat_menu_voice_call"> مكالمة صوتية جماعية</string>
+ <string name="group_chat_menu_video_call"> مكالمة فيديو جماعية</string>
+ <string name="group_chat_search_dialog_title">البحث في المجموعة </string>
+ <string name="group_chat_call_config_voice">المكالمة الصوتية قيد الإعداد</string>
+ <string name="group_chat_call_config_video">مكالمة الفيديو قيد الإعداد</string>
+ <string name="group_chat_ai_no_messages">لا توجد رسائل تلخيصها في هذه المجموعة</string>
+ <string name="group_chat_ai_generating">جاري إنشاء ملخص المجموعة بواسطة ذكاء جميني الاصطناعي...</string>
+ <string name="group_chat_ai_summary_title"> ملخص ذكاء جميني الاصطناعي للمجموعة</string>
+ <string name="group_chat_reply_mention">لقد قمت بالرد</string>
+ <string name="group_chat_reply_mention_other">رد %s</string>
+ <string name="hint_search_post">البحث عن منشور...</string>
+
+ <!-- CreateInstitutionContentActivity -->
+ <string-array name="institution_content_types">
+ <item>أخبار</item>
+ <item>نتيجة</item>
+ <item>حدث</item>
+ </string-array>
+ <string name="institution_event_default_location">المكان يحدد لاحقاً</string>
+
+ <!-- GroupSettingsActivity additions -->
+ <string name="group_settings_clear_history_title">مسح السجل </string>
+ <string name="group_settings_clear_history_msg">هل تريد حقاً مسح جميع الرسائل في هذه المجموعة؟</string>
+ <string name="group_settings_btn_clear">مسح</string>
+ <string name="group_settings_history_cleared_toast">تم مسح سجل المجموعة</string>
+ <string name="group_settings_clear_error_toast">خطأ أثناء المسح</string>
+ <string name="group_settings_view_profile">عرض الملف الشخصي</string>
+ <string name="group_settings_remove_from_group">إزالة من المجموعة</string>
+ <string name="group_settings_locked_toast">المجموعة مقفلة </string>
+ <string name="group_settings_unlocked_toast">المجموعة مفتوحة </string>
+ <string name="group_settings_state_error_toast">خطأ في تغيير الحالة</string>
+ <string name="group_settings_conv_blocked_toast">المحادثات محظورة </string>
+ <string name="group_settings_conv_unlocked_toast">المحادثات مسموحة </string>
+ <string name="group_settings_conv_block_error_toast">خطأ في حظر المحادثات</string>
+ <string name="group_settings_voice_enabled_toast">الرسائل الصوتية مفعمة </string>
+ <string name="group_settings_voice_disabled_toast">الرسائل الصوتية معطلة </string>
+ <string name="group_settings_name_updated_toast">تم تحديث اسم المجموعة</string>
+ <string name="group_settings_update_error_toast">خطأ أثناء التحديث</string>
+ <string name="group_settings_rules_updated_toast">تم تحديث قواعد المجموعة </string>
+ <string name="group_settings_no_rules">لم يتم تحديد قواعد.</string>
+ <string name="group_settings_rules_error_toast">خطأ أثناء تحديث القواعد</string>
+ <string name="group_settings_btn_leave">مغادرة</string>
+ <string name="group_settings_left_toast">لقد غادرت المجموعة</string>
+ <string name="group_settings_action_error_toast">خطأ أثناء تنفيذ الإجراء</string>
+ <string name="group_settings_report_hint">سبب الإبلاغ (مثال: بريد عشوائي، محتوى غير لائق...)</string>
+ <string name="group_settings_btn_report">إبلاغ</string>
+ <string name="group_settings_default_report_reason">لم يتم تحديد سبب</string>
+ <string name="group_settings_reported_toast">تم إبلاغ المشرفين عن المجموعة. شكراً لك!</string>
+ <string name="group_settings_report_error_toast">خطأ أثناء الإبلاغ</string>
+ <string name="group_settings_you_are_admin_toast">أنت مشرف المجموعة</string>
+ <string name="group_settings_btn_remove">إزالة</string>
+ <string name="group_settings_member_removed_toast">تمت إزالة %s من المجموعة</string>
+ <string name="group_settings_all_friends_in_group_toast">جميع أصدقائك موجودون بالفعل في المجموعة</string>
+ <string name="group_settings_btn_add">إضافة</string>
+ <string name="group_settings_friends_added_toast">تم إضافة %d صديق/أصدقاء إلى المجموعة</string>
+ <string name="group_member_admin_creator_suffix"> (مشرف / منشئ)</string>
+
+ <!-- CreateProfileActivity -->
+ <string name="crop_activity_title">قص</string>
+ <string name="toast_select_gender">يرجى اختيار الجنس</string>
+ <string name="default_user_name">مستخدم</string>
+ <string name="toast_cloud_save_error">فشل الحفظ السحابي: %s</string>
+ <string name="group_name_default">اسم المجموعة</string>
+ <string name="group_last_message_default">آخر رسالة...</string>
+ <string name="group_member_count_default">3 أعضاء</string>
+
+ <!-- Marketplace Activities Additions -->
+ <string name="marketplace_default_title">بدون عنوان</string>
+ <string name="marketplace_default_category">شراء</string>
+ <string name="marketplace_default_city">نجامينا</string>
+ <string name="marketplace_no_description">لم يتم تقديم وصف.</string>
+ <string name="marketplace_toast_item_deleted">تم حذف الإعلان بنجاح</string>
+ <string name="marketplace_toast_no_phone">لا يوجد رقم هاتف متاح</string>
+ <string name="marketplace_toast_call_error">تعذر إجراء المكالمة</string>
+ <string name="marketplace_toast_no_whatsapp">لا يوجد رقم واتساب متاح</string>
+ <string name="marketplace_whatsapp_message_format">مرحباً %s، أتواصل معك من سوق BaobabTD.</string>
+ <string name="marketplace_toast_whatsapp_error">تعذر فتح واتساب</string>
+ <string name="marketplace_toast_seller_not_found">البائع غير موجود للمحادثة داخل التطبيق</string>
+ <string name="marketplace_default_seller">البائع</string>
+ <string name="marketplace_toast_image_select_error">خطأ في اختيار الصورة</string>
+ <string name="marketplace_ai_generating">جاري إنشاء الوصف بواسطة ذكاء جميني الاصطناعي...</string>
+ <string name="marketplace_ai_generated_success">تم إنشاء الوصف بواسطة الذكاء الاصطناعي! </string>
+ <string name="marketplace_ai_error_format">خطأ الذكاء الاصطناعي: %s</string>
+ <string name="marketplace_toast_title_required">يرجى إدخال عنوان الإعلان</string>
+ <string name="marketplace_toast_phone_required">يرجى إدخال رقم هاتف للاتصال</string>
+ <string name="marketplace_default_user">مستخدم</string>
+ <string name="marketplace_toast_published_success">تم نشر الإعلان بنجاح! </string>
+ <string name="marketplace_toast_publish_error">خطأ أثناء نشر الإعلان</string>
+
+ <string-array name="marketplace_publish_categories">
+ <item>بيع (سلع وبضائع)</item>
+ <item>شراء (بحث / احتياجات)</item>
+ <item>خدمات (خدمات وعمل حر)</item>
+ <item>عقارات (منازل، أراضي، شقق)</item>
+ <item>وظائف (عروض عمل وتوظيف)</item>
+ </string-array>
+
+ <string-array name="marketplace_publish_cities">
+ <item>نجامينا</item>
+ <item>مونغدو</item>
+ <item>أبيشي</item>
+ <item>سار</item>
+ <item>كومرا</item>
+ <item>كيلو</item>
+ <item>أم تيمان</item>
+ <item>بونغور</item>
+ <item>بالا</item>
+ <item>دوبا</item>
+ <item>أتي</item>
+ <item>مونغو</item>
+ <item>فايا لارجو</item>
+ <item>مدينة أخرى في تشاد</item>
+ </string-array>
+
+ <string name="gender_male">ذكر</string>
+ <string name="error_generic">خطأ</string>
+
+ <!-- Class NotificationActivity -->
+ <string name="toast_loading_previous_notifications">جاري تحميل الإشعارات السابقة...</string>
+ <string name="menu_mark_all_read">تحديد الكل كمقروء</string>
+ <string name="toast_notification_search">البحث في الإشعارات</string>
+ <string name="toast_all_notifications_read">تم تحديد جميع الإشعارات كمقروءة</string>
+ <!-- PersonnellePageActivity -->
+ <string name="crop_image_title">قص الصورة</string>
+ <string name="crop_photo_title">قص الصورة</string>
+ <string name="profile_cover_updated">تم تحديث صورة الغلاف!</string>
+ <string name="profile_avatar_updated">تم تحديث صورة الملف الشخصي</string>
+ <string name="title_personal_page">صفحتي الشخصية</string>
+ <string name="video_prefix">فيديو: </string>
+ <string name="profile_add_story_redirect">اذهب إلى الصفحة الرئيسية لإضافة ستوري</string>
+ <string name="profile_view_friends_format">عرض أصدقائي (%d)</string>
+ <string name="profile_view_posts_format">عرض منشوراتي (%d)</string>
+ <string name="profile_stats_title">إحصائياتي</string>
+ <string name="profile_reels_info">ريلز فيديوهاتك</string>
+ <string name="profile_events_info">الفعاليات القادمة</string>
+ <string name="profile_default_bio">عضو نشط في BaobabTD</string>
+ <string name="profile_not_specified">غير محدد</string>
+ <string name="profile_stats_summary_format">%d صديق • %d منشور</string>
+ <string name="profile_enter_text_or_image">الرجاء كتابة نص أو إضافة صورة.</string>
+ <string name="toast_post_added">تمت إضافة المنشور بنجاح!</string>
+ <string name="profile_post_add_error">تعذر إضافة المنشور.</string>
+ <string name="photo_type_profile">صورة الملف الشخصي</string>
+ <string name="photo_type_cover">صورة الغلاف</string>
+ <string name="profile_post_photo_format">منشور (%s)</string>
+ <string name="profile_no_photos">ليس لديك أي صور حتى الآن.</string>
+ <string name="profile_view_avatar">عرض صورة الملف الشخصي</string>
+ <string name="profile_change_avatar">تغيير صورة الملف الشخصي</string>
+ <string name="profile_no_avatar_defined">لم يتم تحديد صورة للملف الشخصي.</string>
+ <string name="profile_view_cover">عرض صورة الغلاف</string>
+ <string name="profile_change_cover">تغيير صورة الغلاف</string>
+ <string name="profile_no_cover_defined">لم يتم تحديد صورة الغلاف.</string>
+ <string name="profile_no_photo_available">لا توجد صور متاحة</string>
+ <string name="profile_photo_share_subject">صورة BaobabTD</string>
+ <string name="profile_avatar_updated_success">تم تحديث صورة الملف الشخصي بنجاح!</string>
+ <string name="profile_story_published_success">تم نشر الصورة في الستوري بنجاح!</string>
+ <string name="profile_story_publish_error">خطأ أثناء نشر الستوري</string>
+ <string name="profile_delete_photo_title">حذف الصورة</string>
+ <string name="profile_delete_photo_msg">هل تريد حقاً حذف هذه الصورة؟</string>
+ <string name="profile_photo_deleted">تم حذف الصورة</string>
+ <string name="profile_post_updated_success">تم تعديل المنشور بنجاح</string>
+ <string name="profile_delete_post_title">حذف المنشور</string>
+ <string name="profile_delete_error">خطأ أثناء الحذف</string>
+ <string name="profile_dashboard_title"> لوحة التحكم الشخصية</string>
+ <string name="profile_dashboard_summary_format">ملخص نشاطك:\n\n• المنشورات: %1$d\n• الأصدقاء: %2$d\n• الحسابات المحظورة: %3$d\n\nتلخص صفحسك الشخصية كافة منشوراتك وتفاعلاتك.</string>
+ <string name="profile_friends_hidden_private">قائمة الأصدقاء مخفية (تم تفعيل وضع الملف الشخصي الخاص )</string>
+
+ <!-- PubliciteActivity -->
+ <string name="default_cher_utilisateur">عزيزي المستخدم</string>
+ <string name="toast_loading_ad">جاري تحميل الإعلان...</string>
+ <string name="toast_ad_support_thanks">شكراً لدعمك تطبيقنا!</string>
+ <string name="toast_loading_rewarded_video">جاري تحميل الفيديو المكافئ...</string>
+ <string name="reward_badge_success_format">تم الحصول على شارة الدعم (صالحة لمدة 30 يوماً)! المجموع: %d </string>
+ <string name="toast_loading_rewarded_interstitial">جاري تحميل الإعلان البيني المكافئ...</string>
+ <string name="rewarded_interstitial_badge_success_format">تم الحصول على شارة الإعلان البيني المكافئ! المجموع: %d </string>
+ <string name="profile_default_user_name">مستخدم</string>
+ <string name="profile_not_specified_feminine">غير محدد</string>
+ <string name="profile_default_bio_member">عضو BaobabTD</string>
+ <string name="register_google_error_format">خطأ في غوغل (%d): يجب إضافة بصمة SHA-1 للتطبيق إلى وحدة تحكم فايربيس.</string>
+ <string name="register_google_cancelled">تم إلغاء تسجيل الدخول بـ غوغل</string>
+ <string name="register_google_unavailable_format">تسجيل الدخول بـ غوغل غير متاح (الرمز: %d)</string>
+
+ <!-- PublishMarketplaceActivity -->
+ <string name="marketplace_ai_prompt_prefix">اكتب وصفاً كاملاً ومهنياً لبيع: </string>
+ <string name="marketplace_ai_default_item">عنصر</string>
+ <string name="marketplace_ai_prompt_at"> في </string>
+ <string name="default_city_ndjamena">نجامينا</string>
+ <string name="marketplace_ai_prompt_price_prefix"> بسعر </string>
+ <string name="currency_fcfa"> فرنك</string>
+ <!-- TrouverAmisActivity -->
+ <string name="friend_invitation_sent_toast">تم إرسال الدعوة!</string>
+ <string name="friend_send_error_toast">خطأ في الإرسال</string>
+ <string name="friend_request_canceled_toast">تم إلغاء الطلب</string>
+ <string name="friend_cancel_error_toast">خطأ في الإلغاء</string>
+ <string name="permission_contacts_denied_toast">تم رفض إذن الوصول إلى جهات الاتصال</string>
+ <string name="contacts_none_found_toast">لم يتم العثور على جهات اتصال في الدليل</string>
+ <string name="contact_on_app_suffix"> (على BaobabTD)</string>
+ <string name="contacts_dialog_title_format"> جهات اتصال الهواتف (%d)</string>
+ <string name="contact_action_chat"> دردشة</string>
+ <string name="contact_action_call"> اتصال</string>
+ <string name="contact_action_view_profile"> عرض الملف الشخصي</string>
+ <string name="contact_action_add_friend"> إضافة كصديق</string>
+ <string name="friend_invitation_sent_to_format">تم إرسال الدعوة إلى %s</string>
+ <string name="contact_invite_title_format">دعوة %s</string>
+ <string name="contact_not_registered_msg">هذا الاتصال غير مسجل بعد على BaobabTD. هل تريد إرسال دعوة له؟</string>
+ <string name="contact_btn_invite">دعوة </string>
+ <string name="contact_invite_sms_format">انضم إليّ على BaobabTD! قم بتنزيل التطبيق من هنا: https://play.google.com/store/apps/details?id=%s</string>
+ <string name="contact_invite_error_toast">خطأ في إرسال الدعوة</string>
+
+ <!-- UserPageActivity -->
+ <string name="user_page_image_load_error">خطأ أثناء تحميل الصورة</string>
+ <string name="user_page_share_post_format">منشور بواسطة %1$s على BaobabTD:\n%2$s</string>
+ <string name="status_offline">غير متصل</string>
+ <string name="user_page_no_photos">لا يحتوي هذا المستخدم على أي صور حتى الآن.</string>
+
+ <!-- VideoPlayerActivity -->
+ <string name="video_player_default_title">مشغل الفيديو </string>
+ <string name="video_url_not_found">رابط الفيديو غير موجود</string>
+ <string name="video_play_error_format">خطأ في تشغيل الفيديو: %s</string>
+ <string name="video_pip_menu"> نافذة عائمة</string>
+
+ <!-- LibraryActivity Arrays -->
+ <string-array name="library_niveaux">
+ <item>الكل</item>
+ <item>ابتدائي</item>
+ <item>متوسط</item>
+ <item>ثانوي</item>
+ <item>جامعي</item>
+ <item>تدريب مهني</item>
+ </string-array>
+ <string-array name="library_matieres">
+ <item>الكل</item>
+ <item>رياضيات</item>
+ <item>فرنسية</item>
+ <item>فيزياء</item>
+ <item>علوم الحياة والأرض</item>
+ <item>تاريخ</item>
+ <item>جغرافيا</item>
+ <item>إنجليزية</item>
+ <item>حاسوب</item>
+ <item>اقتصاد</item>
+ </string-array>
+ <string-array name="library_book_niveaux">
+ <item>ابتدائي</item>
+ <item>متوسط</item>
+ <item>ثانوي</item>
+ <item>جامعي</item>
+ <item>تدريب مهني</item>
+ <item>مسابقات</item>
+ </string-array>
+ <string-array name="library_book_types">
+ <item>كتاب</item>
+ <item>دورة</item>
+ <item>امتحانات سابقة</item>
+ <item>حلول</item>
+ </string-array>
+ <string-array name="library_categories">
+ <item>رياضيات</item>
+ <item>فرنسية</item>
+ <item>فيزياء</item>
+ <item>علوم الحياة والأرض</item>
+ <item>تاريخ</item>
+ <item>جغرافيا</item>
+ <item>إنجليزية</item>
+ <item>حاسوب</item>
+ <item>اقتصاد</item>
+ </string-array>
+
+ <!-- TimeUtils -->
+ <string name="time_expired">منتهية الصلاحية</string>
+ <string name="time_hours_remaining_format">متبقي %d س</string>
+ <string name="time_minutes_remaining_format">متبقي %d د</string>
+
+ <!-- LoginViewModel -->
+ <string name="login_vm_fill_fields">يرجى إدخال بريد إلكتروني وكلمة مرور صالحين</string>
+ <string name="login_vm_auth_failure">فشل المصادقة</string>
+ <string name="login_vm_reset_success">SUCCESS: تم إرسال بريد إلكتروني لإعادة تعيين كلمة المرور</string>
+ <string name="login_vm_reset_error">خطأ في إعادة التعيين</string>
+ <string name="register_vm_failure">فشل التسجيل</string>
+
+ <!-- ActivityAdmin Additions -->
+ <string name="admin_config_phone_verify_title"> إعداد التحقق من رقم الهاتف</string>
+ <string name="admin_config_phone_verify_desc">اختر طريقة التحقق النشطة لجميع المستخدمين:</string>
+ <string name="admin_verify_option_user_choice">1. السماح للمستخدم بالاختيار (واتساب / رسائل قصيرة)</string>
+ <string name="admin_verify_option_force_whatsapp">2. فرض واتساب فقط</string>
+ <string name="admin_verify_option_force_sms">3. فرض رمز التحقق عبر الرسائل القصيرة فقط (فايربيس)</string>
+
+ <!-- CommenterActivity Additions -->
+ <string name="comments_title">التعليقات</string>
+ <string name="author_label">المؤلف</string>
+ <string name="just_now">الآن</string>
+ <string name="like_button"> إعجاب</string>
+ <string name="replying_to_user_hint">الرد على المستخدم...</string>
+ <string name="image_preview_desc">معاينة الصورة</string>
+ <string name="delete_image">حذف الصورة</string>
+ <string name="hint_write_comment">اكتب تعليقاً...</string>
+ <string name="attach_image">إرفاق صورة</string>
+ <string name="msg_no_notifications">لا توجد إشعارات في الوقت الحالي</string>
+
+ <!-- GroupChat Layout Additions -->
+ <string name="group_members_ellipsis">الأعضاء...</string>
+ <string name="typing_indicator">جاري الكتابة...</string>
+ <string name="cd_pinned_icon">أيقونة المثبتة</string>
+ <string name="unpin_message_desc">إلغاء التثبيت</string>
+ <string name="cancel_reply_desc">إلغاء الرد</string>
+ <string name="attach_photo_desc">إرفاق صورة</string>
+ <string name="record_audio_desc">تسجيل رسالة صوتية</string>
+ <string name="hint_message">رسالة</string>
+ <string name="char_counter_sample">0/500</string>
+
+ <!-- ItemInstitutionNews Additions -->
+ <string name="comment_button"> تعليق</string>
+ <string name="share_button"> مشاركة</string>
+ <string name="date_label">التاريخ</string>
+ <string name="news_title_sample">عنوان الخبر</string>
+ <string name="news_content_sample">محتوى الخبر...</string>
+
+ <!-- GroupSettings Layout Additions -->
+ <string name="title_group_settings">إدارة المجموعة </string>
+ <string name="group_info_section">معلومات المجموعة</string>
+ <string name="group_total_members_format">إجمالي الأعضاء: %d</string>
+ <string name="group_rules_section">قواعد المجموعة</string>
+ <string name="group_settings_rules_hint">تعيين قواعد المجموعة...</string>
+ <string name="group_settings_update_rules">تحديث القواعد</string>
+ <string name="group_lock_section">قفل المجموعة</string>
+ <string name="group_lock_desc">فقط المشرفون سيتمكنون من إرسال الرسائل</string>
+ <string name="group_block_section">حظر المحادثات </string>
+ <string name="group_block_desc">حظر التبادلات تماماً في المجموعة</string>
+ <string name="group_voice_section">الرسائل الصوتية</string>
+ <string name="group_voice_desc">السماح للأعضاء بإرسال رسائل صوتية</string>
+ <string name="group_members_section">أعضاء المجموعة</string>
+ <string name="group_add_friends_action">إضافة أصدقاء إلى المجموعة </string>
+ <string name="group_clear_history_action">مسح سجل المجموعة </string>
+
+ <!-- PubliciteActivity Layout Additions -->
+ <string name="title_publicite">الإعلانات والشركاء </string>
+ <string name="sponsor_space_title">مساحة ممولة</string>
+ <string name="sponsored_ad_title">إعلان ممول</string>
+ <string name="fullscreen_ad_desc">يمكنك مشاهدة إعلان بملء الشاشة إذا رغبت في ذلك.</string>
+ <string name="btn_watch_ad">مشاهدة إعلان</string>
+ <string name="rewarded_video_title">فيديو بمكافأة</string>
+ <string name="btn_watch_rewarded_video">مشاهدة الفيديو (+1 شارة)</string>
+ <string name="reward_status_sample">المكافآت المكتسبة: 0 </string>
+ <string name="reward_badge_note">(شارة ملف شخصي بسيطة لبابو)</string>
+ <string name="rewarded_interstitial_title">إعلان بيني بمكافأة</string>
+ <string name="rewarded_interstitial_desc">شاهد إعلان البيني المكافئ لكسب مكافأة.</string>
+ <string name="rewarded_interstitial_status_sample">الإعلانات البينية المكافأة: 0 </string>
+ <string name="comment_content_placeholder">محتوى التعليق</string>
+ <string name="comment_image_description">صورة التعليق</string>
+ <string name="btn_reply">رد</string>
+ <string name="report_count_default">إبلاغ: 0</string>
+ <string name="action_reply_quote"> الرد (اقتباس)</string>
+ <string name="action_translate_ai">ترجمة (ذكاء جميني)</string>
+ <string name="action_pin_message"> تثبيت الرسالة</string>
+ <string name="story_insights_title">إحصائيات القصة</string>
+ <string name="tab_views">المشاهدات</string>
+ <string name="story_photo_description">صورة القصة</string>
+ <string name="story_zero_views"> 0 مشاهدة</string>
+ <string name="react_prompt">تفاعل:</string>
+ <string name="reply_story_hint">الرد على القصة...</string>
+ <string name="title_my_photos">صورى</string>
+ <string name="video_player_close_description">إغلاق مشغل الفيديو</string>
+ <string name="default_username">اسم المستخدم</string>
+ <string name="sample_email">email@example.com</string>
+ <string name="role_admin">مشرف</string>
+ <string name="limit_sharing">تقييد المشاركة</string>
+ <string name="demote">تنزيل الرتبة</string>
+ <string name="call_log_default_name">اسم المتصل</string>
+ <string name="call_log_date_sample">29 يوليو، 08:14</string>
+ <string name="relaunch_audio_call">إعادة الاتصال الصوتي</string>
+ <string name="relaunch_video_call">إعادة الاتصال المرئي</string>
+ <string name="institution_name_placeholder">اسم المؤسسة</string>
+ <string name="institution_type_city_placeholder">النوع • المدينة</string>
+ <string name="institution_desc_placeholder">وصف قصير...</string>
+ <string name="event_title_placeholder">عنوان الفعالية</string>
+ <string name="event_desc_placeholder">وصف الفعالية...</string>
+ <string name="event_date_location_placeholder">التاريخ • المكان</string>
+ <string name="btn_rsvp">سأحضر</string>
+ <string name="btn_reminder">تذكير</string>
+ <string name="group_message_placeholder">رسالة مجموعة</string>
+ <string name="sample_pdf_name">مستند.pdf</string>
+ <string name="call_icon_description">أيقونة المكالمة</string>
+ <string name="cd_audio_play">تشغيل الصوت</string>
+ <string name="cd_waveform">الموجة الصوتية</string>
+ <string name="kyc_dialog_title"> التحقق من اعرف عميلك (KYC) والتوثيق</string>
+ <string name="kyc_applicant_placeholder">مقدم الطلب: الاسم (البريد الإلكتروني)</string>
+ <string name="kyc_doc_details_placeholder">نوع ورقم الوثيقة</string>
+ <string name="kyc_supporting_docs">المستندات الإضافية المرفقة:</string>
+ <string name="kyc_btn_recto"> وجه البطاقة</string>
+ <string name="kyc_btn_verso"> ظهر البطاقة</string>
+ <string name="kyc_btn_selfie"> صورة سيلفي حية</string>
+ <string name="kyc_preview_desc">معاينة مستند KYC</string>
+ <string name="create_post_title">إنشاء منشور</string>
+ <string name="create_post_hint">ما الذي يدور في ذهنك؟</string>
+ <string name="create_post_add_photo">إضافة صورة</string>
+ <string name="avatar_description">الصورة الشخصية</string>
+ <string name="user_select_name_placeholder">اسم المستخدم</string>
+ <string name="result_title_placeholder">عنوان النتيجة</string>
+ <string name="result_details_placeholder">تفاصيل النتيجة...</string>
+ <string name="btn_view_document"> عرض المستند</string>
+ <string name="marketplace_sample_price">25,000 فرنك</string>
+ <string name="call_time_sample">20:25</string>
+ <string name="message_status_sent"></string>
+ <string name="post_wall_prefix">(لقد نشرت على حائط</string>
+ <string name="post_wall_user2_suffix">اسم المستخدم2)</string>
+ <string name="sensitive_content_title">محتوى حساس</string>
+ <string name="sensitive_content_desc">تم تمييز هذه الصورة كحساسة. انقر للعرض.</string>
+ <string name="btn_reveal">إظهار</string>
+ <string name="reactions_count_format">%d تفاعل</string>
+ <string name="reports_count_format">البلاغات: %d</string>
+ <string name="ad_icon_desc">أيقونة الإعلان</string>
+ <string name="btn_learn_more">معرفة المزيد</string>
+ <string name="report_reporter_sample">مبلغ عنه بواسطة: الاسم</string>
+ <string name="report_reason_sample">السبب: محتوى غير لائق</string>
+ <string name="report_content_sample">محتوى المنشور...</string>
+ <string name="btn_delete_post">حذف المنشور</string>
+ <string name="btn_dismiss">تجاهل</string>
+ <string name="view_previous_notifications">عرض الإشعارات السابقة</string>
+ <string name="call_duration_sample">دقيقتان و 4 ثوانٍ</string>
+ <string name="reactions_zero">0 تفاعل</string>
+ <string name="reports_zero">البلاغات: 0</string>
+ <string name="edit">تعديل</string>
+ <string name="param_change_phone">تغيير رقم الهاتف</string>
+ <string name="param_change_email">تغيير عنوان البريد الإلكتروني</string>
+ <string name="param_phone_verified">تم التحقق من الرقم</string>
+ <string name="param_verify_phone">التحقق من رقمي</string>
+ <string name="param_email_verified">تم التحقق من البريد الإلكتروني</string>
+ <string name="param_verify_email">التحقق من بريدي الإلكتروني</string>
+ <string name="param_online_status_enabled">تم تفعيل الحالة المتصلة</string>
+ <string name="param_online_status_disabled">تم إيقاف الحالة المتصلة</string>
+ <string name="param_notifications_enabled">تم تفعيل الإشعارات</string>
+ <string name="param_notifications_disabled">تم إيقاف الإشعارات</string>
+ <string name="param_ads_enabled">تم تفعيل الإعلانات</string>
+ <string name="param_ads_disabled">تم إيقاف الإعلانات</string>
+ <string name="param_biometric_not_configured">المصادقة البيومترية غير مُكوّنة على هذا الجهاز</string>
+ <string name="param_biometric_enabled">تم تفعيل تسجيل الدخول البيومتري </string>
+ <string name="param_biometric_disabled">تم إيقاف تسجيل الدخول البيومتري</string>
+ <string name="param_phone_already_verified">رقمك متحقق منه بالفعل</string>
+ <string name="param_email_already_verified_format">بريدك الإلكتروني (%s) متحقق منه</string>
+ <string name="param_email_verification_sent_format">تم إرسال بريد التحقق إلى %s</string>
+ <string name="param_no_firebase_user">لا يوجد مستخدم فيرايبس متصل</string>
+ <string name="param_default_user">مستخدم</string>
+ <string name="param_kyc_selfie_captured">تم التقاط صورة السيلفي لـ KYC بنجاح! </string>
+ <string name="param_kyc_recto_attached">تم إرفاق الوجه بنجاح!</string>
+ <string name="param_kyc_verso_attached">تم إرفاق الظهر بنجاح!</string>
+ <string name="param_kyc_status_format">الوجه: %s | الظهر: %s</string>
+ <string name="param_camera_access_error">خطأ أثناء الوصول إلى الكاميرا</string>
+ <string name="param_certification_dialog_title">طلب توثيق</string>
+ <string name="demande_certificatioon">طلب توثيق </string>
+ <string name="certification_in_progress">الاعتماد قيد المعالجة</string>
+ <string name="param_send_request">إرسال الطلب</string>
+ <string name="param_fill_all_fields_and_photos">يرجى ملء جميع الحقول وتوفير جميع الصور (الوجه، الظهر، السيلفي)</string>
+ <string name="param_certification_sent">تم إرسال طلب التوثيق الخاص بك إلى المشرفين! </string>
+ <string name="param_certification_send_error">خطأ أثناء إرسال الطلب</string>
+ <string name="param_old_phone_hint">رقم الهاتف القديم</string>
+ <string name="param_new_phone_hint">رقم الهاتف الجديد</string>
+ <string name="param_change_phone_title">تغيير رقم الهاتف</string>
+ <string name="param_change_phone_message">أدخل رقمك القديم ورقمك الجديد (كما هو الحال في واتساب).</string>
+ <string name="param_validation">تحقق</string>
+ <string name="param_fill_all_fields">يرجى ملء جميع الحقول</string>
+ <string name="param_old_phone_incorrect">رقم الهاتف القديم غير صحيح</string>
+ <string name="param_new_phone_identical">رقم الهاتف الجديد مطابق للقديم</string>
+ <string name="param_phone_updated_success">تم تحديث رقم الهاتف بنجاح! يرجى التحقق منه.</string>
+ <string name="param_new_email_hint">عنوان البريد الإلكتروني الجديد</string>
+ <string name="param_change_email_title">تغيير عنوان البريد الإلكتروني</string>
+ <string name="param_change_email_message">أدخل عنوان بريدك الإلكتروني الجديد.</string>
+ <string name="param_email_updated_success">تم تحديث عنوان البريد الإلكتروني بنجاح</string>
+ <string name="param_email_update_error">خطأ أثناء تحديث البريد الإلكتروني</string>
+ <string name="param_old_password_hint">كلمة المرور القديمة</string>
+ <string name="param_new_password_hint">كلمة المرور الجديدة</string>
+ <string name="param_change_password_title">تغيير كلمة المرور</string>
+ <string name="param_validate">تحقق</string>
+ <string name="param_password_updated_success">تم تحديث كلمة المرور بنجاح</string>
+ <string name="param_old_password_incorrect">كلمة المرور القديمة غير صحيحة</string>
+ <string name="param_no_phone_registered">لا يوجد رقم هاتف مسجل</string>
+ <string name="param_sms_sending_format">جاري إرسال رمز التحقق SMS إلى %s...</string>
+ <string name="param_sms_phone_verified">تم التحقق من رقم الهاتف بنجاح عبر الرسائل القصيرة!</string>
+ <string name="param_auto_verification_failed">فشل التحقق التلقائي</string>
+ <string name="param_sms_send_error_format">خطأ في إرسال SMS: %s</string>
+ <string name="param_sms_code_sent">تم إرسال رمز SMS بنجاح!</string>
+ <string name="param_otp_hint">أدخل الرمز المكون من 6 أرقام</string>
+ <string name="param_otp_dialog_title">التحقق من رمز OTP عبر SMS (فايربيس)</string>
+ <string name="param_otp_dialog_message">أدخل الرمز المكون من 6 أرقام المستلم عبر الرسائل القصيرة:</string>
+ <string name="param_invalid_code">رمز غير صالح</string>
+ <string name="param_phone_verified_success">تم التحقق من رقم الهاتف بنجاح! </string>
+ <string name="param_otp_incorrect_or_expired">رمز التحقق غير صحيح أو منتهي الصلاحية.</string>
+ <string name="param_no_blocked_users">لا توجد مستخدمون محظورون</string>
+ <string name="param_blocked_users_title">المستخدمون المحظورون</string>
+ <string name="param_unblock_user_title_format">إلغاء حظر %s؟</string>
+ <string name="param_unblock">إلغاء الحظر</string>
+ <string name="param_user_unblocked_format">تم إلغاء حظر %s</string>
+ <string name="param_close">إغلاق</string>
+ <string name="param_delete_account_title">حذف الحساب</string>
+ <string name="param_delete_account_message">هل أنت متأكد أنك تريد وداع حسابك؟ هذا الإجراء لا رجعة فيه.</string>
+ <string name="param_delete">حذف</string>
+ <string name="param_cancel">إلغاء</string>
+
+ <!-- Baobab Learning & Study Q&A Additions -->
+ <string name="tab_books_courses"> الكتب والدروس</string>
+ <string name="tab_study_qa"> الدعم والأسئلة والأجوبة</string>
+ <string name="hint_question_title">عنوان الموضوع / التمرين...</string>
+ <string name="hint_question_content">وصف تفصيلي لسؤالك أو مشكلتك...</string>
+ <string name="btn_attach_media"> إرفاق صورة أو فيديو أو PDF</string>
+ <string name="no_file_attached">لا يوجد ملف مرفق</string>
+ <string name="dialog_title_ask_question">طرح سؤال / طلب مساعدة </string>
+ <string name="toast_fill_title_and_description">يرجى ملء العنوان ووصف السؤال</string>
+ <string name="toast_question_published_success">تم نشر الموضوع بنجاح! </string>
+ <string name="toast_offline_question_saved">وضع عدم الاتصال: تم حفظ الموضوع وسيتم إرساله عند عودة الشبكة </string>
+ <string name="toast_publication_error">خطأ أثناء النشر. يرجى المحاولة مرة أخرى.</string>
+ <string name="menu_ai_exercise_assistant"> مساعد الذكاء الاصطناعي للتمارين</string>
+ <string name="menu_open_pdf"> فتح ملف PDF...</string>
+ <string name="menu_add_book_admin"> إضافة كتاب / رابط (مشرف)</string>
+ <string name="hint_book_title">عنوان الكتاب / الدرس / الحوليات...</string>
+ <string name="hint_book_author">المؤلف / الناشر (مثال: أ. كولوم)...</string>
+ <string name="hint_pdf_url">رابط PDF / رابط المورد (https://...)</string>
+ <string name="hint_cover_url">رابط صورة الغلاف (اختياري)</string>
+ <string name="label_document_downloadable">المستند قابل للتنزيل من قبل المستخدمين</string>
+ <string name="dialog_title_add_book">إضافة كتاب / رابط (مشرف) </string>
+ <string name="toast_fill_title_and_pdf_url">يرجى ملء العنوان ورابط PDF على الأقل</string>
+ <string name="toast_book_added_success">تم إضافة الكتاب / الرابط بنجاح! </string>
+ <string name="dialog_title_edit_document">تعديل المستند (مشرف) </string>
+ <string name="toast_title_cannot_be_empty">لا يمكن أن يكون العنوان فارغاً</string>
+ <string name="toast_document_updated_format">تم تحديث المستند! (قابل للتنزيل: %s)</string>
+ <string name="yes">نعم </string>
+ <string name="no">لا </string>
+ <string name="library_notice_text"> ستتوفر الأدلة أو الروابط قريباً جداً. ومع ذلك، استخدم علامة تبويب الدعم والأسئلة والأجوبة لطلب المساعدة.</string>
+ <string name="btn_publish_book_admin"> نشر كتاب أو لصق رابط (مشرف)</string>
+ <string name="hint_search_questions"> البحث في الأسئلة والدروس...</string>
+ <string name="cd_ask_question">طرح سؤال</string>
+ <string name="total_pages_format">إجمالي الصفحات: %d</string>
+ <string name="toast_opening_pdf">جاري فتح قارئ PDF</string>
+ <string name="toast_cannot_open_document">تعذر فتح هذا المستند</string>
+ <string name="chooser_open_pdf_with">فتح ملف PDF باستخدام</string>
+ <string name="toast_no_external_pdf_app">لم يتم العثور على تطبيق PDF خارجي</string>
+ <string name="toast_invalid_pdf_document">لا يوجد مستند PDF صالح</string>
+ <string name="toast_fullscreen_enabled">تم تفعيل ملء الشاشة (اسحب من الحافة لعرض الأشرطة)</string>
+ <string name="menu_exit_fullscreen">خروج من ملء الشاشة</string>
+ <string name="title_quiz_revision">اختبار المراجعة </string>
+ <string name="toast_select_answer">يرجى اختيار إجابة</string>
+ <string name="toast_correct_answer">إجابة صحيحة! </string>
+ <string name="toast_wrong_answer_format">إجابة خاطئة. %s</string>
+ <string name="quiz_finished_score_format">انتهى الاختبار! نتيجتك: %d/%d</string>
+ <string name="quiz_question_format">السؤال %d/%d\n\n%s</string>
+ <string name="quiz_score_zero">النتيجة: 0</string>
+ <string name="title_study_question_detail">تفاصيل الموضوع </string>
+ <string name="default_category">عام</string>
+ <string name="likes_count_format">%d إعجاب</string>
+ <string name="chooser_share_subject">مشاركة الموضوع</string>
+ <string name="dialog_title_report_question">الإبلاغ عن السؤال</string>
+ <string name="dialog_message_report_question">هل تريد الإبلاغ عن هذا السؤال للمشرفين؟</string>
+ <string name="toast_question_reported_success">تم الإبلاغ عن السؤال بنجاح</string>
+ <string name="toast_like_added">تم إضافة الإعجاب </string>
+ <string name="toast_like_removed">تمت إزالة الإعجاب</string>
+ <string name="cd_subject_image">صورة الموضوع</string>
+ <string name="cd_pdf_icon">أيقونة PDF</string>
+ <string name="label_press_to_open">اضغط للقراءة / الفتح</string>
+ <string name="open">فتح</string>
+ <string name="like">إعجاب</string>
+ <string name="share">مشاركة</string>
+ <string name="report">إبلاغ</string>
+ <string name="label_study_replies"> ردود المساعدة والحلول:</string>
+ <string name="toast_reaction_saved">تم حفظ التفاعل!</string>
+ <string name="attached_media_format">الوسائط المرفقة: %s</string>
+ <string name="toast_media_attached_success">تم إرفاق الوسائط بنجاح!</string>
+ <string name="toast_fill_reply_or_media">يرجى إدخال رد أو إرفاق وسائط</string>
+ <string name="toast_reply_published_success">تم نشر الرد بنجاح! </string>
+ <string name="dialog_title_edit_reply">تعديل الرد </string>
+ <string name="toast_reply_updated_success">تم تعديل الرد بنجاح</string>
+ <string name="dialog_title_report_reply">الإبلاغ عن الرد </string>
+ <string name="dialog_message_report_reply">هل تريد الإبلاغ عن هذا الرد باعتباره غير لائق أو مخالف للقواعد؟</string>
+ <string name="toast_reply_reported_success">تم الإبلاغ عن الرد وإخفاؤه</string>
+ <string name="time_just_now">الآن</string>
+ <string name="menu_delete_subject"> حذف الموضوع</string>
+ <string name="dialog_title_delete_publication">حذف المنشور </string>
+ <string name="dialog_message_delete_publication">هل تريد حقاً حذف هذا المنشور؟</string>
+ <string name="toast_publication_deleted">تم حذف المنشور</string>
+ <string name="cd_delete_media">حذف الوسائط</string>
+ <string name="cd_attach_image_video">إرفاق صورة أو فيديو</string>
+ <string name="hint_propose_help">اقتراح مساعدة أو حل...</string>
+ <string name="cd_book_cover">غلاف الكتاب</string>
+ <string name="label_level">المستوى</string>
+ <string name="label_subject">المادة</string>
+ <string name="label_online_reading_only"> قراءة عبر الإنترنت فقط</string>
+ <string name="btn_read_open_pdf"> قراءة / فتح PDF</string>
+ <string name="cd_favorite">المفضلة</string>
+ <string name="time_five_minutes_ago">قبل 5 دقائق</string>
+ <string name="category_mathematics">الرياضيات</string>
+ <string name="hint_exercise_details">تفاصيل التمرين أو المشكلة...</string>
+ <string name="likes_zero">إعجاب (0)</string>
+ <string name="comment">تعليق</string>
+ <string name="label_video_tutorial"> فيديو تعليمي / توضيحي</string>
+ <string name="title_study_resolution">الدعم والحلول </string>
+ <string name="remove_photo">إزالة الصورة</string>
+ <string name="welcome_ecosystem_sponsor">أهلاً بك %s!\nهذه المساحة مخصصة لدعم نظام باوباب TD البيئي.</string>
+ <string name="active_badges_format">الشارات النشطة (صالحة لمدة 30 يوماً): %d </string>
+ <string name="rewarded_interstitials_format">الإعلانات البينية المكافأة (صالحة لمدة 30 يوماً): %d</string>
+ <string name="create_story">إنشاء قصة</string>
+ <string name="sent_friend_requests_title">طلبات الصداقة المرسلة</string>
+ <string name="toast_no_sent_friend_requests">لا توجد طلبات صداقة مرسلة</string>
+ <string name="tab_all">الكل</string>
+ <string name="tab_sale">بيع</string>
+ <string name="tab_buy">شراء</string>
+ <string name="tab_services">خدمات</string>
+ <string name="tab_real_estate">عقارات</string>
+ <string name="tab_job">وظائف</string>
+ <string name="adapter_story_yours">قصتك</string>
+ <string name="chooser_select_photos">تحديد الصور</string>
+ <string name="dialog_option_choose_photo">اختيار صورة</string>
+ <string name="dialog_option_multiple_photos">صور متعددة (حتى 10)</string>
+
+ <!-- Profile and UI Layout Extractions -->
+ <string name="btn_add_to_story"> إضافة إلى القصة</string>
+ <string name="tab_reels">ريلز</string>
+ <string name="tab_photos">الصور</string>
+ <string name="tab_events">الفعاليات</string>
+ <string name="section_at_a_glance">لمحة سريعة </string>
+ <string name="user_location_ndjamena">يعيش في نجامينا</string>
+ <string name="user_profession_not_specified">المهنة: غير محددة</string>
+ <string name="hint_email_ellipsis">البريد الإلكتروني...</string>
+ <string name="hint_phone_ellipsis">الهاتف...</string>
+ <string name="section_featured">مميز </string>
+ <string name="title_memories">الذكريات</string>
+ <string name="title_friends">الأصدقاء</string>
+ <string name="btn_see_all">عرض الكل</string>
+ <string name="btn_create_featured_content">إنشاء محتوى مميز</string>
+ <string name="title_all_publications">جميع المنشورات</string>
+ <string name="label_filters">المرشحات</string>
+ <string name="status_active">نشط</string>
+ <string name="placeholder_bio">السيرة الذاتية / الشعار</string>
+ <string name="placeholder_location">يعيش في...</string>
+ <string name="placeholder_profession">المهنة...</string>
+ <string name="placeholder_birthdate">تاريخ الميلاد...</string>
+ <string name="btn_publish">نشر</string>
+ <string name="btn_create_my_profile">إنشاء ملفي الشخصي</string>
+ <string name="hint_date_format_dmy">يوم/شهر/سنة</string>
+ <string name="profile_badge_title">شارة الملف الشخصي</string>
+ <string name="placeholder_username">اسم المستخدم</string>
+ <string name="placeholder_profile_name">اسم الملف الشخصي</string>
+ <string name="label_birth_date">تاريخ الميلاد</string>
+ <string name="not_specified">غير محدد</string>
+ <string name="label_gender">الجنس</string>
+ <string name="label_profession">المهنة</string>
+ <string name="label_district">الحي</string>
+ <string name="label_city">المدينة</string>
+ <string name="label_country">الدولة</string>
+ <string name="label_email">البريد الإلكتروني</string>
+ <string name="label_phone">الهاتف</string>
+ <string name="btn_add">إضافة</string>
+ <string name="btn_message">رسالة</string>
+ <string name="btn_block">حظر</string>
+ <string name="privacy_policy_title">سياسة الخصوصية </string>
+ <string name="btn_i_understand">فهمت</string>
+ <string name="privacy_policy_content">سياسة الخصوصية لـ BAOBABTD\n\n1. جمع البيانات:\nنجمع البيانات المقدمة أثناء التسجيل (البريد الإلكتروني، الاسم، الاسم الأول، صورة الملف الشخصي، الموقع الاختياري).\n\n2. استخدام البيانات:\nتُستخدم معلوماتك لإدارة حسابك، وعرض ملفك الشخصي، وتمكينك من التواصل مع أصدقائك.\n\n3. الإعلانات والشركاء (AdMob و Meta):\nتستخدم التطبيق حزم تطوير البرمجيات Google AdMob و Facebook Login. يمكن استخدام معرفات الإعلانات مجهولة الهوية لتقديم إعلانات ذات صلة.\n\n4. الحماية والأمان:\nيتم تشفير كلمات المرور بشكل آمن (PBKDF2/SHA-256). لا يتم بيع بياناتك أبدًا لأطراف ثالثة.\n\n5. حقوقك:\nيمكنك تغيير إعدادات الخصوصية الخاصة بك أو حذف حسابك في أي وقت من الإعدادات.</string>
+ <string name="btn_manage_posts"> إدارة المنشورات</string>
+ <string name="btn_live"> مباشر</string>
+ <string name="btn_post"> منشور</string>
+ <string name="user2_stats_summary_default">0 من الأصدقاء • 0 من المنشورات</string>
+ <string name="btn_user2_friends"> الأصدقاء</string>
+ <string name="notification_new">جديد</string>
+ <string name="notification_today">اليوم</string>
+ <string name="menu_home">الرئيسية</string>
+ <string name="menu_messages">الرسائل</string>
+ <string name="menu_calls">المكالمات</string>
+ <string name="menu_my_friends">أصدقائي</string>
+ <string name="menu_friend_requests">طلبات الصداقة</string>
+ <string name="menu_my_groups">مجموعاتي</string>
+ <string name="menu_my_page">صفحتي</string>
+ <string name="menu_marketplace_cart">السوق </string>
+ <string name="menu_institutions">المؤسسات والمنشآت</string>
+ <string name="menu_digital_library">المكتبة الرقمية </string>
+ <string name="menu_ai_assistant">مساعد الذكاء الاصطناعي </string>
+ <string name="menu_settings">الإعدادات</string>
+ <string name="menu_ads">الإعلانات</string>
+ <string name="menu_account">الحساب</string>
+ <string name="menu_logout">تسجيل الخروج</string>
+ <string name="btn_personal_dashboard"> لوحة التحكم الشخصية</string>
+ <string name="label_profile_badge">شارة الملف الشخصي</string>
+ <string name="group_total_members_default">إجمالي الأعضاء: 0</string>
+ <string name="group_locked_banner_text"> هذه المجموعة مقفلة من قبل المسؤول. يمكن للمسؤولين فقط إرسال الرسائل.</string>
+ <string name="hello_world">مرحباً بالعالم!</string>
+ <string name="placeholder_price">25,000 فرنك سيفا</string>
+ <string name="native_advanced_title"> إعلان أصلي متقدم</string>
+ <string name="native_advanced_desc">استكشف تنسيق الإعلانات الأصلية التفاعلية المتقدمة</string>
+ <string name="btn_watch_native_ad">مشاهدة الإعلان الأصلي</string>
+ <string name="blocked_users">المستخدمون المحظورون</string>
+ <string name="biometric_login">تسجيل الدخول بالبصمة</string>
+ <string name="biometric_login_desc">تسجيل الدخول بسرعة باستخدام بصمة الإصبع أو التعرف على الوجه</string>
+
+ <!-- Newly extracted hardcoded dialog/UI strings -->
+ <string name="dialog_msg_logout_confirm">هل تريد حقاً تسجيل الخروج؟</string>
+ <string name="dialog_title_report_publication">الإبلاغ عن المنشور</string>
+ <string name="dialog_msg_report_publication">هل تريد الإبلاغ عن هذا المنشور للمسؤولين؟</string>
+ <string name="dialog_title_edit_publication">تعديل المنشور</string>
+ <string name="dialog_msg_delete_publication">هل تريد حقاً حذف هذا المنشور؟</string>
+ <string name="dialog_title_delete_photo">حذف الصورة</string>
+ <string name="dialog_msg_delete_photo">هل تريد حقاً حذف هذه الصورة؟</string>
+ <string name="dialog_title_react_to_post">التفاعل مع المنشور</string>
+ <string name="group_chat_search_title">البحث في المجموعة </string>
+ <string name="group_chat_results_format">النتائج (%d)</string>
+ <string name="selection_count_format">تم تحديد %d</string>
+ <string name="personal_dashboard_title"> لوحة التحكم الشخصية</string>
+ <string name="personal_dashboard_summary">ملخص نشاطك:\n\n</string>
+ <string name="dialog_title_report_publication_moderators">الإبلاغ عن المنشور </string>
+ <string name="dialog_msg_report_publication_moderators">هل تريد الإبلاغ عن هذا المنشور للمشرفين؟</string>
+ <string name="ai_translate_title"> الترجمة باستخدام ذكاء جيميني الاصطناعي</string>
+ <string name="ai_translation_title_format"> ترجمة الذكاء الاصطناعي (%s)</string>
+ <string name="ai_exercise_assistant_title"> مساعد تمارين الذكاء الاصطناعي جيميني</string>
+ <string name="ai_detailed_solution_title"> حل مفصل (ذكاء اصطناعي)</string>
+ <string name="security_verification_title"> التحقق من الحساب مطلوب</string>
+ <string name="security_verification_msg">لضمان أمان مجتمع BaobabTD ومنع البريد العشوائي، يلزم التحقق من حسابك.</string>
+ <string name="story_add_music">إضافة موسيقى</string>
+ <string name="story_music_suggestions">اكتشف الاقتراحات</string>
+ <string name="news">أخبار</string>
+ <string name="results">نتائج</string>
+ <string name="events">فعاليات</string>
+ <string name="already_friends">أصدقاء بالفعل</string>
+ <string name="dialog_option_take_photo">التقاط صورة</string>
+ <string name="dialog_option_record_video">تسجيل فيديو</string>
+ <string name="update">تحديث</string>
+ <string name="title_global_search">بحث شامل </string>
+ <string name="hint_global_search">البحث في المنشورات، الأصدقاء، الإعلانات...</string>
+ <string name="title_saved_posts">المنشورات المحفوظة </string>
+ <string name="toast_photo_captured">تم التقاط الصورة بنجاح!</string>
+ <string name="toast_video_recorded">تم تسجيل الفيديو بنجاح!</string>
+ <string name="toast_camera_start_error">خطأ في بدء تشغيل الكاميرا</string>
+ <string name="toast_video_record_error">خطأ في بدء تسجيل الفيديو</string>
+ <string name="label_old_email">البريد الإلكتروني القديم: </string>
+ <string name="toast_enter_new_email">الرجاء إدخال عنوان بريد إلكتروني جديد</string>
+ <string name="toast_email_must_be_different">يجب أن يكون البريد الإلكتروني الجديد مختلفاً عن البريد القديم!</string>
+ <string name="btn_register">إنشاء حساب</string>
+ <string name="institution_follow_format">أنت تتابع %s</string>
+ <string name="institution_unfollow">تم إلغاء المتابعة</string>
+ <string name="institution_no_phone">لا يوجد رقم هاتف متاح</string>
+ <string name="institution_call_error">تعذر إجراء المكالمة</string>
+ <string name="institution_map_error">تعذر فتح الخريطة</string>
+ <string name="status_available_msg">الحالة: متوفر</string>
+ <string name="status_reserved_msg">الحالة: محجوز</string>
+ <string name="status_sold_msg">الحالة: تم البيع</string>
+ <string name="msg_display_favorites">عرض المفضلة </string>
+ <string name="msg_all_items">جميع العناصر</string>
+ <string name="btn_apply">تطبيق</string>
+ <string name="rating_5"> (5/5 - ممتاز)</string>
+ <string name="rating_4"> (4/5 - جيد جداً)</string>
+ <string name="rating_3"> (3/5 - جيد)</string>
+ <string name="rating_2"> (2/5 - متوسط)</string>
+ <string name="rating_1"> (1/5 - ضعيف)</string>
+ <string name="btn_liked">معجب </string>
+ <string name="toast_reaction_updated">تم تحديث التفاعل!</string>
+ <string name="btn_call">اتصال</string>
+ <string name="btn_navigation">الاتجاهات </string>
+ <string name="btn_follow">متابعة </string>
+ <string name="btn_following">متابع </string>
+ <string name="hint_image_link_optional">رابط الصورة (اختياري)</string>
+ <string name="hint_doc_link_optional">رابط المستند / PDF (اختياري)</string>
+ <string name="hint_date_location">التاريخ والمكان (مثال: السبت 3 عصراً، القاعة أ)</string>
+ <string name="restore">استعادة</string>
+ <string name="title_trash_books">سلة كتب</string>
+ <string name="dialog_title_delete_permanent">حذف نهائي</string>
+ <string name="msg_confirm_delete_book_permanent">هذا الإجراء لا رجعة فيه. هل تريد حذف هذا الكتاب نهائياً؟</string>
+ <string name="dialog_title_empty_trash">إفراغ السلة</string>
+ <string name="msg_confirm_empty_trash">هل تريد حذف جميع الكتب من السلة نهائياً؟</string>
+ <string name="btn_empty">إفراغ</string>
+ <string name="format_study_details">التفاصيل (%d رد)</string>
+ <string name="format_deleted_by">تم الحذف بواسطة %s</string>
+ <string name="label_deleted_user">مستخدم محذف</string>
+ <string name="label_deleted_comment">تعليق محذف</string>
+ <string name="action_hide_replies">إخفاء الردود</string>
+ <string name="format_show_replies">عرض %d ردود</string>
+ <string name="format_more_comments">عرض %d تعليقات إضافية</string>
+ <string name="format_marketplace_provider">المزود: %s</string>
+ <string name="format_marketplace_recruiter">المسؤول عن التوظيف: %s</string>
+ <string name="format_marketplace_owner">المالك: %s</string>
+ <string name="hint_search_country">البحث عن دولة أو رمز (+235)...</string>
+ <string name="msg_confirm_report_post">هل تريد الإبلاغ عن هذا المنشور؟</string>
+ <string name="dialog_title_edit_comment">تعديل التعليق</string>
+ <string name="dialog_title_report_comment">الإبلاغ عن التعليق</string>
+ <string name="msg_confirm_report_comment">هل تريد الإبلاغ عن هذا التعليق؟</string>
+ <string name="hint_report_reason_example">سبب الإبلاغ (مثال: محتوى غير لائق)</string>
+
+    <!-- Newly extracted hardcoded UI strings -->
+    <string name="login_connect_to_continue">تسجيل الدخول للمتابعة</string>
+    <string name="profile_birthdate_gender">تاريخ الميلاد والجنس</string>
+    <string name="filter_all">الكل</string>
+    <string name="exam_bepc">BEPC</string>
+    <string name="exam_bac">BAC</string>
+    <string name="exam_ena">ENA</string>
+    <string name="exam_iusta">IUSTA</string>
+    <string name="exam_contests">مسابقات</string>
+    <string name="exam_universities">جامعات</string>
+    <string name="learning_path_title">🧭 مسار التعلم (الموضوع الرئيسي)</string>
+    <string name="my_activity_history">نشاطي والتاريخ</string>
+    <string name="profile_publications">المنشورات</string>
+    <string name="profile_friends">الأصدقاء</string>
+    <string name="profile_stories">القصص</string>
+    <string name="profile_photos">الصور</string>
+    <string name="continue_reading">📖 متابعة</string>
+    <string name="generate_ai_quiz">🤖 إنشاء اختبار بالذكاء الاصطناعي</string>
+    <string name="btn_send">إرسال</string>
+    <string name="modify">تعديل</string>
+    <string name="do_exam">إجراء الاختبار</string>
+    <string name="create_quiz">إنشاء اختبار</string>
+    <string name="pdf_subject">موضوع PDF</string>
+    <string name="correction">التصحيح</string>
+    <string name="comments">تعليقات</string>
+    <string name="explore">استكشاف</string>
+
+    <!-- Java classes extracted strings -->
+    <string name="exam_launch_mode_format">إطلاق وضع الاختبار: %s</string>
+    <string name="exam_open_pdf_format">فتح موضوع PDF: %s</string>
+    <string name="exam_open_correction_format">فتح التصحيح: %s</string>
+    <string name="exam_generate_ai_quiz_format">إنشاء اختبار ذكاء اصطناعي بناءً على: %s</string>
+    <string name="path_dialog_title_format">المسار: %s</string>
+    <string name="path_dialog_msg_format">%s\n\nالتقدم الحالي: %d%%\n\nماذا تريد أن تفعل؟</string>
+    <string name="btn_resume_course">استئناف الدورة</string>
+    <string name="toast_opening_path">جاري فتح المسار...</string>
+    <string name="btn_view_annales">عرض الامتحانات السابقة</string>
+    <string name="toast_opening_annales">جاري فتح امتحانات المسار...</string>
+    <string name="pdf_offline_cache_toast">وضع عدم الاتصال (من الذاكرة المؤقتة)</string>
+    <string name="quiz_ai_dialog_hint">أدخل موضوعاً أو عنوان درس (مثل: رياضيات البكالوريا)...</string>
+    <string name="quiz_btn_generate">إنشاء</string>
+    <string name="quiz_toast_topic_required">يرجى إدخال موضوع</string>
+    <string name="quiz_toast_generating">جاري إنشاء الاختبار بواسطة جيميني...</string>
+    <string name="quiz_dialog_title_generated">تم إنشاء اختبار الذكاء الاصطناعي</string>
+    <string name="quiz_toast_error_format">خطأ الذكاء الاصطناعي: %s</string>
+    <string name="title_edit_ad">تعديل الإعلان</string>
+    <string name="title_pdf_reader">قارئ PDF 📖</string>
+
+    <!-- ChatActivity extracted strings -->
+    <string name="share_contact_chooser">مشاركة الاتصال عبر</string>
+    <string name="chat_disappearing_messages_title">الرسائل المختفية</string>
+    <string name="chat_disappearing_toast_format">الرسائل المختفية: %s</string>
+    <string name="chat_typing_indicator_switch">إظهار مؤشر الكتابة</string>
+    <string name="chat_typing_indicator_title">مؤشر الكتابة</string>
+    <string name="chat_typing_enabled_toast">تم تفعيل مؤشر الكتابة</string>
+    <string name="chat_typing_disabled_toast">تم إيقاف مؤشر الكتابة</string>
+    <string name="chat_encryption_title">🔒 تشفير تام من البداية إلى النهاية</string>
+    <string name="chat_encryption_msg">الرسائل والمكالمات المتبادلة في هذه المحادثة محمية بتشفير تام. لا يمكن لأي شخص خارج هذه المحادثة، ولا حتى BaobabTD، قراءتها أو الاستماع إليها.</string>
+    <string name="chat_block_user_title_format">حظر %s؟</string>
+    <string name="chat_block_user_default">هذا المستخدم</string>
+    <string name="chat_block_user_msg">لن تتلقى بعد الآن رسائل أو مكالمات منه.</string>
+    <string name="chat_action_block">حظر</string>
+    <string name="chat_user_blocked_toast">تم حظر المستخدم</string>
+    <string name="chat_restrict_user_title">تقييد هذا المستخدم</string>
+    <string name="chat_restrict_user_msg">التقييد يحد من رؤية نشاطه دون حظره مباشرة.</string>
+    <string name="chat_action_restrict">تقييد</string>
+    <string name="chat_user_restricted_toast">تم تقييد المستخدم</string>
+    <string name="chat_report_conversation_title">الإبلاغ عن المحادثة</string>
+    <string name="chat_report_reason_hint">سبب الإبلاغ...</string>
+    <string name="chat_report_success_toast">تم إرسال البلاغ إلى المسؤولين</string>
+    <string name="offline_message_saved_toast">وضع عدم الاتصال: تم حفظ الرسالة محلياً!</string>
+
+    <!-- GroupChatActivity extracted strings -->
+    <string name="group_chat_blocked_toast">المحادثات في هذه المجموعة محظورة 🚫</string>
+    <string name="group_chat_locked_admin_toast">المجموعة مقفلة من قبل المسؤول 🔒</string>
+    <string name="group_chat_recording_cancelled">تم إلغاء التسجيل</string>
+    <string name="group_chat_voice_call_configuring">مكالمة صوتية قيد الإعداد</string>
+    <string name="group_chat_video_call_configuring">مكالمة فيديو قيد الإعداد</string>
+
+</resources>

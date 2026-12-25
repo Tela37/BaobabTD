@@ -1,0 +1,2319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- ============================================================ -->
+    <!-- General Application -->
+    <!-- ============================================================ -->
+    <string name="app_name">BaobabTD</string>
+    <string name="app_title_login">Baobab TD</string>
+    <string name="cd_logo_baobab">Logo Baobab</string>
+    <string name="or_divider">OU</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="accept">Accepter</string>
+    <string name="decline">Refuser</string>
+    <string name="remove">Retirer</string>
+    <string name="add">Ajouter</string>
+    <string name="send">Envoyer</string>
+    <string name="publish">Publier</string>
+    <string name="publish_action">Publier</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="welcome_user">Bienvenue %s</string>
+    <string name="action_search">Rechercher</string>
+    <string name="new_conversation">Nouvelle conversation</string>
+    <string name="select_contact">Sélectionner un contact</string>
+
+    <!-- ============================================================ -->
+    <!-- Class LoginActivity & layout activity_login.xml -->
+    <!-- ============================================================ -->
+    <string name="hint_email_telephone">Email ou téléphone</string>
+    <string name="hint_email_or_phone">Email ou Téléphone</string>
+    <string name="toast_phone_verification_required">Vérification du numéro de téléphone requise</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="forgot_password">Mot de passe oublié?</string>
+    <string name="login_button">Se connecter</string>
+    <string name="create_account_button">Créer un compte</string>
+    <string name="login_with_google">Se connecter avec Google</string>
+    <string name="login_with_facebook">Se connecter avec Facebook</string>
+    <string name="label_select_language">Langue / Language / اللغة:</string>
+    <string name="toast_invalid_credentials">Email ou mot de passe incorrect</string>
+    <string name="toast_email_required">Email requis</string>
+    <string name="toast_no_account_email">Aucun compte associé à cet email</string>
+    <string name="toast_password_reset_success">Mot de passe réinitialisé avec succès</string>
+    <string name="toast_password_reset_error">Erreur de réinitialisation</string>
+    <string name="toast_google_email_error">Impossible de récupérer l\'email Google</string>
+    <string name="toast_google_cancel">Connexion Google annulée ou indisponible (%d)</string>
+    <string name="toast_social_login_error">Erreur lors de la connexion sociale</string>
+
+    <!-- Facebook Config -->
+    <string name="facebook_app_id">1364686782246432</string>
+    <string name="facebook_client_token">38d731bf0e763f7ff0223a8fa8c0282e</string>
+    <string name="fb_login_protocol_scheme">fb1364686782246432</string>
+
+    <!-- LoginActivity additions -->
+    <string name="btn_continue">Continuer</string>
+    <string name="validate_code">Valider</string>
+    <string name="login_biometric_cancelled">Connexion par empreinte annulée</string>
+    <string name="login_reset_email_hint">Entrez votre adresse email</string>
+    <string name="login_forgot_password_title">Mot de passe oublié?</string>
+    <string name="login_forgot_password_msg">Entrez l\'adresse email de votre compte pour réinitialiser votre mot de passe.</string>
+    <string name="login_toast_email_required">Email requis</string>
+    <string name="login_toast_no_account_associated">Aucun compte associé à cet email</string>
+    <string name="login_new_password_hint">Nouveau mot de passe</string>
+    <string name="login_reset_password_title">Réinitialiser le mot de passe</string>
+    <string name="login_account_prefix">Compte: </string>
+    <string name="login_btn_reset">Réinitialiser</string>
+    <string name="login_google_email_error">Impossible de récupérer l\'email Google</string>
+    <string name="login_google_sha1_error">Erreur Google (%d): L\'empreinte SHA-1 de l\'application doit être ajoutée sur Firebase Console.</string>
+    <string name="login_google_cancelled">Connexion Google annulée</string>
+    <string name="login_google_unavailable">Connexion Google indisponible (Code: %d)</string>
+    <string name="login_google_user_default">Utilisateur Google</string>
+    <string name="login_facebook_user_default">Utilisateur Facebook</string>
+    <string name="login_facebook_profile_error">Erreur de traitement profil Facebook</string>
+    <string name="login_facebook_auth_error_format">Échec authentification Firebase Facebook: %s</string>
+    <string name="login_facebook_error_format">Erreur Facebook: %s</string>
+    <string name="login_social_error">Erreur lors de la connexion sociale</string>
+    <string name="login_security_alert_format">Alerte de sécurité: Connexion suspecte depuis un nouvel appareil (%s)</string>
+    <string name="login_security_notification_format">Connexion suspecte détectée depuis l\'appareil %s</string>
+    <string name="login_email_not_verified">Votre email n\'est pas vérifié. Un e-mail de vérification a été envoyé.</string>
+    <string name="login_biometric_success_format">Connexion biométrique réussie! Bienvenue %s</string>
+    <string name="login_biometric_no_account">Aucun compte enregistré pour la connexion biométrique. Veuillez vous connecter avec votre mot de passe.</string>
+    <string name="login_activity_context_required">Contexte d\'activité requis pour la vérification</string>
+    <string name="verify_whatsapp">Vérifier via WhatsApp</string>
+    <string name="verify_sms_otp">Vérifier via SMS OTP (Firebase)</string>
+    <string name="login_verify_phone_title_format">Vérification du numéro (%s)</string>
+    <string name="login_whatsapp_code_msg_format">Code de vérification BaobabTD: %s</string>
+    <string name="login_whatsapp_open_error">Impossible d\'ouvrir WhatsApp</string>
+    <string name="login_sms_sending_format">Envoi du code SMS de vérification au %s...</string>
+    <string name="login_sms_verified_success">Numéro vérifié avec succès par SMS!</string>
+    <string name="login_auto_verify_failed">Échec de la vérification automatique</string>
+    <string name="login_sms_send_error_format">Erreur d\'envoi SMS: %s</string>
+    <string name="login_sms_sent_success">Code SMS envoyé avec succès!</string>
+    <string name="login_enter_4_digit_code">Entrez le code à 4 chiffres</string>
+    <string name="login_enter_whatsapp_code_title">Saisir le code WhatsApp</string>
+    <string name="login_enter_whatsapp_code_msg">Un code a été envoyé sur WhatsApp. Saisissez le code ci-dessous:</string>
+    <string name="login_phone_verified_whatsapp_success">Numéro de téléphone vérifié avec succès! </string>
+    <string name="login_code_incorrect">Code incorrect. Veuillez réessayer.</string>
+    <string name="login_enter_6_digit_code">Entrez le code à 6 chiffres</string>
+    <string name="login_sms_otp_verification_title">Vérification SMS OTP (Firebase)</string>
+    <string name="login_sms_otp_verification_msg">Saisissez le code à 6 chiffres reçu par SMS:</string>
+    <string name="login_code_invalid">Code invalide</string>
+    <string name="login_phone_verified_auth_success">Numéro de téléphone vérifié et authentifié avec succès! </string>
+    <string name="login_code_incorrect_or_expired">Code de vérification incorrect ou expiré.</string>
+
+
+    <!-- ============================================================ -->
+    <!-- Class RegisterActivity & layout activity_register.xml -->
+    <!-- ============================================================ -->
+    <string name="hint_confirm_password">Confirmer le mot de passe</string>
+    <string name="terms_privacy_agreement">En vous inscrivant, vous acceptez notre\nPolitique de confidentialité </string>
+    <string name="already_have_account">J\'ai déjà un compte</string>
+    <string name="toast_password_too_short">Le mot de passe doit faire au moins 4 caractères</string>
+    <string name="toast_passwords_dont_match">Les mots de passe ne correspondent pas</string>
+    <string name="title_create_account">Créer un compte</string>
+    <string name="default_country_chad"> Tchad (+235)</string>
+    <string name="country_code_detected">Indicatif pays détecté</string>
+    <string name="toast_verification_email_sent">Un e-mail de vérification a été envoyé à votre adresse </string>
+    <string name="toast_cloud_register_error">Erreur d\'inscription Cloud</string>
+    <string name="toast_fb_login_cancelled">Connexion Facebook annulée</string>
+    <string name="toast_fb_error">Erreur Facebook: </string>
+    <string name="toast_fb_profile_error">Erreur de traitement profil Facebook</string>
+    <string name="toast_fb_auth_error">Échec authentification Firebase Facebook: %s</string>
+    <string name="default_facebook_user">Utilisateur Facebook</string>
+    <string name="default_google_user">Utilisateur Google</string>
+    <string name="btn_register">S\'inscrire</string>
+
+    <!-- ============================================================ -->
+    <!-- Class CreateProfileActivity & layout activity_create_profile.xml -->
+    <!-- ============================================================ -->
+    <string name="create_profile_title">Créer mon Profil</string>
+    <string name="btn_create_profile">Créer mon profil</string>
+    <string name="hint_last_name">Nom</string>
+    <string name="hint_first_name">Prénom</string>
+    <string name="hint_dob_gender">Date de naissance et Sexe</string>
+    <string name="dob_placeholder">jour/mois/année</string>
+    <string name="hint_profession">Profession</string>
+    <string name="hint_bio">Bio</string>
+    <string name="hint_relationship_status">Situation amoureuse</string>
+    <string name="hint_phone">Téléphone</string>
+    <string name="hint_neighborhood">Quartier</string>
+    <string name="hint_city">Ville</string>
+    <string name="hint_country">Pays</string>
+    <string name="toast_crop_error">Erreur lors du recadrage</string>
+    <string name="toast_profile_created">Profil créé avec succès</string>
+    <string name="toast_profile_create_error">Erreur lors de la création du profil</string>
+
+    <!-- ============================================================ -->
+    <!-- Class Mise_a_jour_Activity & layout activity_mise_a_jour.xml -->
+    <!-- ============================================================ -->
+    <string name="update_profile_title">Modifier mon Profil</string>
+    <string name="btn_edit_profile">Modifier le profil</string>
+    <string name="toast_profile_updated">Profil mis à jour</string>
+    <string name="toast_profile_update_error">Erreur lors de la mise à jour</string>
+
+    <!-- ============================================================ -->
+    <!-- Class ParametreActivity & layout activity_parametre.xml -->
+    <!-- ============================================================ -->
+    <string name="lang_fr"> FR</string>
+    <string name="lang_en"> EN</string>
+    <string name="lang_ar"> AR</string>
+    <string name="lang_zh"> ZH</string>
+    <string name="verify_email">Vérification de l\'e-mail</string>
+    <string name="change_phone">Changer mon numéro</string>
+    <string name="verify_phone">Vérifier numéro de téléphone</string>
+    <string name="blocked_users">Utilisateurs bloqués</string>
+    <string name="biometric_login">Connexion biométrique</string>
+    <string name="biometric_login_desc">Se connecter rapidement avec l\'empreinte digitale ou le visage</string>
+    <string name="demande_certificatioon">Demander la certification </string>
+    <string name="certification_in_progress">Certification en cours</string>
+    <string name="verified_account">Compte certifié</string>
+
+    <!-- ============================================================ -->
+    <!-- Helper Strings -->
+    <!-- ============================================================ -->
+    <string name="biometric_auth_cancelled">Authentification biométrique annulée</string>
+    <string name="biometric_unlocked_success">Déverrouillé avec succès </string>
+    <string name="biometric_not_recognized">Empreinte ou visage non reconnu</string>
+    <string name="biometric_unlock_title">Déverrouillage biométrique </string>
+    <string name="biometric_unlock_subtitle">Scannez votre empreinte digitale ou votre visage</string>
+    <string name="biometric_use_pin">Utiliser le code PIN</string>
+    <string name="search_country_hint">Rechercher un pays ou indicatif (+235)...</string>
+    <string name="select_country_title">Sélectionner votre pays </string>
+    <string name="gemini_provide_subject">Veuillez fournir un sujet ou des détails.</string>
+    <string name="gemini_no_messages">Aucun message à résumer.</string>
+    <string name="gemini_empty_text">Texte vide.</string>
+    <string name="gemini_suspicious_content">Contenu suspect ou inapproprié détecté par l\'IA Gemini</string>
+    <string name="gemini_content_verified">Contenu vérifié et conforme</string>
+    <string name="gemini_translating">Traduction en </string>
+    <string name="gemini_exercise_assistant">Assistant d\'Exercice IA Gemini</string>
+    <string name="gemini_exercise_hint">Collez l\'énoncé de votre exercice ou question de cours...</string>
+
+    <!-- ============================================================ -->
+    <!-- Menu Strings -->
+    <!-- ============================================================ -->
+    <string name="menu_private_chats">Conversations privées </string>
+    <string name="menu_settings">Paramètres</string>
+    <string name="menu_home">Accueil</string>
+    <string name="menu_friends">Amis</string>
+    <string name="menu_library">Bibliothèque</string>
+    <string name="menu_marketplace">Marketplace</string>
+    <string name="menu_profile">Profil</string>
+    <string name="menu_messages">Messages</string>
+    <string name="menu_calls">Appels</string>
+    <string name="menu_my_friends">Mes Amis</string>
+    <string name="menu_friend_requests">Demandes d\'ami</string>
+    <string name="menu_my_groups">Mes Groupes</string>
+    <string name="menu_my_page">Ma Page</string>
+    <string name="menu_marketplace_cart">Marketplace </string>
+    <string name="menu_institutions">Institutions &amp; Établissements</string>
+    <string name="menu_digital_library">Bibliothèque Numérique </string>
+    <string name="menu_ai_assistant">Assistant IA </string>
+    <string name="menu_ads">Publicités</string>
+    <string name="menu_account">Compte</string>
+    <string name="menu_logout">Déconnexion</string>
+    <string name="menu_notifications">Notifications</string>
+    <string name="menu_open_external">Ouvrir en externe</string>
+    <string name="menu_fullscreen">Plein écran</string>
+
+    <!-- ============================================================ -->
+    <!-- Class AcceuilActivity & layout activity_acceuil.xml -->
+    <!-- ============================================================ -->
+    <string name="navigation_drawer_open">Ouvrir le menu navigation</string>
+    <string name="navigation_drawer_close">Fermer le menu navigation</string>
+    <string name="feed_placeholder">À quoi pensez-vous?</string>
+    <string name="label_sensitive_image"> Marquer l\'image comme sensible (flouter avec confirmation)</string>
+    <string name="toast_empty_post">Écrivez un texte ou sélectionnez une photo/vidéo</string>
+    <string name="toast_post_shared">Publication partagée!</string>
+    <string name="toast_story_published">Story publiée!</string>
+    <string name="toast_story_prep_error">Erreur lors de la préparation de la story</string>
+    <string name="toast_publish_error">Erreur lors de la publication</string>
+    <string name="toast_post_saved_offline">Aucune connexion. Votre publication a été enregistrée et sera envoyée automatiquement une fois connecté! </string>
+    <string name="toast_offline_posts_synced">Publications enregistrées hors-ligne envoyées avec succès! </string>
+    <string name="toast_logout_success">Déconnexion réussie</string>
+
+    <!-- ============================================================ -->
+    <!-- Class ProfileActivity & layout activity_profile.xml -->
+    <!-- ============================================================ -->
+    <string name="mon_profile">Mon Profil</string>
+    <string name="deconnexion">Déconnexion</string>
+    <string name="bref_details">Brefs détails</string>
+    <string name="btn_posts_count">Post(s)</string>
+    <string name="btn_friends_count">Ami(e)s</string>
+    <string name="btn_blocked_count">Bloqué(s)</string>
+    <string name="hint_full_name">Nom et prénom</string>
+    <string name="hint_dob_and_gender">Date de naissance et genre</string>
+    <string name="hint_gender_placeholder">sexe</string>
+    <string name="hint_bio_or_quote">Bio ou citation</string>
+
+    <!-- ============================================================ -->
+    <!-- Class ChatActivity & layout activity_chat.xml -->
+    <!-- ============================================================ -->
+    <string name="chat_title">Discussion</string>
+    <string name="status_online">En ligne</string>
+    <string name="status_typing">En train d\'écrire...</string>
+    <string name="cancel_reply">Annuler la réponse</string>
+    <string name="attach_photo">Joindre une photo</string>
+    <string name="attach_video">Joindre une vidéo</string>
+    <string name="record_audio">Enregistrer un message vocal</string>
+    <string name="hint_write_message">Message</string>
+    <string name="char_counter">0/500</string>
+    <string name="toast_recording_audio">Enregistrement vocal... Appuyez de nouveau pour envoyer </string>
+    <string name="toast_mic_start_error">Erreur démarrage micro</string>
+    <string name="toast_audio_sent">Message vocal envoyé</string>
+    <string name="toast_audio_record_error">Erreur enregistrement audio</string>
+    <string name="toast_audio_playing">Lecture audio</string>
+    <string name="toast_audio_play_error">Lecture audio impossible</string>
+    <string name="toast_enter_message">Saisissez un message</string>
+    <string name="toast_image_prep_error">Erreur lors de la préparation de l\'image</string>
+    <string name="toast_image_send_error">Erreur lors de l\'envoi de l\'image</string>
+    <string name="toast_max_photos">Seules les 10 premières photos ont été envoyées</string>
+    <string name="toast_photos_sent">Photos envoyées avec succès</string>
+    <string name="toast_photos_send_error">Erreur lors de l\'envoi des photos</string>
+    <string name="toast_video_save_error">Erreur lors de l\'enregistrement de la vidéo</string>
+    <string name="toast_mic_permission_denied">Permission microphone refusée</string>
+
+    <!-- ============================================================ -->
+    <!-- Class CommenterActivity & layout activity_commenter.xml -->
+    <!-- ============================================================ -->
+    <string name="title_comments">Commentaires</string>
+    <string name="header_comments">Commentaires</string>
+    <string name="toast_post_not_found">Publication introuvable</string>
+    <string name="toast_enter_comment">Écrivez un commentaire</string>
+    <string name="toast_comment_added">Commentaire ajouté</string>
+    <string name="toast_comment_add_error">Erreur lors de l\'ajout du commentaire</string>
+    <string name="toast_post_reported">Publication signalée aux modérateurs</string>
+    <string name="toast_report_error">Erreur lors du signalement</string>
+
+    <!-- ============================================================ -->
+    <!-- Class ParametreActivity & layout activity_parametre.xml -->
+    <!-- ============================================================ -->
+    <string name="title_settings">Paramètres</string>
+    <string name="general_preferences">Préférences générales</string>
+    <string name="language_setting_title">Langue d\'affichage </string>
+    <string name="language_setting_desc">Sélectionnez la langue de l\'application</string>
+    <string name="online_presence">Présence en ligne </string>
+    <string name="online_presence_desc">Afficher l\'icône verte lorsque vous êtes actif</string>
+    <string name="notifications_title">Notifications </string>
+    <string name="notifications_desc">Recevoir les alertes de nouveaux messages</string>
+    <string name="dark_mode">Mode Sombre / Nuit </string>
+    <string name="dark_mode_desc">Basculer vers le thème sombre applicatif</string>
+    <string name="enable_ads">Activer les publicités </string>
+    <string name="enable_ads_desc">Afficher les annonces bannières et natives</string>
+    <string name="security_account">Sécurité &amp; Compte</string>
+    <string name="change_email">Modifier mon adresse e-mail</string>
+    <string name="change_password">Modifier mon mot de passe</string>
+    <string name="privacy_policy">Politique de confidentialité </string>
+    <string name="app_update_available">Mise à jour disponible </string>
+    <string name="privacy_settings">Confidentialité (Masquer mes infos)</string>
+    <string name="private_profile_mode">Mode Profil Privé </string>
+    <string name="private_profile_desc">Masquer mes données personnelles (Email, Date de naissance, Localisation, Tél) par ********</string>
+    <string name="hide_email">Masquer l\'adresse e-mail </string>
+    <string name="hide_dob">Masquer date de naissance </string>
+    <string name="hide_location">Masquer quartier, ville et pays </string>
+    <string name="admin_panel_setting">Panneau d\'Administration </string>
+    <string name="delete_account">Supprimer mon compte</string>
+    <string name="toast_privacy_saved">Paramètres de confidentialité enregistrés</string>
+    <string name="toast_account_deleted">Compte supprimé avec succès</string>
+    <string name="toast_account_delete_error">Impossible de supprimer le compte</string>
+    <string name="toast_email_updated">E-mail mis à jour</string>
+    <string name="toast_email_in_use">Cet e-mail est déjà utilisé</string>
+    <string name="toast_fields_incomplete">Champs incomplets</string>
+    <string name="toast_current_password_incorrect">Mot de passe actuel incorrect</string>
+    <string name="toast_password_changed">Mot de passe modifié</string>
+
+    <!-- ============================================================ -->
+    <!-- Class AdminActivity & layout activity_admin.xml -->
+    <!-- ============================================================ -->
+    <string name="admin_panel_title">Panneau d\'Administration</string>
+    <string name="tab_reports">Signalements</string>
+    <string name="tab_users">Utilisateurs</string>
+    <string name="switch_show_admin_controls">Afficher \'Rétrograder\' &amp; \'Limiter Partage\'</string>
+    <string name="admin_announcement_hint">Entrez l\'information générale ou mise à jour...</string>
+    <string name="admin_publierUpdate">Publier une mise à jour </string>
+    <string name="publish_video_action">Publier une vidéo</string>
+    <string name="toast_access_denied">Accès refusé - Réservé aux administrateurs </string>
+
+    <!-- ============================================================ -->
+    <!-- Class AmiActivity & layout activity_ami.xml -->
+    <!-- ============================================================ -->
+    <string name="title_my_friends">Mes Amis</string>
+    <string name="btn_find_new_friends">Trouver de nouveaux amis</string>
+    <string name="friends_received_requests">Demandes d\'amis reçues</string>
+    <string name="header_friend_suggestions">Suggestions de nouvelles connaissances</string>
+    <string name="my_friends_list">Liste de mes amis</string>
+    <string name="search_friends">Rechercher dans mes amis...</string>
+
+    <!-- ============================================================ -->
+    <!-- Class Groupes (GroupListActivity, CreateGroupActivity, GroupChatActivity, GroupSettingsActivity) -->
+    <!-- ============================================================ -->
+    <string name="title_my_groups">Mes Groupes</string>
+    <string name="info_group_min_friends">ℹVous devez posséder au moins 2 amis dans votre liste pour pouvoir créer un groupe.</string>
+    <string name="empty_groups">Aucun groupe pour le moment</string>
+    <string name="title_create_group">Créer un nouveau groupe</string>
+    <string name="hint_group_name_input">Nom du groupe...</string>
+    <string name="label_select_group_members">Sélectionner des membres depuis vos amis:</string>
+    <string name="btn_create_group_action">Créer le groupe</string>
+    <string name="title_group_management">Gestion du Groupe </string>
+    <string name="header_group_info">Informations du Groupe</string>
+    <string name="msg_group_locked"> Ce groupe est verrouillé par l\'administrateur. Seuls les administrateurs peuvent envoyer des messages.</string>
+    <string name="group_chat_default_name">Nom du groupe</string>
+    <string name="group_members_placeholder">Membres...</string>
+    <string name="group_settings_desc">Paramètres du groupe</string>
+    <string name="hint_group_message">Écrire un message de groupe...</string>
+    <string name="lock_group">Verrouiller le groupe </string>
+    <string name="lock_group_desc">Seuls les administrateurs pourront envoyer des messages</string>
+    <string name="voice_messages_title">Messages vocaux</string>
+    <string name="voice_messages_desc">Permettre aux membres d\'envoyer des audios</string>
+    <string name="group_members_title">Membres du Groupe</string>
+    <string name="add_friends_to_group">Ajouter des amis au groupe</string>
+    <string name="clear_group_chat">Effacer l\'historique du groupe</string>
+    <string name="toast_min_friends_group">Vous devez posséder au moins 2 amis pour créer un groupe.</string>
+    <string name="toast_select_friend_group">Veuillez sélectionner au moins 1 ami à ajouter au groupe</string>
+    <string name="toast_group_created">Groupe créé avec succès! </string>
+    <string name="toast_group_create_error">Erreur lors de la création du groupe</string>
+    <string name="toast_voice_disabled">Les messages vocaux ont été désactivés par l\'administrateur </string>
+    <string name="error_group_name_required">Le nom du groupe est requis</string>
+
+    <!-- ============================================================ -->
+    <!-- Class CallActivity & layout activity_call.xml -->
+    <!-- ============================================================ -->
+    <string name="label_video_active">Flux Vidéo Actif (Caméra)</string>
+    <string name="label_me">Moi</string>
+    <string name="label_contact_name">Nom du correspondant</string>
+    <string name="label_ringing">Sonnerie...</string>
+    <string name="cd_mute">Muet</string>
+    <string name="cd_hangup">Raccrocher</string>
+    <string name="cd_camera">Caméra</string>
+    <string name="toast_call_ended">Appel terminé</string>
+    <string name="toast_call_permissions_required">Permissions audio/caméra requises pour l\'appel</string>
+
+    <!-- ============================================================ -->
+    <!-- Class PubliciteActivity & layout activity_publicite.xml -->
+    <!-- ============================================================ -->
+    <string name="title_ads_partners">Publicités &amp; Partenaires</string>
+    <string name="sponsored_space">Espace Sponsorisé</string>
+    <string name="sponsored_ad">Annonce sponsorisée</string>
+    <string name="ad_fullscreen_msg">Vous pouvez visionner une annonce plein écran si vous le souhaitez.</string>
+    <string name="watch_ad">Visionner une annonce</string>
+    <string name="rewarded_video">Vidéo Récompensée</string>
+    <string name="rewarded_video_desc">Regardez la vidéo complète pour obtenir votre badge de profil.</string>
+    <string name="watch_rewarded_video">Regarder la vidéo récompensée (+1 Badge)</string>
+    <string name="rewards_obtained">Récompenses obtenues: 0 </string>
+    <string name="sponsor_info">Bienvenue dans l\'espace dédié aux annonces et partenaires.\nLes publicités nous permettent de maintenir l\'application gratuite.</string>
+
+    <!-- ============================================================ -->
+    <!-- Class NotificationActivity & layout activity_notification.xml -->
+    <!-- ============================================================ -->
+    <string name="title_notifications">Notifications </string>
+    <string name="cd_no_notifications">Aucune notification</string>
+    <string name="no_notifications">Aucune notification pour le moment</string>
+    <string name="toast_notifications_read">Toutes les notifications ont été marquées comme lues</string>
+
+    <!-- ============================================================ -->
+    <!-- Adapters & Item Layouts -->
+    <!-- ============================================================ -->
+    <string name="btn_like_action">J\'aime</string>
+    <string name="btn_share_action">Partager</string>
+    <string name="btn_report_action">Signaler</string>
+    <string name="label_author">Auteur</string>
+    <string name="label_just_now">À l\'instant</string>
+    <string name="label_reply_to_user">En réponse à Utilisateur...</string>
+    <string name="friend_name_placeholder">Nom de l\'ami</string>
+    <string name="placeholder_user_name">Nom de l\'utilisateur</string>
+    <string name="header_user_posts">Publications</string>
+    <string name="hint_write_post_on_profile">Écrire une publication sur ce profil...</string>
+    <string name="messages_title">Messages</string>
+    <string name="no_messages">Aucun message pour le moment</string>
+    <string name="start_chat">Démarrer une discussion</string>
+    <string name="audio_play_desc">Lecture audio</string>
+    <string name="waveform_desc">Onde sonore</string>
+    <string name="audio_duration_default">0:00</string>
+
+    <!-- Form Errors / setError -->
+    <string name="error_name_required">Nom requis</string>
+    <string name="error_firstname_required">Prénom requis</string>
+    <string name="error_email_required">Email requis</string>
+    <string name="error_password_required">Mot de passe requis</string>
+    <string name="error_passwords_dont_match">Les mots de passe ne correspondent pas</string>
+    <string name="error_email_exists">Cet email existe déjà</string>
+    <string name="messages">Messages</string>
+    <string name="publier_une_annonce">Publier une annonce</string>
+    <string name="publier_sur_ce_profil">Publier sur ce profil...</string>
+
+    <!-- Dynamic Toasts & Dialogs -->
+    <string name="toast_video_selected">Vidéo sélectionnée depuis votre téléphone</string>
+    <string name="toast_report_ignored">Signalement ignoré</string>
+    <string name="toast_cannot_delete_primary_admin">Impossible de supprimer le Fondateur </string>
+    <string name="toast_only_primary_can_delete_super_admin">Seul le Fondateur peut supprimer un autre Super Admin </string>
+    <string name="toast_cannot_suspend_primary_admin">Impossible de suspendre le Fondateur </string>
+    <string name="toast_user_reactivated">Compte réactivé</string>
+    <string name="toast_user_suspended">Utilisateur suspendu</string>
+    <string name="toast_cannot_restrict_primary_admin">Impossible de restreindre le Fondateur </string>
+    <string name="toast_cannot_demote_primary_admin">Impossible de rétrograder le Fondateur </string>
+    <string name="toast_cannot_revoke_primary_certification">Impossible de retirer la certification du Fondateur </string>
+    <string name="toast_only_primary_can_demote_super_admin">Seul le Fondateur peut modifier le rôle d\'un autre Super Admin </string>
+    <string name="toast_no_other_users_available">Aucun autre utilisateur disponible</string>
+    <string name="toast_announcement_updated">Annonce mise à jour avec succès!</string>
+    <string name="toast_announcement_deleted">Annonce supprimée avec succès!</string>
+    <string name="toast_announcement_published">Annonce publiée avec succès!</string>
+    <string name="toast_update_announcement_published">Annonce de mise à jour publiée avec succès! </string>
+    <string name="toast_video_published">Vidéo publiée avec succès!</string>
+    <string name="toast_select_video_or_url">Veuillez choisir une vidéo ou saisir une URL</string>
+    <string name="toast_request_accepted">Demande acceptée!</string>
+    <string name="toast_request_declined">Demande refusée</string>
+    <string name="btn_saved_posts">Publications enregistrées</string>
+    <string name="toast_friend_removed">Ami retiré</string>
+    <string name="toast_invitation_sent">Invitation envoyée!</string>
+    <string name="toast_request_canceled">Demande annulée</string>
+    <string name="toast_mic_disabled">Microphone désactivé</string>
+    <string name="toast_mic_enabled">Microphone activé</string>
+    <string name="toast_camera_enabled">Caméra activée</string>
+    <string name="toast_camera_disabled">Caméra désactivée</string>
+    <string name="toast_message_deleted">Message supprimé</string>
+    <string name="toast_message_edited">Message modifié</string>
+    <string name="toast_conversation_deleted">Conversation supprimée</string>
+    <string name="toast_group_history_cleared">Historique du groupe effacé</string>
+    <string name="toast_group_name_updated">Nom du groupe mis à jour</string>
+    <string name="dialog_title_delete_account">Supprimer le compte</string>
+    <string name="dialog_title_suspend_user">Suspendre l\'utilisateur</string>
+    <string name="dialog_title_nominate_super_admin"> Nommer / Gérer les Super Admins</string>
+    <string name="dialog_title_edit_announcement">Modifier l\'annonce</string>
+    <string name="dialog_title_delete_announcement">Supprimer l\'annonce</string>
+    <string name="dialog_title_publish_video">Publier un Film / Série / Vidéo</string>
+    <string name="dialog_title_remove_friend">Retirer un ami</string>
+    <string name="dialog_title_attach_file">Joindre un fichier </string>
+    <string name="dialog_title_message_options">Options du message</string>
+    <string name="dialog_title_edit_message">Modifier le message</string>
+    <string name="dialog_title_delete_conversation">Supprimer la conversation</string>
+    <string name="dialog_title_clear_history">Effacer l\'historique</string>
+    <string name="dialog_msg_delete_conversation">Voulez-vous vraiment supprimer cette conversation? Tous les messages seront effacés.</string>
+    <string name="dialog_msg_clear_group_history">Voulez-vous vraiment effacer tous les messages de ce groupe?</string>
+    <string name="dialog_msg_delete_announcement">Voulez-vous vraiment effacer et supprimer l\'annonce actuellement en ligne?</string>
+    <string name="_0_r_ponses_d_aide">0 réponses d\'aide</string>
+    <string name="toast_email_verification_sent">Un e-mail de vérification a été envoyé à votre adresse </string>
+    <string name="error_cloud_registration">Erreur d\'inscription Cloud</string>
+    <string name="toast_facebook_login_canceled">Connexion Facebook annulée</string>
+    <string name="toast_facebook_error">Erreur Facebook: </string>
+    <string name="toast_facebook_profile_error">Erreur de traitement profil Facebook</string>
+    <string name="toast_facebook_auth_failure">Échec authentification Firebase Facebook: </string>
+    <string name="privacy_policy_title">Politique de Confidentialité </string>
+    <string name="btn_i_understand">J\'ai compris</string>
+    <string name="error_phone_local_digits">Pour %s (%s), le numéro local doit comporter exactement %d chiffres.</string>
+    <string name="facebook_default_user_name">Utilisateur Facebook</string>
+    <string name="privacy_policy_content">POLITIQUE DE CONFIDENTIALITÉ DE BAOBAB\n\nDernière mise à jour : 2025\n\n1. Collecte des informations:\nNous collectons les informations d\'inscription et de compte (adresse e-mail, numéro de téléphone, nom, photo de profil, date de naissance, ville, pays, profession), les contenus générés par l\'utilisateur (publications, commentaires, stories éphémères, réactions \"J\'aime\"), ainsi que les relations d\'amitié et jetons de notification (FCM).\n\n2. Utilisation des données:\nVos informations sont utilisées pour fournir le service, authentifier votre compte (Firebase Auth), gérer les relations d\'amitié, afficher les stories et publications en temps réel, et envoyer des notifications push.\n\n3. Partage et visibilité:\nVos publications, commentaires et stories sont visibles par les autres utilisateurs selon vos paramètres de confidentialité (Public, Amis, Amis proches). Nous utilisons Google Firebase pour le stockage sécurisé. Aucune donnée n\'est vendue à des tiers.\n\n4. Sécurité:\nToutes les communications sont chiffrées en transit (HTTPS / TLS) et protégées par des règles de sécurité strictes sur Firebase Realtime Database et Firestore.\n\n5. Vos Droits:\nVous pouvez à tout moment accéder à vos données, les modifier ou demander la suppression de votre compte depuis les paramètres de l\'application.</string>
+
+    <string-array name="gender_array">
+        <item>Choisir le genre</item>
+        <item>Masculin</item>
+        <item>Féminin</item>
+    </string-array>
+
+    <!-- ============================================================ -->
+    <!-- Phase 1: Institutions Domain -->
+    <!-- ============================================================ -->
+    <string name="title_canal_institutions">Canal Officiel Établissements</string>
+    <string name="hint_search_institution">Rechercher un établissement...</string>
+    <string name="btn_create_page">Créer Page</string>
+    <string name="title_institution">Établissement</string>
+    <string name="label_institution_name">Nom de l\'établissement</string>
+    <string name="label_institution_type_city">Type • Ville</string>
+    <string name="label_institution_description_placeholder">Description détaillée...</string>
+    <string name="label_institution_contact_placeholder">Tél:... | Email:...</string>
+    <string name="btn_modify">Modifier</string>
+    <string name="title_create_institution">Créer une Page Établissement</string>
+    <string name="btn_choose_logo">Choisir Logo</string>
+    <string name="hint_institution_name_ex">Nom de l\'établissement (ex: Lycée Félix Eboué)</string>
+    <string name="hint_institution_city_ex">Ville (ex: N\'Djamena)</string>
+    <string name="hint_institution_address">Adresse complète</string>
+    <string name="hint_institution_phone">Téléphone de contact</string>
+    <string name="hint_institution_email">Email officiel</string>
+    <string name="hint_institution_description">Description / Présentation de l\'établissement...</string>
+    <string name="btn_publish_institution">Publier la Page Officielle</string>
+    <string name="title_publish_content">Publier du contenu</string>
+    <string name="hint_content_title_ex">Titre (ex: Résultats Concours / Conférence)</string>
+    <string name="hint_content_details">Détails / Contenu...</string>
+    <string name="hint_content_extra">Date, Lieu ou Lien URL (Optionnel)</string>
+    <string-array name="institution_types">
+        <item>École</item>
+        <item>Collège</item>
+        <item>Lycée</item>
+        <item>Université</item>
+        <item>Institut Supérieur</item>
+        <item>Centre de Formation</item>
+    </string-array>
+
+    <!-- ============================================================ -->
+    <!-- Phase 2: Marketplace Domain -->
+    <!-- ============================================================ -->
+    <string name="title_marketplace">Marketplace Tchad </string>
+    <string name="hint_search_marketplace">Rechercher un bien, service, emploi...</string>
+    <string name="title_marketplace_detail">Détails de l\'annonce </string>
+    <string name="label_achat">ACHAT</string>
+    <string name="label_seller">Vendeur: %s</string>
+    <string name="label_views">%d vues</string>
+    <string name="title_publish_marketplace">Publier une annonce </string>
+    <string name="hint_photo_add">Ajouter une photo de l\'annonce</string>
+    <string name="label_listing_title">Titre de l\'annonce *</string>
+    <string name="hint_listing_title">Ex: Téléphone Samsung Galaxy A12</string>
+    <string name="label_category">Catégorie *</string>
+    <string name="label_price_fcfa">Prix (en FCFA) *</string>
+    <string name="hint_price_fcfa">Ex: 45000 (Saisissez 0 si gratuit/emploi)</string>
+    <string name="label_city_chad">Ville au Tchad *</string>
+    <string name="label_seller_phone_whatsapp">Téléphone de contact / WhatsApp *</string>
+    <string name="hint_seller_phone">Ex: +235 66 00 11 22</string>
+    <string name="label_item_description">Description détaillée</string>
+    <string name="hint_item_description">Décrivez l\'état, les caractéristiques du bien ou du service...</string>
+    <string name="btn_ai_description_help">Aide Rédaction IA </string>
+    <string name="btn_publish_listing">Publier l\'annonce</string>
+
+    <!-- ============================================================ -->
+    <!-- Phase 3 & 4: Community, Groups, Messaging & Calls -->
+    <!-- ============================================================ -->
+    <string name="title_mes_amis">Mes Amis</string>
+    <string name="btn_trouver_amis">Trouver de nouveaux amis</string>
+    <string name="hint_search_friends">Rechercher dans mes amis...</string>
+    <string name="header_received_requests">Demandes d\'amis reçues</string>
+    <string name="header_sent_requests">Voir les demandes d\'amis envoyées</string>
+    <string name="header_suggestions">Suggestions de nouvelles connaissances</string>
+    <string name="header_friends_list">Liste de mes amis</string>
+    <string name="title_trouver_amis">Trouver des Amis</string>
+    <string name="btn_sync_contacts">Synchroniser les contacts du téléphone</string>
+    <string name="hint_search_users_to_befriend">Rechercher par nom ou email...</string>
+    <string name="hint_group_name">Nom du groupe.</string>
+    <string name="title_mes_groupes">Mes Groupes</string>
+    <string name="info_min_friends_group">ℹ Vous devez posséder au moins 2 amis dans votre liste pour pouvoir créer un groupe.</string>
+    <string name="msg_no_groups">Aucun groupe pour le moment</string>
+    <string name="cd_create_group">Créer un groupe</string>
+    <string name="title_appels">Appels</string>
+    <string name="cd_call_link">Lien d\'appel</string>
+    <string name="btn_create_call_link">Créer un lien d\'appel</string>
+    <string name="header_recent_calls">Récents</string>
+    <string name="cd_new_call">Nouvel appel</string>
+    <string name="title_messages">Messages</string>
+    <string name="msg_no_messages">Aucun message pour le moment</string>
+    <string name="btn_start_discussion">Démarrer une discussion</string>
+    <string name="title_discussion">Discussion</string>
+    <string name="cd_audio_call">Appel vocal</string>
+    <string name="cd_video_call">Appel vidéo</string>
+    <string name="banner_pinned_message">Message épinglé </string>
+    <string name="cd_cancel_reply">Annuler la réponse</string>
+    <string name="cd_attach_image">Joindre une photo</string>
+    <string name="cd_voice_message">Message vocal</string>
+    <string name="hint_message_input">Aa</string>
+    <string name="title_group_chat">Nom du groupe</string>
+    <string name="subtitle_group_members">Membres...</string>
+    <string name="cd_audio_call_group">Appel vocal de groupe</string>
+    <string name="cd_video_call_group">Appel vidéo de groupe</string>
+    <string name="cd_group_settings">Paramètres du groupe</string>
+    <string name="cd_unpin">Désépingler</string>
+    <string name="hint_group_message_chat">Message</string>
+    <string name="title_group_gestion">Gestion du Groupe </string>
+    <string name="label_total_members">Nombre total de membres: %d</string>
+    <string name="header_group_rules">Règles du Groupe</string>
+    <string name="msg_no_rules">Aucune règle définie.</string>
+    <string name="hint_define_rules">Définir les règles du groupe...</string>
+    <string name="btn_update_rules">Mettre à jour les règles</string>
+    <string name="label_lock_group">Verrouiller le groupe</string>
+    <string name="desc_lock_group">Seuls les administrateurs pourront envoyer des messages</string>
+    <string name="label_block_conversations">Bloquer les conversations </string>
+    <string name="desc_block_conversations">Bloquer complètement les échanges dans le groupe</string>
+    <string name="label_voice_messages">Messages vocaux</string>
+    <string name="desc_voice_messages">Permettre aux membres d\'envoyer des audios</string>
+    <string name="header_group_members">Membres du Groupe</string>
+    <string name="btn_add_friends_group">Ajouter des amis au groupe </string>
+    <string name="btn_clear_group_history">Effacer l\'historique du groupe </string>
+    <string name="btn_leave">Quitter</string>
+    <string name="btn_report">Signaler</string>
+
+    <!-- ============================================================ -->
+    <!-- Phase 5 & 6: Gemini AI & Feed Extras -->
+    <!-- ============================================================ -->
+    <string name="title_gemini_assistant">Assistant IA Gemini </string>
+    <string name="info_gemini_card_title">Que voulez-vous rédiger ou analyser?</string>
+    <string name="info_gemini_card_desc">Demandez à l\'IA Gemini de rédiger...</string>
+    <string name="btn_quick_sale"> Annonce Vente</string>
+    <string name="btn_quick_post"> Post Attrayant</string>
+    <string name="btn_quick_service"> Offre de Service</string>
+    <string name="hint_ai_prompt">Demandez à l\'IA Gemini de rédiger une annonce...</string>
+    <string name="btn_generate_ai">Générer avec l\'IA Gemini </string>
+    <string name="title_ai_result">Résultat généré:</string>
+    <string name="btn_copy_text">Copier le texte</string>
+    <string name="label_active_announcement"> Annonce actuellement en ligne:</string>
+    <string name="title_commentaires">Commentaires</string>
+    <string name="btn_like">J\'aime</string>
+    <string name="btn_share">Partager</string>
+    <string name="btn_report_post">Signaler</string>
+
+    <!-- Extracted Strings for AcceuilActivity, AdminActivity, AmiActivity & Layouts -->
+    <string name="admin_nominate_super_admin"> Nommer un Super Admin</string>
+    <string name="admin_manage_certifications"> Gérer les certifications</string>
+    <string name="admin_announcement_currently_online"> Annonce actuellement en ligne:</string>
+    <string name="btn_edit">Modifier</string>
+    <string name="admin_stats_loading">Statistiques: Chargement...</string>
+    <string name="crop_title">Recadrer</string>
+    <string name="toast_press_back_again">Appuyez à nouveau sur Retour pour quitter</string>
+    <string name="hint_add_caption">Ajouter une légende (optionnel)...</string>
+    <string name="dialog_title_publish_story">Publier une story</string>
+    <string name="label_you_reacted">Vous avez réagi: %s</string>
+    <string name="toast_reaction_sent_emoji">Réaction %s envoyée!</string>
+    <string name="toast_reply_sent_to_author">Réponse envoyée à l\'auteur</string>
+    <string name="toast_send_error">Erreur lors de l\'envoi</string>
+    <string name="story_views_count_format"> %d vue%s</string>
+    <string name="story_expires_soon">Expire bientôt</string>
+    <string name="story_expired">Expirée</string>
+    <string name="story_expires_hours_mins">Expire dans %dh %dm</string>
+    <string name="story_expires_mins">Expire dans %d min</string>
+    <string name="default_user">Utilisateur</string>
+    <string name="share_post_text">Publication de %s sur BaobabTD: %s</string>
+    <string name="chooser_share_via">Partager via</string>
+    <string name="hint_report_reason">Raison du signalement (ex: contenu inadapté)</string>
+    <string name="dialog_title_report_post">Signaler la publication</string>
+    <string name="dialog_msg_report_post">Voulez-vous signaler cette publication aux administrateurs?</string>
+    <string name="toast_post_reported_admin">Publication signalée aux administrateurs</string>
+    <string name="toast_play_store_error">Impossible d\'ouvrir Google Play Store</string>
+    <string name="announcement_update_click"> Cliquez ici pour mettre à jour sur Google Play</string>
+    <string name="app_new_version_available">Une nouvelle version de BaobabTD est disponible!\n Cliquez ici pour mettre à jour sur Google Play</string>
+    <string name="dialog_title_attach_photo">Joindre une photo</string>
+    <string name="chooser_select_photos">Sélectionner des photos</string>
+    <string name="video_title_default">Vidéo de la publication</string>
+    <string name="toast_edit_post_timeout">Modification de la publication impossible après 10 heures</string>
+    <string name="hint_edit_text">Modifier le texte...</string>
+    <string name="btn_remove_photo">Supprimer la photo</string>
+    <string name="dialog_title_edit_post">Modifier la publication</string>
+    <string name="toast_post_edited">Publication modifiée!</string>
+    <string name="toast_edit_error">Erreur de modification</string>
+    <string name="dialog_title_delete_post">Supprimer la publication</string>
+    <string name="dialog_msg_delete_post">Voulez-vous vraiment supprimer cette publication?</string>
+    <string name="toast_post_deleted">Publication supprimée</string>
+    <string name="toast_delete_error">Erreur de suppression</string>
+    <string name="hint_search_post">Rechercher un post...</string>
+    <string name="dialog_title_email_verification_required">Vérification e-mail requise</string>
+    <string name="dialog_msg_email_verification_required">Votre adresse e-mail (%s) n\'a pas encore été vérifiée. Veuillez consulter vos messages.</string>
+    <string name="btn_resend_email">Renvoyer l\'e-mail</string>
+    <string name="btn_i_verified">J\'ai vérifié</string>
+    <string name="toast_email_verified_success">E-mail vérifié avec succès!</string>
+    <string name="toast_email_not_yet_verified">E-mail non encore vérifié. Veuillez cliquer sur le lien reçu.</string>
+    <string name="btn_later">Plus tard</string>
+    <string name="dialog_msg_delete_reported_post">Voulez-vous supprimer ce post signalé? Cette action est irréversible.</string>
+    <string name="toast_super_admin_only">Action réservée aux Super Admins</string>
+    <string name="hint_suspension_reason">Raison de la suspension</string>
+    <string name="btn_suspend">Suspendre</string>
+    <string name="default_violation_reason">Violation des règles</string>
+    <string name="toast_only_primary_can_restrict">Seul le Fondateur peut restreindre un autre Super Admin</string>
+    <string name="dialog_title_limit_sharing">Limiter le partage pour %s</string>
+    <string name="dialog_title_promote">Promouvoir %s</string>
+    <string name="dialog_title_online_users"> En ligne actuellement (%d)</string>
+    <string name="dialog_msg_no_users_online">Aucun utilisateur n\'est connecté pour le moment.</string>
+    <string name="btn_close">Fermer</string>
+    <string name="dialog_title_certification_requests"> Demandes de Certification (%d)</string>
+    <string name="dialog_title_request_from">Demande de %s</string>
+    <string name="toast_invalid_user_id">ID utilisateur invalide</string>
+    <string name="dialog_title_nominate_user">Nommer un utilisateur</string>
+    <string name="dialog_title_role_for">Rôle pour %s</string>
+    <string name="dialog_title_select_super_admin_role">Sélectionner le rôle Super Admin</string>
+    <string name="status_super_admin"> Super Admin</string>
+    <string name="status_admin_simple"> Admin Simple</string>
+    <string name="status_suspended">Suspendu</string>
+    <string name="btn_reactivate">Réactiver</string>
+    <string name="btn_promote">Promouvoir</string>
+    <string name="status_active">Actif</string>
+    <string name="toast_error">Erreur</string>
+    <string name="toast_cancel_error">Erreur d\'annulation</string>
+    <string name="dialog_msg_remove_friend">Voulez-vous vraiment retirer %s de votre liste d\'amis?</string>
+    <string name="dialog_title_certification_management">Gestion de Certification</string>
+    <string name="empty_certification_requests">Aucune demande de certification en attente</string>
+    <string name="quiz_score_format">Score: %d</string>
+    <string name="quiz_loading">Chargement des questions...</string>
+    <string name="quiz_option_a">Option A</string>
+    <string name="quiz_option_b">Option B</string>
+    <string name="quiz_option_c">Option C</string>
+    <string name="quiz_option_d">Option D</string>
+    <string name="btn_validate_answer">Valider la réponse</string>
+    <string name="splash_app_title">Baobab TD </string>
+    <string name="title_pdf_viewer">Lecteur PDF</string>
+    <string name="page_info_placeholder">Page 1 / 1</string>
+
+    <!-- ============================================================ -->
+    <!-- Adapters Strings (Prefix: adapter_...) -->
+    <!-- ============================================================ -->
+    <string name="adapter_chat_msg_deleted">Ce message a été supprimé </string>
+    <string name="adapter_chat_you">Vous</string>
+    <string name="adapter_chat_interlocutor">Interlocuteur</string>
+    <string name="adapter_chat_you_replied">Vous avez répondu</string>
+    <string name="adapter_chat_user_replied">%s a répondu</string>
+    <string name="adapter_chat_call_video_missed">Appel vidéo manqué</string>
+    <string name="adapter_chat_call_video">Appel vidéo</string>
+    <string name="adapter_chat_call_voice_missed">Appel vocal manqué</string>
+    <string name="adapter_chat_call_voice">Appel vocal</string>
+    <string name="adapter_chat_call_duration_min_sec">%d min et %d s</string>
+    <string name="adapter_chat_call_duration_sec">%d s</string>
+    <string name="adapter_chat_btn_callback">Rappeler</string>
+    <string name="adapter_chat_toast_video_call_launch">Lancement de l\'appel vidéo...</string>
+    <string name="adapter_chat_toast_voice_call_launch">Lancement de l\'appel vocal...</string>
+
+    <string name="adapter_comment_reports">Signalements: %d</string>
+    <string name="adapter_comment_default_user">Utilisateur</string>
+    <string name="adapter_reaction_love"> J\'adore</string>
+    <string name="adapter_reaction_care"> Cool</string>
+    <string name="adapter_reaction_haha"> Haha</string>
+    <string name="adapter_reaction_wow"> Wouah</string>
+    <string name="adapter_reaction_sad"> Triste</string>
+    <string name="adapter_reaction_angry"> En colère</string>
+    <string name="adapter_reaction_like"> J\'aime</string>
+    <string name="adapter_reaction_like_outline"> J\'aime</string>
+    <string name="adapter_time_just_now">À l\'instant</string>
+
+    <string name="adapter_conversation_default_user">Utilisateur</string>
+    <string name="adapter_conversation_no_message">Aucun message</string>
+
+    <string name="adapter_institution_default_type">Établissement</string>
+
+    <string name="adapter_book_default_author">Éditions Baobab</string>
+    <string name="adapter_book_default_level">Général</string>
+    <string name="adapter_book_default_subject">Cours</string>
+
+    <string name="adapter_marketplace_seller_format">%s</string>
+
+    <string name="adapter_post_default_user">Utilisateur</string>
+    <string name="adapter_post_stats_format">%1$d j\'aime • %2$d commentaires • %3$d partages</string>
+    <string name="time_at_preposition">à</string>
+    <string name="post_time_at_format">%1$s à %2$s</string>
+    <string name="adapter_post_reports">Signalements: %d</string>
+    <string name="adapter_reaction_like_simple">J\'aime</string>
+    <string name="adapter_post_action_unpin_profile">Désépingler du profil</string>
+    <string name="adapter_post_action_pin_profile">Épingler sur mon profil</string>
+    <string name="adapter_post_action_edit">Modifier la publication</string>
+    <string name="adapter_post_action_delete">Supprimer la publication</string>
+    <string name="adapter_post_action_open_link">Ouvrir le lien (%s)</string>
+    <string name="adapter_post_action_copy_link"> Copier le lien</string>
+    <string name="adapter_post_action_unsave">Retirer des enregistrés</string>
+    <string name="adapter_post_action_save">Enregistrer la publication</string>
+    <string name="adapter_post_action_translate"> Traduire la publication (IA Gemini)</string>
+    <string name="adapter_post_dialog_title">Options de la publication</string>
+    <string name="adapter_post_toast_pinned">Publication épinglée </string>
+    <string name="adapter_post_toast_unpinned">Publication désépinglée</string>
+    <string name="adapter_post_link_clip_label">Lien du post</string>
+    <string name="adapter_post_toast_link_copied">Lien copié dans le presse-papier</string>
+    <string name="adapter_post_toast_saved">Publication enregistrée </string>
+    <string name="adapter_post_toast_unsaved">Retirée des enregistrés</string>
+
+    <string name="adapter_story_yours">Votre story</string>
+
+    <string name="adapter_study_default_student">Élève</string>
+    <string name="adapter_study_pdf_attached">Document PDF joint</string>
+    <string name="adapter_study_replies_count_format">(%d)</string>
+    <string name="adapter_study_likes_count_format">J\'aime (%d)</string>
+    <string name="adapter_study_share_subject">Partager le sujet</string>
+    <string name="adapter_study_attachment_prefix">Pièce jointe: %s</string>
+    <string name="adapter_study_dialog_report_title">Signaler la question</string>
+    <string name="adapter_study_dialog_report_msg">Voulez-vous signaler cette question aux modérateurs?</string>
+    <string name="adapter_btn_report">Signaler</string>
+    <string name="adapter_study_toast_reported">Question signalée avec succès</string>
+
+    <string name="adapter_reply_default_author">Élève / Prof</string>
+    <string name="adapter_video_tutorial_title">Tutoriel vidéo</string>
+    <string name="adapter_likes_count_format">%d j\'aime</string>
+    <string name="adapter_reply_dialog_options_title">Options de la réponse</string>
+    <string name="adapter_reply_action_edit">Modifier la réponse</string>
+    <string name="adapter_reply_action_report">Signaler cette réponse</string>
+
+    <!-- LearningRepository Sample Data -->
+    <string name="learning_book_1_title">Algèbre &amp; Analyse Terminale C &amp; D</string>
+    <string name="learning_book_1_author">Prof. Kouloum</string>
+    <string name="learning_book_1_level">Lycée</string>
+    <string name="learning_book_1_subject">Mathématiques</string>
+    <string name="learning_book_1_type">LIVRE</string>
+
+    <string name="learning_book_2_title">Grammaire Française 3ème</string>
+    <string name="learning_book_2_author">Ministère de l\'Éducation Nationale</string>
+    <string name="learning_book_2_level">Collège</string>
+    <string name="learning_book_2_subject">Français</string>
+    <string name="learning_book_2_type">COURS</string>
+
+    <string name="learning_book_3_title">Annales BAC D - Mathématiques 2024</string>
+    <string name="learning_book_3_author">Office des Examens du Tchad</string>
+    <string name="learning_book_3_level">Annale</string>
+    <string name="learning_book_3_subject">Mathématiques</string>
+    <string name="learning_book_3_type">ANNALE</string>
+
+    <string name="learning_book_4_title">Physique-Chimie Terminale C</string>
+    <string name="learning_book_4_author">Dr. Mahamat</string>
+    <string name="learning_book_4_level">Lycée</string>
+    <string name="learning_book_4_subject">Physique</string>
+    <string name="learning_book_4_type">LIVRE</string>
+
+    <string name="learning_book_5_title">Concours ENA Tchad - Culture Générale</string>
+    <string name="learning_book_5_author">Jury ENA</string>
+    <string name="learning_book_5_level">Concours</string>
+    <string name="learning_book_5_subject">Histoire</string>
+    <string name="learning_book_5_type">ANNALE</string>
+
+    <string name="quiz_q1_text">Quelle est la formule du discriminant (delta) en mathématiques?</string>
+    <string name="quiz_q1_opt1">b² - 4ac</string>
+    <string name="quiz_q1_opt2">2ab + c</string>
+    <string name="quiz_q1_opt3">a² + b²</string>
+    <string name="quiz_q1_opt4">b + 4ac</string>
+    <string name="quiz_q1_explanation">Le discriminant est Δ = b² - 4ac.</string>
+
+    <string name="quiz_q2_text">Quelle est la capitale politique du Tchad?</string>
+    <string name="quiz_q2_opt1">Abéché</string>
+    <string name="quiz_q2_opt2">N\'Djamena</string>
+    <string name="quiz_q2_opt3">Moundou</string>
+    <string name="quiz_q2_opt4">Sarh</string>
+    <string name="quiz_q2_explanation">N\'Djamena est la capitale politique du Tchad.</string>
+
+    <string name="quiz_q3_text">Quel est l\'élément chimique représenté par le symbole \'O\'?</string>
+    <string name="quiz_q3_opt1">Or</string>
+    <string name="quiz_q3_opt2">Oxygène</string>
+    <string name="quiz_q3_opt3">Osmium</string>
+    <string name="quiz_q3_opt4">Ozone</string>
+    <string name="quiz_q3_explanation">O correspond à l\'oxygène.</string>
+
+    <string name="subject_math">Mathématiques</string>
+    <string name="subject_history">Histoire</string>
+    <string name="subject_physics">Physique</string>
+    <string name="level_lycee">Lycée</string>
+    <string name="level_college">Collège</string>
+
+    <!-- FCM Service -->
+    <string name="fcm_default_notification_body">Nouveau message reçu</string>
+
+    <!-- Additional Learning Strings -->
+    <string name="title_annales_concours">Annales &amp; Concours (Tchad) </string>
+    <string name="title_favorites_offline"> Mes Favoris &amp; Hors-Ligne</string>
+    <string name="title_baobab_learning">Baobab Learning </string>
+    <string name="format_hours">%dh</string>
+    <string name="title_student_dashboard"> Tableau de bord étudiant</string>
+    <string name="label_documents_read">Documents lus</string>
+    <string name="label_courses_downloaded">Téléchargés</string>
+    <string name="label_study_time">Temps d\'étude</string>
+    <string name="label_quizzes_passed">Quiz réussis</string>
+    <string name="btn_digital_library">Bibliothèque Numérique</string>
+    <string name="btn_exam_annales">Annales d\'Examens &amp; Concours (Tchad)</string>
+    <string name="btn_interactive_quiz">Quiz de Révision Interactifs</string>
+    <string name="attached_file_format"> Fichier attaché: %s</string>
+    <string name="toast_file_attached_success">Fichier/Image attaché avec succès!</string>
+    <string name="toast_document_protected">Ce document est protégé (lecture en ligne uniquement, téléchargement désactivé) </string>
+    <string name="toast_added_to_favorites">Ajouté aux favoris </string>
+    <string name="toast_removed_from_favorites">Retiré des favoris</string>
+    <string name="toast_admin_only_edit">Seul un administrateur peut modifier les paramètres du document.</string>
+    <string name="tab_books_courses"> Livres &amp; Cours</string>
+    <string name="tab_study_qa">Entraide &amp; Q&amp;A</string>
+    <string name="hint_question_title">Titre du sujet / de l\'exercice...</string>
+    <string name="hint_question_content">Description détaillée de votre question ou problème...</string>
+    <string name="btn_attach_media"> Joindre une image, vidéo ou PDF</string>
+    <string name="no_file_attached">Aucun fichier attaché</string>
+    <string name="dialog_title_ask_question">Poser une question / Demander de l\'aide </string>
+    <string name="toast_fill_title_and_description">Veuillez remplir le titre et la description</string>
+    <string name="toast_question_published_success">Sujet publié avec succès! </string>
+    <string name="toast_offline_question_saved">Mode hors-ligne: Sujet enregistré en mémoire et sera envoyé dès le retour du réseau </string>
+    <string name="toast_publication_error">Erreur lors de la publication. Veuillez réessayer.</string>
+    <string name="menu_ai_exercise_assistant"> Assistant IA Exercice</string>
+    <string name="menu_open_pdf"> Ouvrir un PDF...</string>
+    <string name="menu_add_book_admin"> Ajouter un livre / lien (Admin)</string>
+    <string name="hint_book_title">Titre du livre / cours / annale...</string>
+    <string name="hint_book_author">Auteur / Éditeur (ex: Prof. Tel-Adoum)...</string>
+    <string name="hint_pdf_url">Lien PDF / URL de la ressource (https://...)</string>
+    <string name="hint_cover_url">Lien image de couverture (optionnel)</string>
+    <string name="label_document_downloadable">Document téléchargeable par les utilisateurs</string>
+    <string name="dialog_title_add_book">Ajouter un livre / lien (Admin) </string>
+    <string name="toast_fill_title_and_pdf_url">Veuillez remplir au moins le titre et le lien PDF</string>
+    <string name="toast_book_added_success">Livre / lien ajouté avec succès! </string>
+    <string name="dialog_title_edit_document">Modifier le document (Admin) </string>
+    <string name="toast_title_cannot_be_empty">Le titre ne peut pas être vide</string>
+    <string name="toast_document_updated_format">Document mis à jour! (Téléchargeable: %s)</string>
+    <string name="yes">Oui </string>
+    <string name="no">Non </string>
+    <string name="library_notice_text"> Les manuels ou liens seront disponibles et accessibles très bientôt. Cependant, utilisez l\'onglet Entraide &amp; Q&amp;A pour demander assistance.</string>
+    <string name="btn_publish_book_admin"> Publier un livre ou coller un lien (Admin)</string>
+    <string name="hint_search_questions">Rechercher dans les questions et tutos...</string>
+    <string name="cd_ask_question">Poser une question</string>
+    <string name="total_pages_format">Total pages: %d</string>
+    <string name="toast_opening_pdf">Ouverture du lecteur PDF</string>
+    <string name="toast_cannot_open_document">Impossible d\'ouvrir ce document</string>
+    <string name="chooser_open_pdf_with">Ouvrir le PDF avec</string>
+    <string name="toast_no_external_pdf_app">Aucune application PDF externe trouvée</string>
+    <string name="toast_invalid_pdf_document">Aucun document PDF valide</string>
+    <string name="toast_fullscreen_enabled">Plein écran activé (glissez depuis le bord pour afficher les barres)</string>
+    <string name="menu_exit_fullscreen">Quitter plein écran</string>
+    <string name="title_quiz_revision">Quiz de Révision </string>
+    <string name="toast_select_answer">Veuillez sélectionner une réponse</string>
+    <string name="toast_correct_answer">Bonne réponse! </string>
+    <string name="toast_wrong_answer_format">Mauvaise réponse. %s</string>
+    <string name="quiz_finished_score_format">Quiz terminé! Votre score: %d/%d</string>
+    <string name="quiz_question_format">Question %d/%d\n\n%s</string>
+    <string name="quiz_score_zero">Score: 0</string>
+    <string name="title_study_question_detail">Détails du Sujet </string>
+    <string name="default_category">Général</string>
+    <string name="likes_count_format">%d J\'aime</string>
+    <string name="chooser_share_subject">Partager le sujet</string>
+    <string name="dialog_title_report_question">Signaler la question</string>
+    <string name="dialog_message_report_question">Voulez-vous signaler cette question aux modérateurs?</string>
+    <string name="toast_question_reported_success">Question signalée avec succès</string>
+    <string name="toast_like_added">J\'aime ajouté </string>
+    <string name="toast_like_removed">J\'aime retiré</string>
+    <string name="cd_subject_image">Image du sujet</string>
+    <string name="cd_pdf_icon">Icône PDF</string>
+    <string name="label_press_to_open">Appuyer pour lire / ouvrir</string>
+    <string name="open">Ouvrir</string>
+    <string name="like">J\'aime</string>
+    <string name="share">Partager</string>
+    <string name="report">Signaler</string>
+    <string name="label_study_replies">Réponses d\'aide et résolutions:</string>
+    <string name="toast_reaction_saved">Réaction enregistrée!</string>
+    <string name="attached_media_format">Média attaché: %s</string>
+    <string name="toast_media_attached_success">Média attaché avec succès!</string>
+    <string name="toast_fill_reply_or_media">Veuillez saisir une réponse ou joindre un média</string>
+    <string name="toast_reply_published_success">Réponse publiée avec succès! </string>
+    <string name="dialog_title_edit_reply">Modifier la réponse </string>
+    <string name="toast_reply_updated_success">Réponse modifiée avec succès</string>
+    <string name="dialog_title_report_reply">Signaler la réponse </string>
+    <string name="dialog_message_report_reply">Voulez-vous signaler cette réponse comme inappropriée ou contraire aux règles?</string>
+    <string name="toast_reply_reported_success">Réponse signalée et masquée</string>
+    <string name="time_just_now">À l\'instant</string>
+    <string name="menu_delete_subject"> Supprimer le sujet</string>
+    <string name="dialog_title_delete_publication">Supprimer la publication </string>
+    <string name="dialog_message_delete_publication">Voulez-vous vraiment supprimer cette publication?</string>
+    <string name="toast_publication_deleted">Publication supprimée</string>
+    <string name="cd_delete_media">Supprimer le média</string>
+    <string name="cd_attach_image_video">Joindre image ou vidéo</string>
+    <string name="hint_propose_help">Proposer une aide ou une résolution...</string>
+    <string name="cd_book_cover">Couverture du livre</string>
+    <string name="label_level">Niveau</string>
+    <string name="label_subject">Matière</string>
+    <string name="label_online_reading_only"> Lecture en ligne</string>
+    <string name="btn_read_open_pdf"> Lire / Ouvrir le PDF</string>
+    <string name="cd_favorite">Favori</string>
+    <string name="time_five_minutes_ago">Il y a 5 minutes</string>
+    <string name="category_mathematics">Mathématiques</string>
+    <string name="hint_exercise_details">Détails de l\'exercice ou du problème...</string>
+    <string name="likes_zero">J\'aime (0)</string>
+    <string name="comment">Commenter</string>
+    <string name="label_video_tutorial"> Tuto Vidéo / Démonstration</string>
+    <string name="title_study_resolution">Entraide &amp; Résolution </string>
+    <string name="remove_photo">Supprimer la photo</string>
+    <string name="new_version_available">Une nouvelle version de BaobabTD est disponible! Profitez des nouvelles fonctionnalités.</string>
+    <string name="super_admin"> Super Admin</string>
+    <string name="simple_admin"> Admin Simple</string>
+    <string name="demote">Rétrograder</string>
+    <string name="suspended">Suspendu</string>
+    <string name="reactivate">Réactiver</string>
+    <string name="promote">Promouvoir</string>
+    <string name="active">Actif</string>
+    <string name="suspend">Suspendre</string>
+    <string name="toast_demoted_simple_admin">%s a été rétrogradé en Administrateur Simple </string>
+    <string name="toast_demoted_simple_user">%s a été rétrogradé en Utilisateur Simple</string>
+    <string name="offline">Hors ligne</string>
+    <string name="news">Actualités</string>
+    <string name="results">Résultats</string>
+    <string name="events">Événements</string>
+    <string name="report_flag">Signaler </string>
+    <string name="phone_not_specified">Téléphone: Non renseigné</string>
+    <string name="lives_in_ndjamena">Habite à N\'Djamena</string>
+    <string name="profession_not_specified">Profession: Non renseignée</string>
+    <string name="already_friends">Déjà amis</string>
+    <string name="friend_request_sent">Demande d\'ami envoyée</string>
+    <string name="invitation_sent">Invitation envoyée</string>
+    <string name="friends_check"> Amis</string>
+    <string name="add_user">Ajouter</string>
+    <string name="not_available">Non disponible</string>
+    <string name="baobab_member">Membre BaobabTD</string>
+    <string name="masked_stars">********</string>
+    <string name="write">Ecrire</string>
+    <string name="unblock">Débloquer</string>
+    <string name="block">Bloquer</string>
+    <string name="toast_no_user_available">Aucun utilisateur disponible</string>
+    <string name="update">Mettre à jour</string>
+    <string name="message">Message</string>
+    <string name="toast_enter_text_or_photo">Veuillez entrer du texte ou choisir une photo</string>
+    <string name="toast_publication_success">Publication réussie!</string>
+    <string name="title_user_profile">Profil utilisateur</string>
+
+    <!-- ============================================================ -->
+    <!-- Class ParametreActivity & layout activity_parametre.xml -->
+    <!-- ============================================================ -->
+    <string name="param_change_phone">Modifier mon numéro</string>
+    <string name="param_change_email">Modifier mon adresse e-mail</string>
+    <string name="param_phone_verified">Numéro vérifié</string>
+    <string name="param_verify_phone">Vérifier mon numéro</string>
+    <string name="param_email_verified">Email vérifié</string>
+    <string name="param_verify_email">Vérifier mon mail</string>
+    <string name="param_online_status_enabled">Statut en ligne activé</string>
+    <string name="param_online_status_disabled">Statut en ligne désactivé</string>
+    <string name="param_notifications_enabled">Notifications activées</string>
+    <string name="param_notifications_disabled">Notifications désactivées</string>
+    <string name="param_ads_enabled">Publicités activées</string>
+    <string name="param_ads_disabled">Publicités désactivées</string>
+    <string name="param_biometric_not_configured">L\'authentification biométrique n\'est pas configurée sur cet appareil</string>
+    <string name="param_biometric_enabled">Connexion biométrique activée </string>
+    <string name="param_biometric_disabled">Connexion biométrique désactivée</string>
+    <string name="param_phone_already_verified">Votre numéro est déjà vérifié</string>
+    <string name="param_email_already_verified_format">Votre e-mail (%s) est vérifié</string>
+    <string name="param_email_verification_sent_format">E-mail de vérification envoyé à %s</string>
+    <string name="param_no_firebase_user">Aucun utilisateur Firebase connecté</string>
+    <string name="param_default_user">Utilisateur</string>
+    <string name="param_kyc_selfie_captured">Selfie KYC capturé avec succès! </string>
+    <string name="param_kyc_recto_attached">Recto joint avec succès!</string>
+    <string name="param_kyc_verso_attached">Verso joint avec succès!</string>
+    <string name="param_kyc_status_format">Recto: %s | Verso: %s</string>
+    <string name="param_camera_access_error">Erreur lors de l\'accès à la caméra</string>
+    <string name="param_certification_dialog_title">Demande de certification</string>
+    <string name="param_send_request">Envoyer la demande</string>
+    <string name="param_fill_all_fields_and_photos">Veuillez remplir tous les champs et fournir toutes les photos (Recto, Verso, Selfie)</string>
+    <string name="param_certification_sent">Votre demande de certification a été transmise aux modérateurs! </string>
+    <string name="param_certification_send_error">Erreur lors de l\'envoi de la demande</string>
+    <string name="param_old_phone_hint">Ancien numéro de téléphone</string>
+    <string name="param_new_phone_hint">Nouveau numéro de téléphone</string>
+    <string name="param_change_phone_title">Modifier le numéro de téléphone</string>
+    <string name="param_change_phone_message">Entrez votre ancien numéro et votre nouveau numéro (comme sur WhatsApp).</string>
+    <string name="param_validation">Validation</string>
+    <string name="param_fill_all_fields">Veuillez remplir tous les champs</string>
+    <string name="param_old_phone_incorrect">L\'ancien numéro est incorrect</string>
+    <string name="param_new_phone_identical">Le nouveau numéro est identique à l\'ancien</string>
+    <string name="param_phone_updated_success">Numéro de téléphone modifié avec succès! Veuillez le vérifier.</string>
+    <string name="param_new_email_hint">Nouvelle adresse e-mail</string>
+    <string name="param_change_email_title">Modifier l\'adresse e-mail</string>
+    <string name="param_change_email_message">Entrez votre nouvelle adresse e-mail.</string>
+    <string name="param_email_updated_success">Adresse e-mail mise à jour avec succès</string>
+    <string name="param_email_update_error">Erreur lors de la mise à jour de l\'email</string>
+    <string name="param_old_password_hint">Ancien mot de passe</string>
+    <string name="param_new_password_hint">Nouveau mot de passe</string>
+    <string name="param_change_password_title">Changer le mot de passe</string>
+    <string name="param_validate">Valider</string>
+    <string name="param_password_updated_success">Mot de passe modifié avec succès</string>
+    <string name="param_old_password_incorrect">Ancien mot de passe incorrect</string>
+    <string name="param_no_phone_registered">Aucun numéro de téléphone enregistré</string>
+    <string name="param_sms_sending_format">Envoi du code SMS de vérification au %s...</string>
+    <string name="param_sms_phone_verified">Numéro de téléphone vérifié avec succès par SMS!</string>
+    <string name="param_auto_verification_failed">Échec de la vérification automatique</string>
+    <string name="param_sms_send_error_format">Erreur d\'envoi SMS: %s</string>
+    <string name="param_sms_code_sent">Code SMS envoyé avec succès!</string>
+    <string name="param_otp_hint">Entrez le code à 6 chiffres</string>
+    <string name="param_otp_dialog_title">Vérification SMS OTP (Firebase)</string>
+    <string name="param_otp_dialog_message">Saisissez le code à 6 chiffres reçu par SMS:</string>
+    <string name="param_invalid_code">Code invalide</string>
+    <string name="param_phone_verified_success">Numéro de téléphone vérifié avec succès! </string>
+    <string name="param_otp_incorrect_or_expired">Code de vérification incorrect ou expiré.</string>
+    <string name="param_no_blocked_users">Aucun utilisateur bloqué</string>
+    <string name="param_blocked_users_title">Utilisateurs bloqués</string>
+    <string name="param_unblock_user_title_format">Débloquer %s?</string>
+    <string name="param_unblock">Débloquer</string>
+    <string name="param_user_unblocked_format">%s a été débloqué(e)</string>
+    <string name="param_close">Fermer</string>
+    <string name="param_delete_account_title">Supprimer le compte</string>
+    <string name="param_delete_account_message">Êtes-vous sûr de vouloir dire adieu à votre compte? Cette action est irréversible.</string>
+    <string name="param_delete_account_grace_period_warning">Votre compte sera désactivé et conservé pendant 1 mois (30 jours). Si vous vous reconnectez avant ce délai, vous pourrez réactiver votre compte. Passé ce délai, il sera supprimé définitivement.</string>
+    <string name="reactivate_account_title">Réactivation de compte</string>
+    <string name="reactivate_account_message">Ce compte est actuellement programmé pour suppression. Souhaitez-vous annuler la suppression et réactiver votre compte?</string>
+    <string name="reactivate_account_btn">Réactiver</string>
+    <string name="reactivate_account_success">Compte réactivé avec succès! Bienvenue de retour. </string>
+    <string name="account_permanently_deleted">Test account permanently deleted</string>
+    <string name="param_delete">Supprimer</string>
+    <string name="param_cancel">Annuler</string>
+    <string-array name="param_doc_types">
+        <item>Carte nationale d\'identité</item>
+        <item>Passeport</item>
+        <item>Permis de conduire</item>
+        <item>Carte étudiante ou scolaire</item>
+    </string-array>
+
+    <!-- ============================================================ -->
+    <!-- Activities Hardcoded Strings Extraction -->
+    <!-- ============================================================ -->
+    <!-- CallHistoryActivity -->
+    <string name="title_calls">Appels</string>
+    <string name="dialog_title_delete_call">Supprimer l\'appel</string>
+    <string name="dialog_msg_delete_call">Voulez-vous supprimer cet appel de l\'historique?</string>
+    <string name="dialog_title_select_contact_call">Sélectionner un contact pour l\'appel</string>
+    <string name="dialog_title_call_type">Type d\'appel avec %s</string>
+    <string name="dialog_title_clear_call_history">Effacer l\'historique</string>
+    <string name="dialog_msg_clear_call_history">Voulez-vous vraiment effacer tout l\'historique des appels?</string>
+    <string name="call_log_deleted_toast">Appel supprimé de l\'historique</string>
+    <string name="call_link_clip_label">Lien d\'appel</string>
+    <string name="call_link_copied_toast">Lien d\'appel copié dans le presse-papier! </string>
+    <string name="call_history_cleared_toast">Historique vidé</string>
+    <string name="call_option_audio">Appel Vocal </string>
+    <string name="call_option_video">Appel Vidéo </string>
+    <string name="correspondant_default">Correspondant</string>
+    <string name="recently">Récemment</string>
+
+    <!-- CertificationActivity -->
+    <string name="title_certification_requests">Demandes de Certification</string>
+    <string name="dialog_title_image_preview">Aperçu de l\'image</string>
+    <string name="cert_access_denied">Accès réservé au Fondateur ou Super Admin</string>
+    <string name="cert_approved_format">Certification approuvée pour %s </string>
+    <string name="cert_rejected_format">Demande refusée pour %s</string>
+    <string name="cert_invalid_user_id">ID utilisateur invalide</string>
+    <string name="cert_loading_error_format">Erreur de chargement: %s</string>
+    <string name="cert_notification_approved">Félicitations! Votre compte a été certifié et a obtenu le Badge bleu!</string>
+    <string name="cert_notification_rejected">Votre demande de certification bleue n\'a pas été retenue.</string>
+    <string name="cert_full_name_format">Nom complet: %s</string>
+    <string name="cert_doc_type_format">Type de document: %s</string>
+    <string name="cert_doc_number_format">Numéro du document: %s</string>
+    <string name="cert_user_name_format">%s</string>
+    <string name="cert_na">N/A</string>
+    <string name="cert_full_name_label">Nom complet: </string>
+    <string name="cert_doc_type_label">Type de document: </string>
+    <string name="cert_doc_number_label">Numéro du document: </string>
+    <string name="cert_recto">Recto</string>
+    <string name="cert_verso">Verso</string>
+    <string name="cert_selfie">Selfie</string>
+    <string name="cert_reject">Refuser</string>
+    <string name="cert_approve">Approuver</string>
+
+    <!-- ChatActivity -->
+    <string name="dialog_title_send">Envoyer</string>
+    <string name="reply_prefix">Réponse à %s</string>
+    <string name="dialog_title_share_image">Partager l\'image avec un utilisateur</string>
+    <string name="dialog_title_search_chat">Rechercher dans la discussion</string>
+    <string name="dialog_title_search_results">Résultats (%d)</string>
+    <string name="dialog_title_gemini_summary">Résumé IA Gemini</string>
+
+    <!-- CommenterActivity -->
+    <string name="dialog_title_report_comment">Signaler le commentaire</string>
+    <string name="dialog_msg_report_comment">Voulez-vous signaler ce commentaire comme inapproprié ou hors sujet?</string>
+    <string name="dialog_title_react_post">Réagir à la publication</string>
+    <string name="reply_to_user_prefix">En réponse à %s...</string>
+    <string name="dialog_title_tag_user">Identifier un utilisateur</string>
+    <string name="comment_image_attached_toast">Image jointe au commentaire</string>
+    <string name="comment_reported_success_toast">Commentaire signalé</string>
+    <string name="reaction_remove">Retirer ma réaction</string>
+    <string name="default_someone">Quelqu\'un</string>
+    <string name="comment_mention_notification_format">%s vous a cité(e) dans un commentaire: \"%s\"</string>
+    <string name="offline_comment_saved_toast"> Mode Hors-Ligne: Commentaire enregistré localement!</string>
+    <string name="share_post_text_format">Publication de %s sur BaobabTD:\n%s</string>
+    <string name="report_reason_hint_commenter">Raison du signalement (spam, contenu inapproprié...)</string>
+
+    <!-- CreateInstitutionActivity -->
+    <string name="title_edit_institution">Modifier l\'établissement</string>
+    <string name="toast_fill_name_city">Veuillez remplir le nom et la ville</string>
+    <string name="toast_institution_updated">Établissement mis à jour avec succès!</string>
+    <string name="toast_update_error">Erreur lors de la mise à jour</string>
+    <string name="toast_institution_created">Page officielle créée avec succès!</string>
+    <string name="toast_creation_error">Erreur lors de la création</string>
+
+    <!-- CreateInstitutionContentActivity -->
+    <string-array name="institution_content_types">
+        <item>Actualité</item>
+        <item>Résultat</item>
+        <item>Événement</item>
+    </string-array>
+    <string name="institution_event_default_location">Lieu à préciser</string>
+
+    <!-- InstitutionDetailActivity -->
+    <string name="institution_action_edit_news">Modifier l\'actualité</string>
+    <string name="institution_action_delete_news">Supprimer l\'actualité</string>
+    <string name="institution_publication_options_title">Options de publication</string>
+    <string name="hint_title">Titre</string>
+    <string name="hint_content">Contenu</string>
+    <string name="institution_edit_publication_title">Modifier la publication</string>
+    <string name="institution_toast_news_updated">Actualité modifiée avec succès!</string>
+    <string name="institution_msg_delete_news">Voulez-vous vraiment supprimer cette actualité?</string>
+    <string name="institution_toast_news_deleted">Actualité supprimée</string>
+    <string name="institution_share_news">Partager l\'actualité</string>
+    <string name="institution_opening_document">Ouverture du document...</string>
+    <string name="institution_no_document_attached">Aucun document joint à ce résultat</string>
+    <string name="institution_share_result">Partager le résultat</string>
+    <string name="institution_rsvp_recorded">Votre participation a été enregistrée </string>
+    <string name="institution_calendar_scheduled">Rappel programmé pour cet événement </string>
+    <string name="institution_date_prefix">Date: </string>
+    <string name="institution_location_prefix"> • Lieu: </string>
+    <string name="institution_share_event">Partager l\'événement</string>
+    <string name="close">Fermer</string>
+    <string name="institution_comment_deleted">Commentaire supprimé</string>
+    <string name="institution_comment_reported">Commentaire signalé aux administrateurs</string>
+    <string name="hint_image_link_optional">Lien image (Optionnel)</string>
+    <string name="hint_doc_link_optional">Lien document / PDF (Optionnel)</string>
+    <string name="hint_date_location">Date et Lieu (ex: Samedi 15h, Salle A)</string>
+    <string name="toast_fill_title_content">Veuillez remplir le titre et le contenu</string>
+    <string name="toast_news_published">Actualité publiée avec succès</string>
+    <string name="toast_result_published">Résultat publié avec succès</string>
+    <string name="toast_event_published">Événement publié avec succès</string>
+
+    <!-- CreateProfileActivity -->
+    <string name="crop_activity_title">Recadrer</string>
+    <string name="toast_select_gender">Veuillez choisir le genre</string>
+    <string name="default_user_name">Utilisateur</string>
+    <string name="toast_cloud_save_error">Échec de l\'enregistrement cloud: %s</string>
+
+    <!-- GeminiAssistantActivity -->
+    <string name="gemini_prompt_sale">Rédige une annonce de vente très attrayante...</string>
+    <string name="gemini_prompt_post">Rédige une publication engageante pour partager...</string>
+    <string name="gemini_prompt_service">Rédige une offre de service professionnelle...</string>
+    <string name="toast_enter_prompt">Veuillez saisir votre demande ou sujet</string>
+    <string name="toast_ai_error">Erreur IA: %s</string>
+    <string name="clipboard_label_gemini">IA Gemini</string>
+    <string name="toast_text_copied">Texte copié dans le presse-papier! </string>
+
+    <!-- GroupChatActivity -->
+    <string name="group_locked_admin_blocks"> Les conversations de ce groupe ont été bloquées par l\'administrateur.</string>
+    <string name="group_locked_admin_only"> Ce groupe est verrouillé par l\'administrateur. Seuls les administrateurs peuvent envoyer des messages.</string>
+    <string name="char_counter_zero">0/%d</string>
+    <string name="dialog_title_search_group">Rechercher dans le groupe </string>
+    <string name="dialog_title_gemini_group_summary">Résumé IA Groupe Gemini</string>
+    <string name="call_missed">Appel manqué</string>
+    <string name="call_ended">Appel terminé</string>
+    <string name="reply_quote_prefix"> %s</string>
+
+    <!-- GroupListActivity -->
+    <string name="toast_min_friends_for_group">Vous devez posséder au moins 2 amis pour créer un groupe.</string>
+    <string name="members_count_format">%d membres</string>
+
+    <!-- GroupSettingsActivity -->
+    <string name="total_members_format">Nombre total de membres: %d</string>
+    <string name="dialog_title_leave_group">Quitter le groupe </string>
+    <string name="dialog_msg_leave_group">Voulez-vous vraiment quitter ce groupe?</string>
+    <string name="dialog_title_report_group">Signaler le groupe </string>
+    <string name="dialog_title_remove_from_group">Retirer du groupe</string>
+    <string name="dialog_msg_remove_from_group">Voulez-vous retirer %s du groupe?</string>
+    <string name="dialog_title_add_friends_group">Ajouter des amis au groupe </string>
+    <string name="group_settings_clear_history_title">Effacer l\'historique </string>
+    <string name="group_settings_clear_history_msg">Voulez-vous vraiment effacer tous les messages de ce groupe?</string>
+    <string name="group_settings_btn_clear">Effacer</string>
+    <string name="group_settings_history_cleared_toast">Historique du groupe effacé</string>
+    <string name="group_settings_clear_error_toast">Erreur lors de l\'effacement</string>
+    <string name="group_settings_view_profile">Voir le profil</string>
+    <string name="group_settings_remove_from_group">Retirer du groupe</string>
+    <string name="group_settings_locked_toast">Groupe verrouillé </string>
+    <string name="group_settings_unlocked_toast">Groupe déverrouillé </string>
+    <string name="group_settings_state_error_toast">Erreur lors du changement d\'état</string>
+    <string name="group_settings_conv_blocked_toast">Conversations bloquées </string>
+    <string name="group_settings_conv_unlocked_toast">Conversations débloquées </string>
+    <string name="group_settings_conv_block_error_toast">Erreur lors du blocage des conversations</string>
+    <string name="group_settings_voice_enabled_toast">Messages vocaux activés </string>
+    <string name="group_settings_voice_disabled_toast">Messages vocaux désactivés </string>
+    <string name="group_settings_name_updated_toast">Nom du groupe mis à jour</string>
+    <string name="group_settings_update_error_toast">Erreur lors de la mise à jour</string>
+    <string name="group_settings_rules_updated_toast">Règles du groupe mises à jour </string>
+    <string name="group_settings_no_rules">Aucune règle définie.</string>
+    <string name="group_settings_rules_error_toast">Erreur lors de la mise à jour des règles</string>
+    <string name="group_settings_btn_leave">Quitter</string>
+    <string name="group_settings_left_toast">Vous avez quitté le groupe</string>
+    <string name="group_settings_action_error_toast">Erreur lors de l\'action</string>
+    <string name="group_settings_report_hint">Motif du signalement (ex: spam, contenu inapproprié...)</string>
+    <string name="group_settings_btn_report">Signaler</string>
+    <string name="group_settings_default_report_reason">Aucun motif précisé</string>
+    <string name="group_settings_reported_toast">Groupe signalé aux modérateurs. Merci!</string>
+    <string name="group_settings_report_error_toast">Erreur lors du signalement</string>
+    <string name="group_settings_you_are_admin_toast">Vous êtes l\'administrateur du groupe</string>
+    <string name="group_settings_btn_remove">Retirer</string>
+    <string name="group_settings_member_removed_toast">%s retiré du groupe</string>
+    <string name="group_settings_all_friends_in_group_toast">Tous vos amis sont déjà dans le groupe</string>
+    <string name="group_settings_btn_add">Ajouter</string>
+    <string name="group_settings_friends_added_toast">%d ami(s) ajouté(s) au groupe</string>
+    <string name="group_member_admin_creator_suffix"> (Admin / Créateur)</string>
+
+    <!-- InstitutionDetailActivity -->
+    <string name="institution_contact_format">Tél: %s | Email: %s | Web: %s</string>
+    <string name="btn_like_count"> J\'aime (%d)</string>
+    <string name="btn_comment_count">Commenter (%d)</string>
+    <string name="dialog_title_post_options">Options de publication</string>
+    <string name="dialog_title_delete">Supprimer</string>
+    <string name="dialog_msg_delete_news">Voulez-vous vraiment supprimer cette actualité?</string>
+    <string name="comments_title_format">Commentaires: %s</string>
+
+    <!-- MarketplaceActivity -->
+    <string name="tab_all">Tout</string>
+    <string name="tab_sale">Vente</string>
+    <string name="tab_buy">Acheter</string>
+    <string name="tab_services">Services</string>
+    <string name="tab_real_estate">Immobilier</string>
+    <string name="tab_job">Emploi</string>
+
+    <!-- MarketplaceDetailActivity -->
+    <string name="price_on_quote_free">Sur devis / Gratuit</string>
+    <string name="seller_contact_format">Vendeur / Contact: %s</string>
+    <string name="views_count_format"> %d vues</string>
+    <string name="dialog_title_delete_listing">Supprimer l\'annonce</string>
+    <string name="dialog_msg_delete_listing">Voulez-vous vraiment supprimer cette annonce? Cette action est irréversible.</string>
+
+    <!-- MessageActivity -->
+    <string name="dialog_title_create_pin">Créer un code PIN </string>
+    <string name="dialog_msg_create_pin">Définissez un code PIN pour protéger vos conversations privées:</string>
+    <string name="dialog_title_pin_required">Code PIN requis </string>
+    <string name="dialog_msg_pin_required">Saisissez votre code PIN pour déverrouiller l\'accès:</string>
+    <string name="dialog_title_bulk_delete">Suppression groupée</string>
+    <string name="dialog_msg_bulk_delete">Voulez-vous vraiment supprimer %d discussion(s) sélectionnée(s)?</string>
+    <string name="dialog_msg_delete_conversation_user">Voulez-vous vraiment supprimer la discussion avec %s?</string>
+
+    <!-- PersonnellePageActivity -->
+    <string name="title_personal_page">Ma Page Personnelle</string>
+    <!-- DialogImagePreview -->
+    <string name="cd_enlarged_image">Image agrandie</string>
+    <string name="cd_download">Télécharger</string>
+    <string name="cd_share">Partager</string>
+    <string name="btn_profile">Profil</string>
+    <string name="btn_story">Story</string>
+    <string name="dialog_title_my_stats">Mes Statistiques</string>
+    <string name="profile_location_format">Habite à %s</string>
+    <string name="profile_profession_format">Profession: %s</string>
+    <string name="profile_email_format">Email: %s</string>
+    <string name="profile_phone_format">Téléphone: %s</string>
+    <string name="dialog_title_profile_photo">Photo de profil</string>
+    <string name="dialog_title_cover_photo">Photo de couverture</string>
+    <string name="dialog_title_personal_dashboard"> Tableau de bord personnel</string>
+    <string name="cover_photo_updated">Photo de couverture mise à jour!</string>
+    <string name="profile_photo_updated">Photo de profil mise à jour</string>
+    <string name="crop_photo">Recadrer la photo</string>
+    <string name="share_via">Partager via</string>
+    <string name="report_reason_hint">Raison du signalement</string>
+    <string name="report_post_title">Signaler la publication</string>
+    <string name="report_btn">Signaler</string>
+    <string name="video_prefix">Vidéo: </string>
+    <string name="story_redirect_home">Rendez-vous sur l\'accueil pour ajouter une story</string>
+    <string name="reels_video_info">Reels de vos vidéos</string>
+    <string name="events_upcoming_info">Évènements à venir</string>
+    <string name="active_member">Membre actif</string>
+    <string name="toast_enter_text_or_image">Veuillez écrire un texte ou ajouter une image.</string>
+    <string name="toast_post_added_success">Publication ajoutée avec succès!</string>
+    <string name="toast_post_add_error">Impossible d\'ajouter la publication.</string>
+    <string name="toast_no_photos">Vous n\'avez pas encore de photos.</string>
+    <string name="view_profile_photo">Voir la photo de profil</string>
+    <string name="change_profile_photo">Changer la photo de profil</string>
+    <string name="toast_no_profile_photo">Aucune photo de profil définie.</string>
+    <string name="view_cover_photo">Voir la photo de couverture</string>
+    <string name="change_cover_photo">Changer la photo de couverture</string>
+    <string name="toast_no_cover_photo">Aucune photo de couverture définie.</string>
+    <string name="toast_no_photo_available">Aucune photo disponible</string>
+    <string name="photo_baobabtd">Photo BaobabTD</string>
+    <string name="share_photo_via">Partager la photo via</string>
+    <string name="edit_post_title">Modifier la publication</string>
+    <string name="toast_post_updated_success">Publication modifiée avec succès</string>
+    <string name="delete_post_title">Supprimer la publication</string>
+    <string name="delete_post_confirm">Voulez-vous vraiment supprimer cette publication?</string>
+    <string name="toast_friends_hidden_private">Liste d\'amis masquée (Mode profil privé activé )</string>
+    <string name="friends_hidden_private_notice">Liste d\'amis masquée en mode profil privé</string>
+    <string name="friend_default_name">Ami</string>
+
+    <!-- UserPageActivity -->
+    <string name="dialog_msg_report_post_mods">Voulez-vous signaler cette publication aux modérateurs?</string>
+    <string name="profile_not_specified">Non renseigné</string>
+    <string name="profile_dob_format">Né(e) le %s</string>
+
+    <!-- PersonnelProfilActivity -->
+    <string name="profil_block_management_settings">Gestion du blocage dans Paramètres</string>
+    <string name="profil_no_saved_posts">Aucune publication enregistrée</string>
+    <string name="profil_media_post">Publication média</string>
+    <string name="profil_author_default">Auteur</string>
+    <string name="profil_saved_posts_title_format">Publications enregistrées (%d)</string>
+    <string name="publications_count_format">Publications (%d)</string>
+    <string name="friends_count_format">Ami(e)s (%d)</string>
+    <string name="blocked_count_format">Bloqué(e)s (%d)</string>
+
+    <!-- AcceuilActivity Toasts -->
+    <string name="acceuil_crop_error_format">Erreur lors du recadrage: %s</string>
+    <string name="acceuil_photos_selected_format">%d photo(s) sélectionnée(s)</string>
+    <string name="acceuil_press_again_to_exit">Appuyez à nouveau sur Retour pour quitter</string>
+    <string name="acceuil_story_prep_error">Erreur lors de la préparation de la story</string>
+    <string name="acceuil_story_published">Story publiée!</string>
+    <string name="acceuil_publish_error">Erreur lors de la publication</string>
+    <string name="acceuil_reaction_sent_format">Réaction %s envoyée!</string>
+    <string name="acceuil_reply_sent">Réponse envoyée à l\'auteur</string>
+    <string name="acceuil_send_error">Erreur lors de l\'envoi</string>
+    <string name="acceuil_logout_success">Déconnexion réussie</string>
+    <string name="acceuil_post_reported">Publication signalée aux administrateurs</string>
+    <string name="acceuil_report_error">Erreur lors du signalement</string>
+    <string name="acceuil_playstore_error">Impossible d\'ouvrir Google Play Store</string>
+    <string name="acceuil_empty_post_warning">Écrivez un texte ou sélectionnez une photo/vidéo</string>
+    <string name="acceuil_offline_saved">Mode Hors-Ligne: Publication enregistrée localement! Elle sera envoyée au Cloud dès le retour du réseau.</string>
+    <string name="acceuil_post_shared">Publication partagée!</string>
+    <string name="acceuil_edit_time_limit">Modification de la publication impossible après 10 heures</string>
+    <string name="acceuil_post_modified">Publication modifiée!</string>
+    <string name="acceuil_edit_error">Erreur de modification</string>
+    <string name="acceuil_post_deleted">Publication supprimée</string>
+    <string name="acceuil_delete_error">Erreur de suppression</string>
+    <string name="acceuil_email_verification_resent">E-mail de vérification renvoyé avec succès!</string>
+    <string name="acceuil_email_verified">E-mail vérifié avec succès!</string>
+    <string name="acceuil_email_not_verified">E-mail non encore vérifié. Veuillez cliquer sur le lien reçu.</string>
+    <string name="acceuil_connection_restored_format">Connexion rétablie: %d élément(s) synchronisé(s)</string>
+    <string name="acceuil_offline_pending_format"> Mode Hors-Ligne: %d élément(s) en attente de synchronisation</string>
+
+    <!-- Additional Extracted Strings -->
+    <string name="user_reacted_format">Vous avez réagi: %s</string>
+    <string name="reported_by_format">Signalé par: %s</string>
+    <string name="report_reason_format">Raison: %s</string>
+    <string name="reply_to_format">Réponse à %s</string>
+    <string name="lives_in_format">Habite à %s</string>
+    <string name="profession_format">Profession: %s</string>
+    <string name="email_format">Email: %s</string>
+    <string name="phone_format">Téléphone: %s</string>
+    <string name="private_friends_notice">Liste d\'amis masquée en mode profil privé</string>
+    <string name="no_friends_moment">Aucun ami pour le moment</string>
+    <string name="welcome_ecosystem_sponsor">Bienvenue %s!\nCet espace est dédié au soutien de l\'écosystème Baobab TD.</string>
+    <string name="active_badges_format">Badges actifs (valides 30 jours): %d </string>
+    <string name="rewarded_interstitials_format">Interstitiels récompensés (valides 30 jours): %d</string>
+    <string name="toast_login_required">Veuillez vous connecter pour effectuer cette action.</string>
+    <string name="toast_verify_email_phone_settings">Veuillez vérifier votre e-mail et votre numéro de téléphone dans les Paramètres.</string>
+    <string name="replying_to_format">En réponse à %s...</string>
+    <string name="group_video_call">Appel vidéo de groupe</string>
+    <string name="group_voice_call">Appel vocal de groupe</string>
+    <string name="call_duration_format">%d min et %d s</string>
+    <string name="callback_config_toast">Rappel d\'appel en configuration</string>
+    <string name="institution_type_default">Établissement</string>
+    <string name="institution_contact_info_format">Tél: %s | Email: %s</string>
+    <string name="born_date_format">Né(e) le %s</string>
+    <string name="user_stats_summary_format">%d ami(e)s • %d publications</string>
+
+    <!-- Certification Requests & Management -->
+    <string name="cert_dialog_title_badge">Demande de certification (Badge Bleu)</string>
+    <string name="cert_hint_full_name">Nom et Prénom complets</string>
+    <string name="cert_hint_doc_number">Numéro de pièce d\'identité</string>
+    <string name="cert_btn_recto">Joindre Recto de la pièce</string>
+    <string name="cert_btn_verso">Joindre Verso de la pièce</string>
+    <string name="cert_files_none">Aucun fichier joint</string>
+    <string name="cert_btn_selfie">Prendre un Selfie avec la pièce</string>
+    <string name="cert_selfie_preview_desc">Aperçu selfie</string>
+    <string name="cert_crop_recto">Recadrer le recto</string>
+    <string name="cert_crop_verso">Recadrer le verso</string>
+    <string name="admin_cert_request_option_1">1. Demande (s) de certification</string>
+    <string name="admin_cert_request_option_2">2. Retirer la certification</string>
+
+    <string name="admin_config_phone_verify_title">Configuration de la vérification de téléphone</string>
+    <string name="admin_config_phone_verify_desc">Choisissez la méthode de vérification active pour tous les utilisateurs:</string>
+    <string name="admin_verify_option_user_choice">1. Laisser l\'utilisateur choisir (WhatsApp / SMS)</string>
+    <string name="admin_verify_option_force_whatsapp">2. Forcer uniquement WhatsApp</string>
+    <string name="admin_verify_option_force_sms">3. Forcer uniquement SMS OTP (Firebase)</string>
+
+
+    <!-- ============================================================ -->
+    <!-- Class ChatActivity -->
+    <!-- ============================================================ -->
+    <string name="chat_crop_image_title">Recadrer l\'image</string>
+    <string name="chat_max_photos_warning">Seules les 10 premières photos ont été envoyées</string>
+    <string name="chat_photos_sent_success">Photos envoyées avec succès</string>
+    <string name="chat_photos_send_error">Erreur lors de l\'envoi des photos</string>
+    <string name="chat_video_save_error">Erreur lors de l\'enregistrement de la vidéo</string>
+    <string name="chat_user_profile_unavailable">Profil utilisateur non disponible</string>
+    <string name="chat_voice_recording_hint">Enregistrement vocal... Appuyez de nouveau pour envoyer </string>
+    <string name="chat_mic_start_error">Erreur démarrage micro</string>
+    <string name="chat_voice_sent_success">Message vocal envoyé</string>
+    <string name="chat_audio_recording_error">Erreur enregistrement audio</string>
+    <string name="chat_audio_paused">Lecture audio en pause </string>
+    <string name="chat_audio_resumed">Reprise de la lecture </string>
+    <string name="chat_audio_playing">Lecture audio </string>
+    <string name="chat_audio_play_error">Lecture audio impossible</string>
+    <string name="chat_default_correspondent">Correspondant</string>
+    <string name="chat_presence_just_now">En ligne il y a un instant</string>
+    <string name="chat_presence_minutes_ago">En ligne il y a %d min</string>
+    <string name="chat_presence_hours_ago">En ligne il y a %d h</string>
+    <string name="chat_presence_days_ago">En ligne il y a %d j</string>
+    <string name="chat_presence_date">En ligne le %s</string>
+    <string name="chat_send_error">Erreur lors de l\'envoi</string>
+    <string name="chat_image_prep_error">Erreur lors de la préparation de l\'image</string>
+    <string name="chat_image_send_error">Erreur lors de l\'envoi de l\'image</string>
+    <string name="chat_media_attachment_placeholder">[Média/Pièce jointe]</string>
+    <string name="chat_message_unpinned">Message désépinglé</string>
+    <string name="chat_jump_to_pinned">Saut vers le message épinglé </string>
+    <string name="chat_pinned_not_found">Message épinglé introuvable</string>
+    <string name="chat_clipboard_message_label">Message</string>
+    <string name="chat_message_copied">Message copié dans le presse-papier</string>
+    <string name="chat_action_unpin_message"> Désépingler le message</string>
+    <string name="chat_action_pin_message"> Épingler le message</string>
+    <string name="chat_message_pinned">Message épinglé </string>
+    <string name="chat_message_deleted">Message supprimé</string>
+    <string name="chat_reply_deleted">Message supprimé</string>
+    <string name="chat_delete_time_limit_exceeded">Impossible de supprimer: le délai d\'une heure est dépassé</string>
+    <string name="chat_dialog_edit_title">Modifier le message</string>
+    <string name="chat_message_edited">Message modifié</string>
+    <string name="chat_edit_error">Erreur lors de la modification</string>
+    <string name="chat_author_you">Vous</string>
+    <string name="chat_author_user">Utilisateur</string>
+    <string name="chat_media_photo">Photo</string>
+    <string name="chat_media_video">Vidéo</string>
+    <string name="chat_no_users_to_share">Aucun utilisateur à qui partager</string>
+    <string name="chat_share_image_title">Partager l\'image avec un utilisateur</string>
+    <string name="chat_image_shared_with">Image partagée avec %s</string>
+    <string name="chat_share_error">Erreur lors du partage</string>
+    <string name="chat_menu_ai_summary">Résumé IA (150 msgs)</string>
+    <string name="chat_menu_search_message">Rechercher un message</string>
+    <string name="chat_menu_read_receipts">Confirmations de lecture</string>
+    <string name="chat_read_receipts_dialog_title">Confirmations de lecture</string>
+    <string name="chat_read_receipts_desc">Lorsque les confirmations de lecture sont désactivées, vous ne pourrez pas voir ni envoyer de confirmations de lecture.</string>
+    <string name="chat_read_receipts_enabled_toast">Confirmations de lecture activées</string>
+    <string name="chat_read_receipts_disabled_toast">Confirmations de lecture désactivées</string>
+    <string name="chat_menu_delete_conversation"> Supprimer la conversation</string>
+    <string name="chat_search_hint">Mot-clé ou texte...</string>
+    <string name="chat_search_dialog_title">Rechercher dans la discussion </string>
+    <string name="chat_search_no_results">Aucun message trouvé pour \"%s\"</string>
+    <string name="chat_search_results_title">Résultats (%d)</string>
+    <string name="chat_dialog_close">Fermer</string>
+    <string name="chat_delete_conversation_title">Supprimer la conversation</string>
+    <string name="chat_delete_conversation_message">Voulez-vous vraiment supprimer cette conversation? Tous les messages seront effacés.</string>
+    <string name="chat_conversation_deleted">Conversation supprimée</string>
+    <string name="chat_delete_conversation_error">Erreur lors de la suppression</string>
+    <string name="chat_ai_no_messages">Aucun message à résumer dans cette discussion</string>
+    <string name="chat_ai_me">Moi</string>
+    <string name="chat_ai_generating_summary">Génération du résumé IA Gemini...</string>
+    <string name="chat_ai_summary_title">Résumé IA Gemini</string>
+    <string name="chat_dialog_ok">OK</string>
+    <string name="chat_ai_error">Erreur IA: %s</string>
+    <string name="chat_media_option_photo">Une photo</string>
+    <string name="chat_media_option_multiple_photos">Plusieurs photos</string>
+    <string name="chat_media_option_video">Une vidéo</string>
+    <string name="chat_select_photos_title">Sélectionner des photos</string>
+    <string name="chat_offline_saved">Mode Hors-Ligne: Message enregistré localement!</string>
+    <string name="chat_mic_permission_denied">Permission microphone refusée</string>
+    <string name="remove_member_desc">Retirer le membre</string>
+
+    <!-- ============================================================ -->
+    <!-- Class GroupChatActivity -->
+    <!-- ============================================================ -->
+    <string name="group_chat_msg_unpinned">Message désépinglé</string>
+    <string name="group_chat_jump_to_pinned">Saut vers le message épinglé </string>
+    <string name="group_chat_pinned_not_found">Message épinglé introuvable</string>
+    <string name="group_chat_media_placeholder">[Média]</string>
+    <string name="group_chat_member">Membre</string>
+    <string name="group_chat_photo_emoji">Photo </string>
+    <string name="group_chat_video_emoji">Vidéo </string>
+    <string name="group_chat_crop_title">Recadrer l\'image</string>
+    <string name="group_chat_max_photos_warning">Seules les 10 premières photos ont été envoyées</string>
+    <string name="group_chat_photos_sent">Photos de groupe envoyées</string>
+    <string name="group_chat_photos_send_error">Erreur lors de l\'envoi des photos</string>
+    <string name="group_chat_video_save_error">Erreur lors de l\'enregistrement de la vidéo</string>
+    <string name="group_chat_pdf_save_error">Erreur lors de l\'enregistrement du PDF</string>
+    <string name="group_chat_group_label">Groupe</string>
+    <string name="group_chat_voice_call_progress">Appel vocal de groupe en cours... </string>
+    <string name="group_chat_video_call_progress">Appel vidéo de groupe en cours... </string>
+    <string name="group_chat_blocked_admin"> Les conversations de ce groupe ont été bloquées par l\'administrateur.</string>
+    <string name="group_chat_locked_admin"> Ce groupe est verrouillé par l\'administrateur. Seuls les administrateurs peuvent envoyer des messages.</string>
+    <string name="group_chat_blocked_warning">Les conversations de ce groupe sont bloquées </string>
+    <string name="group_chat_locked_warning">Le groupe est verrouillé par l\'administrateur </string>
+    <string name="group_chat_send_error">Erreur d\'envoi du message</string>
+    <string name="group_chat_file_send_error">Erreur lors de l\'envoi du document</string>
+    <string name="group_chat_voice_hint">Enregistrement vocal... Appuyez de nouveau pour envoyer </string>
+    <string name="group_chat_mic_error">Erreur démarrage micro</string>
+    <string name="group_chat_voice_sent">Message vocal envoyé</string>
+    <string name="group_chat_audio_error">Erreur enregistrement audio</string>
+    <string name="group_chat_audio_playing">Lecture audio </string>
+    <string name="group_chat_audio_play_error">Lecture audio impossible</string>
+    <string name="group_chat_media_opt_1">Prendre une photo</string>
+    <string name="group_chat_media_opt_2">Sélectionner photos</string>
+    <string name="group_chat_media_opt_3">Sélectionner et envoyer une vidéo</string>
+    <string name="group_chat_media_opt_4">Envoyer un document PDF</string>
+    <string name="group_chat_attach_title">Joindre un fichier</string>
+    <string name="group_chat_attach_photo_title">Joindre une photo au groupe</string>
+    <string name="group_chat_translate_none">Aucun texte à traduire</string>
+    <string name="group_chat_delete_error">Impossible de supprimer: délai dépassé ou non autorisé</string>
+    <string name="group_chat_pdf_app_error">Aucune application trouvée pour ouvrir ce PDF</string>
+    <string name="group_chat_like_toast">J\'aime </string>
+    <string name="group_chat_menu_ai_summary"> Résumé IA du groupe (150 msgs)</string>
+    <string name="group_chat_menu_search"> Rechercher un message</string>
+    <string name="group_chat_menu_voice_call"> Appel vocal de groupe</string>
+    <string name="group_chat_menu_video_call"> Appel vidéo de groupe</string>
+    <string name="group_chat_search_dialog_title">Rechercher dans le groupe </string>
+    <string name="group_chat_call_config_voice">Appel vocal en configuration</string>
+    <string name="group_chat_call_config_video">Appel vidéo en configuration</string>
+    <string name="group_chat_ai_no_messages">Aucun message à résumer dans ce groupe</string>
+    <string name="group_chat_ai_generating">Génération du résumé du groupe par l\'IA Gemini...</string>
+    <string name="group_chat_ai_summary_title">Résumé IA Groupe Gemini</string>
+    <string name="group_chat_reply_mention">Vous avez répondu</string>
+    <string name="group_chat_reply_mention_other">%s a répondu</string>
+    <string name="group_name_default">Nom du groupe</string>
+    <string name="group_last_message_default">Dernier message...</string>
+    <string name="group_member_count_default">3 membres</string>
+
+    <!-- Marketplace Activities Additions -->
+    <string name="marketplace_default_title">Sans titre</string>
+    <string name="marketplace_default_category">ACHAT</string>
+    <string name="marketplace_default_city">N\'Djamena</string>
+    <string name="marketplace_no_description">Aucune description fournie.</string>
+    <string name="marketplace_whatsapp_message_default">Bonjour, je vous contacte depuis la Marketplace BaobabTD.</string>
+    <string name="marketplace_toast_item_deleted">Annonce supprimée avec succès</string>
+    <string name="marketplace_toast_no_phone">Aucun numéro de téléphone disponible</string>
+    <string name="marketplace_toast_call_error">Impossible de passer l\'appel</string>
+    <string name="marketplace_toast_no_whatsapp">Aucun numéro WhatsApp disponible</string>
+    <string name="marketplace_whatsapp_message_format">Bonjour %s, je vous contacte depuis la Marketplace BaobabTD.</string>
+    <string name="marketplace_toast_whatsapp_error">Impossible d\'ouvrir WhatsApp</string>
+    <string name="marketplace_toast_seller_not_found">Vendeur introuvable pour le chat in-app</string>
+    <string name="marketplace_default_seller">Vendeur</string>
+    <string name="marketplace_toast_image_select_error">Erreur de sélection d\'image</string>
+    <string name="marketplace_ai_generating">Génération de la description par l\'IA Gemini...</string>
+    <string name="marketplace_ai_generated_success">Description générée par l\'IA! </string>
+    <string name="marketplace_ai_error_format">Erreur IA: %s</string>
+    <string name="marketplace_toast_title_required">Veuillez saisir le titre de l\'annonce</string>
+    <string name="marketplace_toast_phone_required">Veuillez saisir un numéro de téléphone de contact</string>
+    <string name="marketplace_default_user">Utilisateur</string>
+    <string name="marketplace_toast_published_success">Annonce publiée avec succès! </string>
+    <string name="marketplace_toast_publish_error">Erreur lors de la publication de l\'annonce</string>
+
+    <string-array name="marketplace_publish_categories">
+        <item>VENTE (Articles &amp; Biens)</item>
+        <item>ACHAT (Recherche / Besoins)</item>
+        <item>SERVICES (Prestations &amp; Freelance)</item>
+        <item>IMMOBILIER (Maisons, Terrains, Appartements)</item>
+        <item>EMPLOI (Offres d\'emploi &amp; Recrutement)</item>
+    </string-array>
+
+    <string-array name="marketplace_publish_cities">
+        <item>N\'Djamena</item>
+        <item>Moundou</item>
+        <item>Abéché</item>
+        <item>Sarh</item>
+        <item>Koumra</item>
+        <item>Kelo</item>
+        <item>Am Timan</item>
+        <item>Bongor</item>
+        <item>Pala</item>
+        <item>Doba</item>
+        <item>Ati</item>
+        <item>Mongo</item>
+        <item>Faya-Largeau</item>
+        <item>Autre ville Tchad</item>
+    </string-array>
+
+    <string name="gender_male">Masculin</string>
+    <string name="error_generic">Erreur</string>
+
+    <!-- Class NotificationActivity -->
+    <string name="toast_loading_previous_notifications">Chargement des notifications précédentes...</string>
+    <string name="menu_mark_all_read">Tout marquer comme lu</string>
+    <string name="toast_notification_search">Recherche dans les notifications</string>
+    <string name="toast_all_notifications_read">Toutes les notifications ont été marquées comme lues</string>
+
+    <!-- PersonnellePageActivity -->
+    <string name="crop_image_title">Recadrer l\'image</string>
+    <string name="crop_photo_title">Recadrer la photo</string>
+    <string name="profile_cover_updated">Photo de couverture mise à jour!</string>
+    <string name="profile_avatar_updated">Photo de profil mise à jour</string>
+    <string name="profile_add_story_redirect">Rendez-vous sur l\'accueil pour ajouter une story</string>
+    <string name="profile_view_friends_format">Voir mes ami(e)s (%d)</string>
+    <string name="profile_view_posts_format">Voir mes publications (%d)</string>
+    <string name="profile_stats_title">Mes Statistiques</string>
+    <string name="profile_reels_info">Reels de vos vidéos</string>
+    <string name="profile_events_info">Évènements à venir</string>
+    <string name="profile_default_bio">Membre actif BaobabTD</string>
+    <string name="profile_stats_summary_format">%d ami(e)s • %d publications</string>
+    <string name="profile_enter_text_or_image">Veuillez écrire un texte ou ajouter une image.</string>
+    <string name="toast_post_added">Publication ajoutée avec succès!</string>
+    <string name="profile_post_add_error">Impossible d\'ajouter la publication.</string>
+    <string name="photo_type_profile">Photo de profil</string>
+    <string name="photo_type_cover">Photo de couverture</string>
+    <string name="profile_post_photo_format">Publication (%s)</string>
+    <string name="profile_no_photos">Vous n\'avez pas encore de photos.</string>
+    <string name="profile_view_avatar">Voir la photo de profil</string>
+    <string name="profile_change_avatar">Changer la photo de profil</string>
+    <string name="profile_no_avatar_defined">Aucune photo de profil définie.</string>
+    <string name="profile_view_cover">Voir la photo de couverture</string>
+    <string name="profile_change_cover">Changer la photo de couverture</string>
+    <string name="profile_no_cover_defined">Aucune photo de couverture définie.</string>
+    <string name="profile_no_photo_available">Aucune photo disponible</string>
+    <string name="profile_photo_share_subject">Photo BaobabTD</string>
+    <string name="profile_avatar_updated_success">Photo de profil mise à jour avec succès!</string>
+    <string name="profile_story_published_success">Photo publiée en story avec succès!</string>
+    <string name="profile_story_publish_error">Erreur lors de la publication en story</string>
+    <string name="profile_delete_photo_title">Supprimer la photo</string>
+    <string name="profile_delete_photo_msg">Voulez-vous vraiment supprimer cette photo?</string>
+    <string name="profile_photo_deleted">Photo supprimée</string>
+    <string name="profile_post_updated_success">Publication modifiée avec succès</string>
+    <string name="profile_delete_post_title">Supprimer la publication</string>
+    <string name="profile_delete_error">Erreur lors de la suppression</string>
+    <string name="profile_dashboard_title"> Tableau de bord personnel</string>
+    <string name="profile_dashboard_summary_format">Récapitulatif de votre activité:\n\n• Publications: %1$d\n• Ami(e)s: %2$d\n• Comptes bloqué(e)s: %3$d\n\nVotre page personnelle résume l\'ensemble de vos publications et de vos interactions.</string>
+    <string name="profile_friends_hidden_private">Liste d\'amis masquée (Mode profil privé activé )</string>
+
+    <!-- PubliciteActivity -->
+    <string name="default_cher_utilisateur">Cher utilisateur</string>
+    <string name="toast_loading_ad">Chargement de l\'annonce...</string>
+    <string name="toast_ad_support_thanks">Merci de soutenir notre application!</string>
+    <string name="toast_loading_rewarded_video">Chargement de la vidéo récompensée...</string>
+    <string name="reward_badge_success_format">Badge de soutien obtenu (valide 30 jours)! Total: %d </string>
+    <string name="toast_loading_rewarded_interstitial">Chargement de l\'interstitiel récompensé...</string>
+    <string name="rewarded_interstitial_badge_success_format">Badge d\'interstitiel récompensé obtenu! Total: %d </string>
+    <string name="profile_default_user_name">Utilisateur</string>
+    <string name="profile_not_specified_feminine">Non renseignée</string>
+    <string name="profile_default_bio_member">Membre BaobabTD</string>
+    <string name="register_google_error_format">Erreur Google (%d): L\'empreinte SHA-1 de l\'application doit être ajoutée sur Firebase Console.</string>
+    <string name="register_google_cancelled">Connexion Google annulée</string>
+    <string name="register_google_unavailable_format">Connexion Google indisponible (Code: %d)</string>
+
+    <!-- PublishMarketplaceActivity -->
+    <string name="marketplace_ai_prompt_prefix">Rédige une description complète et professionnelle pour la vente de: </string>
+    <string name="marketplace_ai_default_item">un article</string>
+    <string name="marketplace_ai_prompt_at"> à </string>
+    <string name="default_city_ndjamena">N\'Djamena</string>
+    <string name="marketplace_ai_prompt_price_prefix"> pour un prix de </string>
+    <string name="currency_fcfa"> FCFA</string>
+
+    <!-- TrouverAmisActivity -->
+    <string name="friend_invitation_sent_toast">Invitation envoyée!</string>
+    <string name="friend_send_error_toast">Erreur d\'envoi</string>
+    <string name="friend_request_canceled_toast">Demande annulée</string>
+    <string name="friend_cancel_error_toast">Erreur d\'annulation</string>
+    <string name="permission_contacts_denied_toast">Permission d\'accès aux contacts refusée</string>
+    <string name="contacts_none_found_toast">Aucun contact trouvé dans le répertoire</string>
+    <string name="contact_on_app_suffix"> (Sur BaobabTD)</string>
+    <string name="contacts_dialog_title_format"> Contacts du téléphone (%d)</string>
+    <string name="contact_action_chat">Discuter</string>
+    <string name="contact_action_call">Appeler</string>
+    <string name="contact_action_view_profile">Voir le profil</string>
+    <string name="contact_action_add_friend"> Ajouter en ami</string>
+    <string name="friend_invitation_sent_to_format">Invitation envoyée à %s</string>
+    <string name="contact_invite_title_format">Inviter %s</string>
+    <string name="contact_not_registered_msg">Ce contact n\'est pas encore inscrit sur BaobabTD. Voulez-vous lui envoyer une invitation?</string>
+    <string name="contact_btn_invite">Inviter </string>
+    <string name="contact_invite_sms_format">Rejoins-moi sur BaobabTD! Télécharge l\'application ici: https://play.google.com/store/apps/details?id=%s</string>
+    <string name="contact_invite_error_toast">Erreur d\'envoi d\'invitation</string>
+
+    <!-- UserPageActivity -->
+    <string name="user_page_image_load_error">Erreur lors du chargement de l\'image</string>
+    <string name="user_page_share_post_format">Publication de %1$s sur BaobabTD:\n%2$s</string>
+    <string name="status_offline">Hors ligne</string>
+    <string name="user_page_no_photos">Cet utilisateur n\'a pas encore de photos.</string>
+
+    <!-- VideoPlayerActivity -->
+    <string name="video_player_default_title">Lecteur Vidéo </string>
+    <string name="video_url_not_found">URL vidéo introuvable</string>
+    <string name="video_play_error_format">Erreur de lecture vidéo: %s</string>
+    <string name="video_pip_menu"> PiP</string>
+
+    <!-- LibraryActivity Arrays -->
+    <string-array name="library_niveaux">
+        <item>TOUT</item>
+        <item>Primaire</item>
+        <item>Collège</item>
+        <item>Lycée</item>
+        <item>Université</item>
+        <item>Formation professionnelle</item>
+    </string-array>
+    <string-array name="library_matieres">
+        <item>TOUT</item>
+        <item>Mathématiques</item>
+        <item>Français</item>
+        <item>Physique</item>
+        <item>SVT</item>
+        <item>Histoire</item>
+        <item>Géographie</item>
+        <item>Anglais</item>
+        <item>Informatique</item>
+        <item>Économie</item>
+    </string-array>
+    <string-array name="library_book_niveaux">
+        <item>Primaire</item>
+        <item>Collège</item>
+        <item>Lycée</item>
+        <item>Université</item>
+        <item>Formation professionnelle</item>
+        <item>Concours</item>
+    </string-array>
+    <string-array name="library_book_types">
+        <item>LIVRE</item>
+        <item>COURS</item>
+        <item>ANNALE</item>
+        <item>CORRIGE</item>
+    </string-array>
+    <string-array name="library_categories">
+        <item>Mathématiques</item>
+        <item>Français</item>
+        <item>Physique</item>
+        <item>SVT</item>
+        <item>Histoire</item>
+        <item>Géographie</item>
+        <item>Anglais</item>
+        <item>Informatique</item>
+        <item>Économie</item>
+    </string-array>
+
+    <!-- TimeUtils -->
+    <string name="time_expired">Expirée</string>
+    <string name="time_hours_remaining_format">%dh restantes</string>
+    <string name="time_minutes_remaining_format">%dm restantes</string>
+
+    <!-- LoginViewModel -->
+    <string name="login_vm_fill_fields">Saisissez un e-mail et un mot de passe valide</string>
+    <string name="login_vm_auth_failure">Échec de l\'authentification</string>
+    <string name="login_vm_reset_success">SUCCESS: Un e-mail de réinitialisation a été envoyé</string>
+    <string name="login_vm_reset_error">Erreur de réinitialisation</string>
+    <string name="register_vm_failure">Échec de l\'inscription</string>
+
+    <string name="admin_cert_management_title">Gestion des certifications</string>
+    <string name="admin_cert_loading_error_format">Erreur lors du chargement: %s</string>
+    <string name="admin_cert_revoke_message_format">Voulez-vous retirer la certification de %s?</string>
+    <string name="group_chat_members_count_format">%d membres</string>
+
+    <string name="comments_title">Commentaires</string>
+    <string name="author_label">Auteur</string>
+    <string name="just_now">À l\'instant</string>
+    <string name="like_button">J\'aime</string>
+    <string name="replying_to_user_hint">Répondre...</string>
+    <string name="image_preview_desc">Aperçu de l\'image</string>
+    <string name="delete_image">Supprimer l\'image</string>
+    <string name="hint_write_comment">Écrire un commentaire...</string>
+    <string name="attach_image">Joindre une image</string>
+    <string name="group_members_ellipsis">Membres...</string>
+    <string name="typing_indicator">En train d\'écrire...</string>
+    <string name="cd_pinned_icon">Icône épinglé</string>
+    <string name="unpin_message_desc">Désépingler</string>
+    <string name="cancel_reply_desc">Annuler la réponse</string>
+    <string name="attach_photo_desc">Joindre une photo</string>
+    <string name="record_audio_desc">Enregistrer un message vocal</string>
+    <string name="hint_message">Message</string>
+    <string name="char_counter_sample">0/500</string>
+    <string name="comment_button">Commenter</string>
+    <string name="share_button"> Partager</string>
+    <string name="date_label">Date</string>
+    <string name="news_title_sample">Titre Actualité</string>
+    <string name="news_content_sample">Contenu de l\'actualité...</string>
+    <string name="title_group_settings">Gestion du Groupe </string>
+    <string name="group_info_section">Informations du Groupe</string>
+    <string name="group_total_members_format">Nombre total de membres: %d</string>
+    <string name="group_rules_section">Règles du Groupe</string>
+    <string name="group_settings_rules_hint">Définir les règles du groupe...</string>
+    <string name="group_settings_update_rules">Mettre à jour les règles</string>
+    <string name="group_lock_section">Verrouiller le groupe</string>
+    <string name="group_lock_desc">Seuls les administrateurs pourront envoyer des messages</string>
+    <string name="group_block_section">Bloquer les conversations </string>
+    <string name="group_block_desc">Bloquer complètement les échanges dans le groupe</string>
+    <string name="group_voice_section">Messages vocaux</string>
+    <string name="group_voice_desc">Permettre aux membres d\'envoyer des audios</string>
+    <string name="group_members_section">Membres du Groupe</string>
+    <string name="group_add_friends_action">Ajouter des amis au groupe </string>
+    <string name="group_clear_history_action">Effacer l\'historique du groupe </string>
+    <string name="title_publicite">Publicités &amp; Partenaires </string>
+    <string name="sponsor_space_title">Espace Sponsorisé</string>
+    <string name="sponsored_ad_title">Annonce sponsorisée</string>
+    <string name="fullscreen_ad_desc">Vous pouvez visionner une annonce plein écran si vous le souhaitez.</string>
+    <string name="btn_watch_ad">Visionner une annonce</string>
+    <string name="btn_watch_rewarded_video">Regarder la vidéo (+1 Badge)</string>
+    <string name="btn_suivre_pub">Suivre la pub </string>
+    <string name="reward_status_sample">Récompenses obtenues: 0 </string>
+    <string name="reward_badge_note">(Simple badge de profil Baobab)</string>
+    <string name="rewarded_interstitial_title">Interstitiel avec Récompense</string>
+    <string name="rewarded_interstitial_desc">Regardez l\'annonce interstitielle récompensée pour gagner un bonus.</string>
+    <string name="rewarded_interstitial_status_sample">Interstitiels récompensés: 0 </string>
+    <string name="rewarded_video_title">Vidéo Récompensée</string>
+    <string name="msg_no_notifications">Aucune notification pour le moment</string>
+    <string name="comment_content_placeholder">Contenu du commentaire</string>
+    <string name="comment_image_description">Image du commentaire</string>
+    <string name="btn_reply">Répondre</string>
+    <string name="report_count_default">Sig: 0</string>
+    <string name="action_reply_quote"> Répondre (Citer)</string>
+    <string name="action_translate_ai">Traduire (IA Gemini)</string>
+    <string name="action_pin_message"> Épingler le message</string>
+    <string name="story_insights_title">Statistiques de la Story</string>
+    <string name="tab_views">Vues</string>
+    <string name="story_photo_description">Photo de la story</string>
+    <string name="story_zero_views"> 0 vues</string>
+    <string name="react_prompt">Réagir:</string>
+    <string name="reply_story_hint">Répondre à la story...</string>
+    <string name="title_my_photos">Mes Photos</string>
+    <string name="video_player_close_description">Fermer le lecteur vidéo</string>
+    <string name="default_username">Nom d\'utilisateur</string>
+    <string name="sample_email">email@example.com</string>
+    <string name="role_admin">Admin</string>
+    <string name="limit_sharing">Limiter partage</string>
+    <string name="call_log_default_name">Nom du correspondant</string>
+    <string name="call_log_date_sample">29 juillet, 08:14</string>
+    <string name="relaunch_audio_call">Relancer l\'appel vocal</string>
+    <string name="relaunch_video_call">Relancer l\'appel vidéo</string>
+    <string name="institution_name_placeholder">Nom de l\'établissement</string>
+    <string name="institution_type_city_placeholder">Type • Ville</string>
+    <string name="institution_desc_placeholder">Description courte...</string>
+    <string name="event_title_placeholder">Titre Événement</string>
+    <string name="event_desc_placeholder">Description de l\'événement...</string>
+    <string name="event_date_location_placeholder">Date • Lieu</string>
+    <string name="btn_rsvp">Je participe</string>
+    <string name="btn_reminder">Rappel</string>
+    <string name="group_message_placeholder">Message de groupe</string>
+    <string name="sample_pdf_name">Document.pdf</string>
+    <string name="call_icon_description">Icône d\'appel</string>
+    <string name="cd_audio_play">Lecture audio</string>
+    <string name="cd_waveform">Onde sonore</string>
+    <string name="kyc_dialog_title"> Vérification KYC &amp; Certification</string>
+    <string name="kyc_applicant_placeholder">Demandeur: Nom (Email)</string>
+    <string name="kyc_doc_details_placeholder">Type et Numéro de pièce</string>
+    <string name="kyc_supporting_docs">Pièces justificatives jointes:</string>
+    <string name="kyc_btn_recto"> Recto Pièce</string>
+    <string name="kyc_btn_verso"> Verso Pièce</string>
+    <string name="kyc_btn_selfie"> Selfie en temps réel</string>
+    <string name="kyc_preview_desc">Aperçu document KYC</string>
+    <string name="create_post_title">Créer une publication</string>
+    <string name="create_post_hint">Quoi de neuf?</string>
+    <string name="create_post_add_photo">Ajouter photo</string>
+    <string name="avatar_description">Avatar</string>
+    <string name="user_select_name_placeholder">Nom Utilisateur</string>
+    <string name="result_title_placeholder">Titre Résultat</string>
+    <string name="result_details_placeholder">Détails du résultat...</string>
+    <string name="btn_view_document"> Voir le doc</string>
+    <string name="marketplace_sample_price">25 000 FCFA</string>
+    <string name="call_time_sample">20:25</string>
+    <string name="message_status_sent"></string>
+    <string name="post_wall_prefix">(Vous avez publié sur le mur de</string>
+    <string name="post_wall_user2_suffix">Nom de user2)</string>
+    <string name="sensitive_content_title">Contenu sensible</string>
+    <string name="sensitive_content_desc">Cette image a été marquée comme sensible. Cliquez pour l\'afficher.</string>
+    <string name="btn_reveal">Afficher</string>
+    <string name="reactions_count_format">%d Reaction(s)</string>
+    <string name="reports_count_format">Signalements: %d</string>
+    <string name="ad_icon_desc">Icône de l\'annonce</string>
+    <string name="btn_learn_more">En savoir plus</string>
+    <string name="report_reporter_sample">Signalé par: Nom</string>
+    <string name="report_reason_sample">Raison: Contenu inadapté</string>
+    <string name="report_content_sample">Contenu du post...</string>
+    <string name="btn_delete_post">Supprimer le post</string>
+    <string name="btn_dismiss">Ignorer</string>
+    <string name="view_previous_notifications">Voir les notifications précédentes</string>
+    <string name="call_duration_sample">2 min et 4 s</string>
+    <string name="reactions_zero">0 Reaction(s)</string>
+    <string name="reports_zero">Signalements: 0</string>
+    <string name="edit">Modifier</string>
+    <string name="create_story">Créer une story</string>
+    <string name="sent_friend_requests_title">Demandes d\'amis envoyées</string>
+    <string name="toast_no_sent_friend_requests">Aucune demande d\'ami envoyée</string>
+
+    <!-- Profile and UI Layout Extractions -->
+    <string name="btn_add_to_story"> Ajouter à la story</string>
+    <string name="tab_reels">Reels</string>
+    <string name="tab_photos">Photos</string>
+    <string name="tab_events">Évènements</string>
+    <string name="section_at_a_glance">En un coup d\'œil </string>
+    <string name="user_location_ndjamena">Habite à N\'Djamena</string>
+    <string name="user_profession_not_specified">Profession: Non renseignée</string>
+    <string name="hint_email_ellipsis">Email...</string>
+    <string name="hint_phone_ellipsis">Téléphone...</string>
+    <string name="section_featured">À la une </string>
+    <string name="title_memories">Souvenirs</string>
+    <string name="title_friends">Ami(e)s</string>
+    <string name="btn_see_all">Voir tout</string>
+    <string name="btn_create_featured_content">Créer un contenu à la une</string>
+    <string name="title_all_publications">Toutes les publications</string>
+    <string name="label_filters">Filtres</string>
+    <string name="placeholder_bio">Bio / Devise</string>
+    <string name="placeholder_location">Habite à...</string>
+    <string name="placeholder_profession">Profession...</string>
+    <string name="placeholder_birthdate">Né(e) le...</string>
+    <string name="btn_publish">Publier</string>
+    <string name="btn_create_my_profile">Créer mon profil</string>
+    <string name="hint_date_format_dmy">jour/mois/année</string>
+    <string name="profile_badge_title">Badge de profil</string>
+    <string name="placeholder_username">Nom de l\'utilisateur</string>
+    <string name="placeholder_profile_name">Nom de profil</string>
+    <string name="label_birth_date">Date de naissance</string>
+    <string name="not_specified">Non renseigné</string>
+    <string name="label_gender">Genre</string>
+    <string name="label_profession">Profession</string>
+    <string name="label_district">Quartier</string>
+    <string name="label_city">Ville</string>
+    <string name="label_country">Pays</string>
+    <string name="label_email">E-mail</string>
+    <string name="label_phone">Téléphone</string>
+    <string name="btn_add">Ajouter</string>
+    <string name="btn_message">Message</string>
+    <string name="btn_block">Bloquer</string>
+    <string name="dialog_option_choose_photo">Choisir une photo</string>
+    <string name="dialog_option_multiple_photos">Plusieurs photos (Jusqu\'à 10)</string>
+    <string name="btn_manage_posts"> Gérer les publications</string>
+    <string name="btn_live"> En direct</string>
+    <string name="btn_post"> Post</string>
+    <string name="user2_stats_summary_default">0 ami(e)s • 0 publications</string>
+    <string name="btn_user2_friends">Ami(e)s</string>
+    <string name="notification_new">Nouveau</string>
+    <string name="notification_today">Aujourd\'hui</string>
+    <string name="native_advanced_title"> Annonce Native Avancée</string>
+    <string name="native_advanced_desc">Explorez notre format publicitaire natif interactif avancé</string>
+    <string name="btn_watch_native_ad">Suivre la pub native</string>
+    <string name="btn_personal_dashboard"> Tableau de bord</string>
+    <string name="label_profile_badge">Badge de profil</string>
+    <string name="group_total_members_default">Nombre total de membres: 0</string>
+    <string name="group_locked_banner_text"> Ce groupe est verrouillé par l\'administrateur. Seuls les administrateurs peuvent envoyer des messages.</string>
+    <string name="hello_world">Bonjour le monde!</string>
+    <string name="placeholder_price">25 000 FCFA</string>
+
+    <string name="admin_stats_format"> Statistiques de l\'application:\nTotal des abonnés: %1$d ( %2$d | %3$d)\n En ligne actuellement: %4$d\n Connectés aujourd\'hui: %5$d\n Connectés ce mois-ci: %6$d\n Connectés cette année: %7$d</string>
+    <string name="admin_verified_users_title_format">Utilisateurs certifiés (%d)</string>
+    <string name="admin_revoke_blue_badge_title">Retirer le badge bleu </string>
+    <string name="admin_toast_no_verified_users">Aucun utilisateur certifié (badge bleu) actuellement</string>
+    <string name="admin_btn_revoke_badge">Retirer le badge</string>
+    <string name="admin_toast_badge_revoked_format">Badge bleu retiré pour %s</string>
+
+    <!-- Newly extracted hardcoded dialog/UI strings -->
+    <string name="dialog_msg_logout_confirm">Voulez-vous vraiment vous déconnecter?</string>
+    <string name="dialog_title_report_publication">Signaler la publication</string>
+    <string name="dialog_msg_report_publication">Voulez-vous signaler cette publication aux administrateurs?</string>
+    <string name="dialog_title_edit_publication">Modifier la publication</string>
+    <string name="dialog_msg_delete_publication">Voulez-vous vraiment supprimer cette publication?</string>
+    <string name="dialog_title_delete_photo">Supprimer la photo</string>
+    <string name="dialog_msg_delete_photo">Voulez-vous vraiment supprimer cette photo?</string>
+    <string name="dialog_title_react_to_post">Réagir à la publication</string>
+    <string name="group_chat_search_title">Rechercher dans le groupe </string>
+    <string name="group_chat_results_format">Résultats (%d)</string>
+    <string name="selection_count_format">%d sélectionnée(s)</string>
+    <string name="personal_dashboard_title"> Tableau de bord personnel</string>
+    <string name="personal_dashboard_summary">Récapitulatif de votre activité:\n\n</string>
+    <string name="dialog_title_report_publication_moderators">Signaler la publication </string>
+    <string name="dialog_msg_report_publication_moderators">Voulez-vous signaler cette publication aux modérateurs?</string>
+    <string name="ai_translate_title"> Traduire avec l\'IA Gemini</string>
+    <string name="ai_translation_title_format">Traduction IA (%s)</string>
+    <string name="ai_exercise_assistant_title"> Assistant d\'Exercice IA Gemini</string>
+    <string name="ai_detailed_solution_title"> Solution détaillée (IA)</string>
+    <string name="security_verification_title"> Vérification du compte requise</string>
+    <string name="security_verification_msg">Pour garantir la sécurité de la communauté BaobabTD et éviter les spams, la vérification de votre compte est requise.</string>
+    <string name="story_add_music">Ajouter de la musique</string>
+    <string name="story_music_suggestions">Découvrez des suggestions</string>
+    <string name="dialog_option_take_photo">Prendre une photo</string>
+    <string name="dialog_option_record_video">Filmer une vidéo</string>
+    <string name="title_global_search">Recherche globale </string>
+    <string name="hint_global_search">Rechercher publications, amis, annonces...</string>
+    <string name="title_saved_posts">Publications enregistrées </string>
+    <string name="toast_photo_captured">Photo capturée avec succès!</string>
+    <string name="toast_video_recorded">Vidéo enregistrée avec succès!</string>
+    <string name="toast_camera_start_error">Erreur de démarrage de la caméra</string>
+    <string name="toast_video_record_error">Erreur de démarrage de l\'enregistrement vidéo</string>
+    <string name="label_old_email">Ancien e-mail: </string>
+    <string name="toast_enter_new_email">Veuillez entrer une nouvelle adresse e-mail</string>
+    <string name="toast_email_must_be_different">Le nouveau e-mail doit être différent de l\'ancien e-mail!</string>
+
+    <string name="menu_my_listings">Mes annonces </string>
+    <string name="menu_favorites">Favoris </string>
+    <string name="menu_sort_filter">Trier &amp; Filtrer </string>
+    <string name="dialog_title_sort_filter">Trier et Filtrer les annonces</string>
+    <string name="sort_recent">Plus récentes en premier</string>
+    <string name="sort_price_asc">Prix: Moins cher au plus cher</string>
+    <string name="sort_price_desc">Prix: Plus cher au moins cher</string>
+    <string name="filter_city_all">Toutes les villes</string>
+    <string name="dialog_title_rate_seller">Noter le vendeur </string>
+    <string name="dialog_title_report_item">Signaler l\'annonce </string>
+    <string name="toast_reported">Annonce signalée aux modérateurs. Merci!</string>
+    <string name="toast_rated">Merci pour votre évaluation!</string>
+    <string name="status_available">Disponible</string>
+    <string name="status_reserved">Réservé</string>
+    <string name="status_sold">Vendu</string>
+    <string name="title_my_marketplace">Mes Annonces Marketplace </string>
+
+    <string name="chip_all">Tous</string>
+    <string name="chip_universities">Universités</string>
+    <string name="chip_schools">Écoles</string>
+    <string name="chip_hospitals">Hôpitaux</string>
+    <string name="chip_ministries">Ministères</string>
+    <string name="btn_follow">Suivre </string>
+    <string name="btn_following">Abonné </string>
+    <string name="btn_call">Appeler</string>
+    <string name="btn_navigation">Itinéraire </string>
+    <string name="institution_follow_format">Vous suivez %s</string>
+    <string name="institution_unfollow">Abonnement retiré</string>
+    <string name="institution_no_phone">Aucun numéro de téléphone disponible</string>
+    <string name="institution_call_error">Impossible de passer l\'appel</string>
+    <string name="institution_map_error">Impossible d\'ouvrir la carte</string>
+    <string name="status_available_msg">Statut: Disponible</string>
+    <string name="status_reserved_msg">Statut: Réservé</string>
+    <string name="status_sold_msg">Statut: Vendu</string>
+    <string name="msg_display_favorites">Affichage des favoris </string>
+    <string name="msg_all_items">Tous les articles</string>
+    <string name="btn_apply">Appliquer</string>
+    <string name="rating_5"> (5/5 - Excellent)</string>
+    <string name="rating_4"> (4/5 - Très bien)</string>
+    <string name="rating_3"> (3/5 - Bien)</string>
+    <string name="rating_2"> (2/5 - Moyen)</string>
+    <string name="rating_1"> (1/5 - Décevant)</string>
+    <string name="btn_liked">J\'aime </string>
+    <string name="toast_reaction_updated">Réaction mise à jour!</string>
+    <string name="preview">Aperçu</string>
+    <string name="hint_add_stylish_caption">Ajouter une légende stylisée...</string>
+    <string name="privacy_public"> Public</string>
+    <string name="share_rocket">Partager </string>
+    <string name="music_banner_default"> Ajouter de la musique • Découvrir</string>
+    <string name="pin_hint">Entrez un code PIN (4 chiffres)</string>
+    <string name="pin_error_length">Le code PIN doit contenir au moins 4 chiffres</string>
+    <string name="pin_configured_success">Code PIN configuré!</string>
+    <string name="pin_verify_hint">Code PIN à 4 chiffres</string>
+    <string name="pin_incorrect">Code PIN incorrect</string>
+    <string name="toast_native_ad_loading">Chargement de l\'annonce native avancée...</string>
+    <string name="title_crop_image">Recadrer</string>
+    <string name="notification_channel_name">Notifications BaobabTD</string>
+    <string name="notification_channel_desc">Notifications et messages BaobabTD</string>
+    <string name="notification_unread_format">%d élément(s) non lu(s)</string>
+    <string name="notification_action_read">Lu</string>
+    <string name="notification_incoming_call">Appel entrant</string>
+    <string name="group_chat_ai_summary_menu">Résumé IA du groupe (150 msgs)</string>
+    <string name="group_chat_search_message_menu">Rechercher un message</string>
+    <string name="group_chat_voice_call_menu">Appel vocal de groupe</string>
+    <string name="group_chat_video_call_menu">Appel vidéo de groupe</string>
+    <string name="hint_keyword_or_text">Mot-clé ou texte...</string>
+    <string name="group_chat_no_messages_to_summarize">Aucun message à résumer dans ce groupe</string>
+    <string name="group_chat_generating_ai_summary">Génération du résumé du groupe par l\'IA Gemini...</string>
+    <string name="group_chat_no_messages_found_query">Aucun message trouvé pour \"%s\"</string>
+    <string name="permission_microphone_denied">Permission microphone refusée</string>
+    <string name="voice_messages_disabled_admin">Les messages vocaux ont été désactivés par l\'administrateur </string>
+    <string name="group_chat_msg_copied">Message copié dans le presse-papier</string>
+    <string name="group_chat_no_text_to_translate">Aucun texte à traduire</string>
+    <string name="group_chat_msg_deleted">Message supprimé</string>
+    <string name="group_chat_pdf_error">Aucune application trouvée pour ouvrir ce PDF</string>
+    <string name="group_chat_pin_message">Épingler le message</string>
+    <string name="group_chat_unpin_message">Désépingler le message</string>
+    <string name="group_chat_msg_pinned">Message épinglé</string>
+    <string name="group_member_default">Membre</string>
+    <string name="post_wall_publication_format">(%s a publié sur le mur de </string>
+    <string name="more_photos_format">+%d</string>
+    <string name="chat_delete_for_me">Supprimer pour moi</string>
+    <string name="chat_delete_for_everyone">Supprimer pour tout le monde</string>
+    <string name="chat_delete_for_me_confirm">Voulez-vous supprimer ce message de votre boîte ?</string>
+    <string name="status_deleted">Supprimé</string>
+    <string name="marketplace_toast_item_updated">Annonce mise à jour avec succès</string>
+    <string name="marketplace_toast_status_updated">Statut de l\'annonce mis à jour</string>
+    <string name="comment_action_edit">Modifier</string>
+    <string name="comment_action_reply">Répondre</string>
+    <string name="comment_action_report">Signaler</string>
+    <string name="invalid_phone">Numéro de téléphone invalide</string>
+    <string name="restore">Restaurer</string>
+    <string name="dialog_title_story_privacy">Confidentialité de la story</string>
+    <string name="dialog_title_photo_options">Options de la photo</string>
+    <string name="btn_yes">Oui</string>
+    <string name="btn_verify">Vérifier</string>
+    <string name="btn_resolve">Résoudre</string>
+    <string name="placeholder_unknown_book">Livre inconnu</string>
+    <string name="format_deleted_by">Supprimé par %s</string>
+    <string name="label_deleted_user">Utilisateur supprimé</string>
+    <string name="label_deleted_comment">Commentaire supprimé</string>
+    <string name="action_hide_replies">Masquer les réponses</string>
+    <string name="format_show_replies">Afficher %d réponses</string>
+    <string name="format_more_comments">Voir %d commentaire(s) supplémentaire(s)</string>
+    <string name="format_marketplace_provider">Prestataire : %s</string>
+    <string name="format_marketplace_recruiter">Recruteur : %s</string>
+    <string name="format_marketplace_owner">Propriétaire : %s</string>
+    <string name="title_trash_books">Corbeille des livres</string>
+    <string name="dialog_title_delete_permanent">Suppression définitive</string>
+    <string name="msg_confirm_delete_book_permanent">Cette action est irréversible. Voulez-vous supprimer ce livre définitivement ?</string>
+    <string name="dialog_title_empty_trash">Vider la corbeille</string>
+    <string name="msg_confirm_empty_trash">Voulez-vous supprimer définitivement tous les livres de la corbeille ?</string>
+    <string name="btn_empty">Vider</string>
+    <string name="format_study_details">Détails (%d réponses)</string>
+    <string name="hint_search_country">Rechercher un pays ou indicatif (+235)...</string>
+    <string name="msg_confirm_report_post">Voulez-vous signaler cette publication ?</string>
+    <string name="dialog_title_edit_comment">Modifier le commentaire</string>
+    <string name="msg_confirm_report_comment">Voulez-vous signaler ce commentaire ?</string>
+    <string name="hint_report_reason_example">Raison du signalement (ex: contenu inadapté)</string>
+    <string name="market_photos_title">Photos de l\'annonce (Jusqu\'à 5 photos)</string>
+    <string name="trash_description">Les livres supprimés peuvent être restaurés ou supprimés définitivement.</string>
+    <string name="post_action_like">👍 J\'aime</string>
+    <string name="post_action_comment">💬 Commenter</string>
+    <string name="post_action_share">↗ Partager</string>
+    <string name="badge_pdf">PDF</string>
+
+    <!-- Additional Activity & Adapter Hardcoded Strings Refactoring -->
+    <string name="inst_result_edit_title">Modifier le résultat</string>
+    <string name="inst_result_delete_title">Supprimer le résultat ?</string>
+    <string name="inst_operation_irreversible">Cette opération est irréversible.</string>
+    <string name="inst_event_edit_title">Modifier l\'événement</string>
+    <string name="inst_event_delete_title">Supprimer l\'événement ?</string>
+    <string name="inst_label_title">Titre</string>
+    <string name="inst_label_details">Détails</string>
+    <string name="inst_label_description">Description</string>
+    <string name="inst_label_date">Date</string>
+    <string name="inst_label_location">Lieu</string>
+    <string name="inst_title_required">Titre obligatoire</string>
+    <string name="inst_result_modified">Résultat modifié</string>
+    <string name="inst_event_modified">Événement modifié</string>
+    <string name="inst_operation_impossible">Opération impossible</string>
+    <string name="adapter_post_choose_reaction">Choisir une réaction</string>
+    <string name="adapter_post_react_with_format">Réagir avec %s</string>
+    <string name="adapter_notification_mark_as_read">Marquer comme lu</string>
+    <string name="adapter_notification_mark_read_error">Impossible de marquer comme lu</string>
+
+    <!-- Newly extracted hardcoded UI strings -->
+    <string name="login_connect_to_continue">Connectez-vous pour continuer</string>
+    <string name="profile_birthdate_gender">Date de naissance et Sexe</string>
+    <string name="filter_all">Tous</string>
+    <string name="exam_bepc">BEPC</string>
+    <string name="exam_bac">BAC</string>
+    <string name="exam_ena">ENA</string>
+    <string name="exam_iusta">IUSTA</string>
+    <string name="exam_contests">Concours</string>
+    <string name="exam_universities">Universités</string>
+    <string name="learning_path_title">🧭 Parcours d\'Apprentissage (Sujet Phare)</string>
+    <string name="my_activity_history">Mon Activité &amp; Historique</string>
+    <string name="profile_publications">Publications</string>
+    <string name="profile_friends">Amis</string>
+    <string name="profile_stories">Stories</string>
+    <string name="profile_photos">Photos</string>
+    <string name="continue_reading">📖 Continuer</string>
+    <string name="generate_ai_quiz">🤖 Générer un Quiz par IA</string>
+    <string name="btn_send">Envoyer</string>
+    <string name="modify">Modifier</string>
+    <string name="do_exam">Faire le sujet</string>
+    <string name="create_quiz">Créer un quiz</string>
+    <string name="pdf_subject">Sujet PDF</string>
+    <string name="correction">Correction</string>
+    <string name="comments">commentaires</string>
+    <string name="explore">Explorer</string>
+
+    <!-- Java classes extracted strings -->
+    <string name="exam_launch_mode_format">Lancement du mode examen : %s</string>
+    <string name="exam_open_pdf_format">Ouverture du sujet PDF : %s</string>
+    <string name="exam_open_correction_format">Ouverture de la correction : %s</string>
+    <string name="exam_generate_ai_quiz_format">Génération d\'un quiz IA basé sur : %s</string>
+    <string name="path_dialog_title_format">Parcours : %s</string>
+    <string name="path_dialog_msg_format">%s\n\nProgression actuelle : %d%%\n\nQue souhaitez-vous faire ?</string>
+    <string name="btn_resume_course">Reprendre le cours</string>
+    <string name="toast_opening_path">Ouverture du parcours...</string>
+    <string name="btn_view_annales">Voir les Annales</string>
+    <string name="toast_opening_annales">Ouverture des annales du parcours...</string>
+    <string name="pdf_offline_cache_toast">Mode hors-ligne (depuis le cache)</string>
+    <string name="quiz_ai_dialog_hint">Entrez un sujet ou un titre de cours (ex: Mathématiques Terminale C)...</string>
+    <string name="quiz_btn_generate">Générer</string>
+    <string name="quiz_toast_topic_required">Veuillez saisir un sujet</string>
+    <string name="quiz_toast_generating">Génération du quiz par Gemini...</string>
+    <string name="quiz_dialog_title_generated">Quiz IA Généré</string>
+    <string name="quiz_toast_error_format">Erreur IA : %s</string>
+    <string name="title_edit_ad">Modifier l\'annonce</string>
+    <string name="title_pdf_reader">Lecteur PDF 📖</string>
+
+    <!-- ChatActivity extracted strings -->
+    <string name="share_contact_chooser">Partager le contact via</string>
+    <string name="chat_disappearing_messages_title">Messages éphémères</string>
+    <string name="chat_disappearing_toast_format">Messages éphémères : %s</string>
+    <string name="chat_typing_indicator_switch">Afficher l\'indicateur de saisie</string>
+    <string name="chat_typing_indicator_title">Indicateur de saisie</string>
+    <string name="chat_typing_enabled_toast">Indicateur de saisie activé</string>
+    <string name="chat_typing_disabled_toast">Indicateur de saisie désactivé</string>
+    <string name="chat_encryption_title">🔒 Chiffrement de bout en bout</string>
+    <string name="chat_encryption_msg">Les messages et les appels échangés dans cette discussion sont sécurisés avec un chiffrement de bout en bout. Personne en dehors de cette chat, pas même BaobabTD, ne peut les lire ou les écouter.</string>
+    <string name="chat_block_user_title_format">Bloquer %s ?</string>
+    <string name="chat_block_user_default">cet utilisateur</string>
+    <string name="chat_block_user_msg">Vous ne recevrez plus de messages ni d\'appels de sa part.</string>
+    <string name="chat_action_block">Bloquer</string>
+    <string name="chat_user_blocked_toast">Utilisateur bloqué</string>
+    <string name="chat_restrict_user_title">Restreindre cet utilisateur</string>
+    <string name="chat_restrict_user_msg">Restreindre limite la visibilité de son activité sans le bloquer directement.</string>
+    <string name="chat_action_restrict">Restreindre</string>
+    <string name="chat_user_restricted_toast">Utilisateur restreint</string>
+    <string name="chat_report_conversation_title">Signaler la conversation</string>
+    <string name="chat_report_reason_hint">Raison du signalement...</string>
+    <string name="chat_report_success_toast">Signalement envoyé aux administrateurs</string>
+    <string name="offline_message_saved_toast">Mode Hors-Ligne : Message enregistré localement !</string>
+
+    <!-- GroupChatActivity extracted strings -->
+    <string name="group_chat_blocked_toast">Les conversations de ce groupe sont bloquées 🚫</string>
+    <string name="group_chat_locked_admin_toast">Le groupe est verrouillé par l\'administrateur 🔒</string>
+    <string name="group_chat_recording_cancelled">Enregistrement annulé</string>
+    <string name="group_chat_voice_call_configuring">Appel vocal en configuration</string>
+    <string name="group_chat_video_call_configuring">Appel vidéo en configuration</string>
+
+    <!-- Reels and Profile Management extracted strings -->
+    <string name="reels_title">Reels</string>
+    <string name="reels_empty">Aucun Reel disponible pour le moment</string>
+    <string name="reel_thumbnail_desc">Aperçu du Reel</string>
+    <string name="reel_label">Reel</string>
+    <string name="default_author_name">Utilisateur</string>
+    <string name="follow">Suivre</string>
+    <string name="share_reel_title">Partager le Reel</string>
+    <string name="reel_options_title">Options du Reel</string>
+    <string name="save_publication">Enregistrer la publication</string>
+    <string name="report_publication">Signaler la publication</string>
+    <string name="reel_saved_toast">Reel enregistré</string>
+    <string name="reel_unsaved_toast">Reel retiré des enregistrés</string>
+    <string name="reel_reported_toast">Publication signalée. Merci pour votre retour.</string>
+    <string name="live_starting_toast">Démarrage d\'une vidéo en direct (Live)...</string>
+    <string name="no_posts_to_manage">Aucune publication à gérer</string>
+    <string name="manage_posts_title">Gérer vos publications</string>
+    <string name="post_action_title">Action sur la publication</string>
+    <string name="pin_to_profile">Épingler au profil</string>
+    <string name="unpin_from_profile">Désépingler du profil</string>
+    <string name="delete_post_confirm_title">Supprimer</string>
+    <string name="delete_post_confirm_msg">Voulez-vous vraiment supprimer cette publication ?</string>
+    <string name="post_deleted_toast">Publication supprimée</string>
+    <string name="post_delete_error">Erreur de suppression</string>
+    <string name="comments_count_format">%d commentaires</string>
+    <string name="shares_count_format">%d partages</string>
+    <string name="log_diff_inconsistency_format">Incohérence DiffUtil : %d éléments contre %d instantanés</string>
+    <string name="unauthenticated_user">Utilisateur non authentifié</string>
+
+</resources>

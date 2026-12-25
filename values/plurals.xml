@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="time_now">À l\'instant</string>
+
+    <plurals name="time_minutes">
+        <item quantity="one">il y a 1 minute</item>
+        <item quantity="other">il y a %d minutes</item>
+    </plurals>
+
+    <plurals name="time_hours">
+        <item quantity="one">il y a 1 heure</item>
+        <item quantity="other">il y a %d heures</item>
+    </plurals>
+
+    <plurals name="time_days">
+        <item quantity="one">il y a 1 jour</item>
+        <item quantity="other">il y a %d jours</item>
+    </plurals>
+
+    <plurals name="time_weeks">
+        <item quantity="one">il y a 1 semaine</item>
+        <item quantity="other">il y a %d semaines</item>
+    </plurals>
+
+    <plurals name="time_months">
+        <item quantity="one">il y a 1 mois</item>
+        <item quantity="other">il y a %d mois</item>
+    </plurals>
+
+    <plurals name="time_years">
+        <item quantity="one">il y a 1 an</item>
+        <item quantity="other">il y a %d ans</item>
+    </plurals>
+
+    <plurals name="time_in_minutes">
+        <item quantity="one">dans 1 minute</item>
+        <item quantity="other">dans %d minutes</item>
+    </plurals>
+
+    <plurals name="time_in_hours">
+        <item quantity="one">dans 1 heure</item>
+        <item quantity="other">dans %d heures</item>
+    </plurals>
+
+    <plurals name="time_in_days">
+        <item quantity="one">dans 1 jour</item>
+        <item quantity="other">dans %d jours</item>
+    </plurals>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FFFFFFFF</color>
+    <color name="white">#FF121212</color>
+    <color name="grey">#FFB0B0B0</color>
+    <color name="text_hint_color">#FF9E9E9E</color>
+
+    <!-- Semantic Colors for Dark/Light Harmonization -->
+    <color name="chat_toolbar_bg">#1B5E20</color>
+    <color name="chat_toolbar_title">#FFFFFF</color>
+    <color name="chat_toolbar_subtitle">#B0B0B0</color>
+    <color name="chat_typing_indicator">#A5D6A7</color>
+    <color name="chat_locked_banner_bg">#3E2723</color>
+    <color name="chat_locked_banner_text">#FFB74D</color>
+    <color name="chat_reply_banner_bg">#1B3320</color>
+    <color name="chat_reply_banner_text">#A5D6A7</color>
+    <color name="chat_message_text_primary">#FFFFFF</color>
+    <color name="chat_message_text_secondary">#B0B0B0</color>
+    <color name="chat_counter_text">#B0B0B0</color>
+    <color name="chat_quote_text_dark">#E0E0E0</color>
+    <color name="chat_file_bg">#0D2137</color>
+    <color name="chat_file_text">#90CAF9</color>
+</resources>
