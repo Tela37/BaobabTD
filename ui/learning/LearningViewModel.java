@@ -21,6 +21,8 @@ import td.teladoum.baobab.data.repository.LearningRepository;
 public class LearningViewModel extends AndroidViewModel {
 
     private final LearningRepository learningRepository;
+    private String niveauActuel = "TOUT";
+    private String matiereActuelle = "TOUT";
 
     private final MutableLiveData<List<Livre>> livresLiveData = new MutableLiveData<>();
     private final MutableLiveData<List<QuizQuestion>> quizLiveData = new MutableLiveData<>();
@@ -34,17 +36,17 @@ public class LearningViewModel extends AndroidViewModel {
         this.learningRepository.startRealtimeSync(new LearningRepository.OnLivreSyncListener() {
             @Override
             public void onBookAdded(Livre livre) {
-                livresLiveData.postValue(learningRepository.getAllLivres());
+                livresLiveData.postValue(learningRepository.getLivres(niveauActuel, matiereActuelle));
             }
 
             @Override
             public void onBookUpdated(Livre livre) {
-                livresLiveData.postValue(learningRepository.getAllLivres());
+                livresLiveData.postValue(learningRepository.getLivres(niveauActuel, matiereActuelle));
             }
 
             @Override
             public void onBookDeleted(String livreId) {
-                livresLiveData.postValue(learningRepository.getAllLivres());
+                livresLiveData.postValue(learningRepository.getLivres(niveauActuel, matiereActuelle));
             }
         });
     }
@@ -68,7 +70,9 @@ public class LearningViewModel extends AndroidViewModel {
     }
 
     public void loadLivres(String niveau, String matiere) {
-        List<Livre> list = learningRepository.getLivres(niveau, matiere);
+        niveauActuel = niveau == null ? "TOUT" : niveau;
+        matiereActuelle = matiere == null ? "TOUT" : matiere;
+        List<Livre> list = learningRepository.getLivres(niveauActuel, matiereActuelle);
         livresLiveData.setValue(list != null ? list : new ArrayList<>());
     }
 

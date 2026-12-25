@@ -252,7 +252,9 @@ public class PdfViewerActivity extends AppCompatActivity {
         if (!cacheDir.exists()) {
             boolean ignored = cacheDir.mkdirs();
         }
-        return new File(cacheDir, livreId + ".pdf");
+        String safeKey = java.util.UUID.nameUUIDFromBytes(
+                String.valueOf(livreId).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+        return new File(cacheDir, safeKey + ".pdf");
     }
 
     private boolean isPdfCached(String livreId) {

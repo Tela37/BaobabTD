@@ -85,49 +85,25 @@ public class LibraryActivity extends AppCompatActivity {
                 }
             });
 
+    // Ouvrir un document personnel ne le publie pas dans le catalogue partage.
     private final ActivityResultLauncher<String[]> filePickerLauncherForPdf =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
-                if (uri != null) {
-                    try {
-                        getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    } catch (Exception e) {
-                        Log.e("LibraryActivity", "Erreur takePersistableUriPermission", e);
-                    }
-
-                    String thumbnailPath = ImageUtils.savePdfThumbnailToInternalStorage(this, uri);
-                    int pageCount = ImageUtils.getPdfPageCount(this, uri);
-                    String fileSize = ImageUtils.getPdfFileSizeString(this, uri);
-
-                    String title = uri.getLastPathSegment() != null ? uri.getLastPathSegment() : "Document PDF";
-                    String bookId = "book_" + System.currentTimeMillis();
-                    Livre newLivre = new Livre(bookId, title, "Utilisateur", "Lycée", "Divers", "LIVRE", uri.toString(), "https://images.unsplash.com/photo-1543002588-bfa74002ed7e", "");
-                    newLivre.setPdfThumbnailUrl(thumbnailPath);
-                    newLivre.setPageCount(pageCount);
-                    newLivre.setFileSize(fileSize);
-
-                    LearningRepository learningRepo = new LearningRepository(this);
-                    learningRepo.addLivre(newLivre, new RepositoryCallback<Livre>() {
-                        @Override
-                        public void onSuccess(Livre result) {
-                            Toasty.success(LibraryActivity.this, getString(R.string.toast_book_added_success), Toasty.LENGTH_SHORT).show();
-                            viewModel.loadLivres("TOUT", "TOUT");
-                        }
-
-                        @Override
-                        public void onError(String message, Exception exception) {
-                            Toasty.error(LibraryActivity.this, message, Toasty.LENGTH_SHORT).show();
-                        }
-                    });
-
-                    Intent intent = new Intent(LibraryActivity.this, PdfViewerActivity.class);
-                    intent.putExtra("pdf_path", uri.toString());
-                    intent.putExtra("pdf_title", title);
-                    intent.putExtra("livre_id", bookId);
-                    intent.putExtra("is_downloadable", true);
-                    startActivity(intent);
+                if (uri == null) return;
+                try {
+                    getContentResolver().takePersistableUriPermission(
+                            uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                } catch (SecurityException error) {
+                    Log.w("LibraryActivity", "URI non persistante", error);
                 }
+                Intent intent = new Intent(this, PdfViewerActivity.class);
+                intent.putExtra("pdf_path", uri.toString());
+                intent.putExtra("pdf_title", uri.getLastPathSegment() != null
+                        ? uri.getLastPathSegment() : "Document PDF");
+                intent.putExtra("livre_id", "local_" + java.util.UUID.nameUUIDFromBytes(
+                        uri.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+                intent.putExtra("is_downloadable", true);
+                startActivity(intent);
             });
-
     private final ActivityResultLauncher<String[]> pdfQuestionPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
                 if (uri != null) {
@@ -303,9 +279,14 @@ public class LibraryActivity extends AppCompatActivity {
             @Override
             public void onFavoriteClick(Livre livre) {
                 LearningRepository learningRepo = new LearningRepository(LibraryActivity.this);
-                learningRepo.toggleFavorite(livre.getId());
-                livre.setFavorite(!livre.isFavorite());
-                livreAdapter.notifyDataSetChanged();
+                learningRepo.toggleFavorite(livre.getId(), (success, newState) -> {
+                    if (!success) {
+                        Toasty.error(LibraryActivity.this, "Favori non enregistre", Toasty.LENGTH_SHORT).show();
+                        return;
+                    }
+                    livre.setFavorite(newState);
+                    if (livreAdapter != null) livreAdapter.notifyDataSetChanged();
+                });
             }
 
             @Override
@@ -354,8 +335,8 @@ public class LibraryActivity extends AppCompatActivity {
         }
 
         studyHelpRepository.syncQuestionsFromCloud(() -> {
-            List<StudyQuestion> questions = studyHelpRepository.getAllQuestions();
-            studyAdapter.updateData(questions);
+            EditText search = findViewById(R.id.etSearchQuestions);
+            filterQuestions(search != null ? search.getText().toString() : "");
         });
     }
 
@@ -570,10 +551,11 @@ public class LibraryActivity extends AppCompatActivity {
                 }
             }
 
-            studyHelpRepository.publishQuestion(userId, name, avatar, title, content, category, savedFilePath, () -> {
+            studyHelpRepository.publishQuestionWithId(userId, name, avatar, title, content, category, savedFilePath, questionId -> {
                 td.teladoum.baobab.repositories.NotificationRepository notifRepo = new td.teladoum.baobab.repositories.NotificationRepository(LibraryActivity.this);
                 for (Integer recipientId : mentionedUsers) {
-                    notifRepo.addNotification(recipientId, userId, "COMMENT_MENTION", "STUDY", 0, name + " vous a mentionné dans une question");
+                    notifRepo.addNotification(recipientId, userId, "COMMENT_MENTION", "STUDY", questionId,
+                            name + " vous a mentionné dans une question");
                 }
 
                 if (isOnline) {
@@ -582,7 +564,10 @@ public class LibraryActivity extends AppCompatActivity {
                     Toasty.info(LibraryActivity.this, getString(R.string.toast_offline_question_saved), Toasty.LENGTH_LONG).show();
                 }
                 dialog.dismiss();
-                studyHelpRepository.syncQuestionsFromCloud(() -> studyAdapter.updateData(studyHelpRepository.getAllQuestions()));
+                studyHelpRepository.syncQuestionsFromCloud(() -> {
+                    EditText search = findViewById(R.id.etSearchQuestions);
+                    filterQuestions(search != null ? search.getText().toString() : "");
+                });
             }, () -> {
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.VISIBLE);
                 if (progressBar != null) progressBar.setVisibility(View.GONE);
@@ -664,47 +649,52 @@ public class LibraryActivity extends AppCompatActivity {
         layout.addView(etCouverture);
         layout.addView(cbDownloadable);
 
-        new AlertDialog.Builder(this)
+        AlertDialog addDialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_title_add_book)
                 .setView(layout)
-                .setPositiveButton(R.string.add, (dialog, which) -> {
-                    String title = etTitle.getText().toString().trim();
-                    String author = etAuthor.getText().toString().trim();
-                    String niveau = spinnerNiveauBook.getSelectedItem() != null ? spinnerNiveauBook.getSelectedItem().toString() : "Lycée";
-                    String matiere = spinnerMatiereBook.getSelectedItem() != null ? spinnerMatiereBook.getSelectedItem().toString() : "Mathématiques";
-                    String type = spinnerTypeBook.getSelectedItem() != null ? spinnerTypeBook.getSelectedItem().toString() : "LIVRE";
-                    String urlPdf = etUrlPdf.getText().toString().trim();
-                    String couverture = etCouverture.getText().toString().trim();
-                    boolean isDownloadable = cbDownloadable.isChecked();
-
-                    if (title.isEmpty() || urlPdf.isEmpty()) {
-                        Toasty.warning(this, getString(R.string.toast_fill_title_and_pdf_url), Toasty.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    String bookId = "book_" + System.currentTimeMillis();
-                    if (couverture.isEmpty()) {
-                        couverture = "https://images.unsplash.com/photo-1543002588-bfa74002ed7e";
-                    }
-
-                    Livre newLivre = new Livre(bookId, title, author.isEmpty() ? "Administration" : author, niveau, matiere, type, urlPdf, couverture, "");
-                    newLivre.setDownloadable(isDownloadable);
-                    LearningRepository learningRepo = new LearningRepository(this);
-                    learningRepo.addLivre(newLivre, new RepositoryCallback<Livre>() {
-                        @Override
-                        public void onSuccess(Livre result) {
-                            Toasty.success(LibraryActivity.this, getString(R.string.toast_book_added_success), Toasty.LENGTH_SHORT).show();
-                            viewModel.loadLivres("TOUT", "TOUT");
-                        }
-
-                        @Override
-                        public void onError(String message, Exception exception) {
-                            Toasty.error(LibraryActivity.this, message, Toasty.LENGTH_SHORT).show();
-                        }
-                    });
-                })
+                .setPositiveButton(R.string.add, null)
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        addDialog.show();
+        addDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String title = etTitle.getText().toString().trim();
+            String author = etAuthor.getText().toString().trim();
+            String niveau = spinnerNiveauBook.getSelectedItem() != null ? spinnerNiveauBook.getSelectedItem().toString() : "Lycée";
+            String matiere = spinnerMatiereBook.getSelectedItem() != null ? spinnerMatiereBook.getSelectedItem().toString() : "Mathématiques";
+            String type = spinnerTypeBook.getSelectedItem() != null ? spinnerTypeBook.getSelectedItem().toString() : "LIVRE";
+            String urlPdf = etUrlPdf.getText().toString().trim();
+            String couverture = etCouverture.getText().toString().trim();
+            boolean isDownloadable = cbDownloadable.isChecked();
+
+            if (title.isEmpty() || urlPdf.isEmpty()) {
+                Toasty.warning(this, getString(R.string.toast_fill_title_and_pdf_url), Toasty.LENGTH_SHORT).show();
+                return;
+            }
+
+            String bookId = "book_" + System.currentTimeMillis();
+            if (couverture.isEmpty()) {
+                couverture = "https://images.unsplash.com/photo-1543002588-bfa74002ed7e";
+            }
+
+            Livre newLivre = new Livre(bookId, title, author.isEmpty() ? "Administration" : author, niveau, matiere, type, urlPdf, couverture, "");
+            newLivre.setDownloadable(isDownloadable);
+            addDialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+            LearningRepository learningRepo = new LearningRepository(this);
+            learningRepo.addLivre(newLivre, new RepositoryCallback<Livre>() {
+                @Override
+                public void onSuccess(Livre result) {
+                    Toasty.success(LibraryActivity.this, getString(R.string.toast_book_added_success), Toasty.LENGTH_SHORT).show();
+                    viewModel.loadLivres("TOUT", "TOUT");
+                    addDialog.dismiss();
+                }
+
+                @Override
+                public void onError(String message, Exception exception) {
+                    addDialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);
+                    Toasty.error(LibraryActivity.this, message != null ? message : "Echec ajout", Toasty.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     private void showEditBookDialog(Livre livre) {
@@ -728,41 +718,52 @@ public class LibraryActivity extends AppCompatActivity {
         layout.addView(etAuthor);
         layout.addView(cbDownloadable);
 
-        new AlertDialog.Builder(this)
+        AlertDialog editDialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_title_edit_document)
                 .setView(layout)
-                .setPositiveButton(R.string.btn_save, (dialog, which) -> {
-                    String title = etTitle.getText().toString().trim();
-                    String author = etAuthor.getText().toString().trim();
-                    boolean isDownloadable = cbDownloadable.isChecked();
-
-                    if (title.isEmpty()) {
-                        Toasty.warning(this, getString(R.string.toast_title_cannot_be_empty), Toasty.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    livre.setTitre(title);
-                    if (!author.isEmpty()) {
-                        livre.setAuteur(author);
-                    }
-                    livre.setDownloadable(isDownloadable);
-
-                    LearningRepository learningRepo = new LearningRepository(this);
-                    learningRepo.updateLivre(livre, new RepositoryCallback<Livre>() {
-                        @Override
-                        public void onSuccess(Livre result) {
-                            Toasty.success(LibraryActivity.this, getString(R.string.toast_document_updated_format, isDownloadable ? getString(R.string.yes) : getString(R.string.no)), Toasty.LENGTH_SHORT).show();
-                            viewModel.loadLivres("TOUT", "TOUT");
-                        }
-
-                        @Override
-                        public void onError(String message, Exception exception) {
-                            Toasty.error(LibraryActivity.this, message, Toasty.LENGTH_SHORT).show();
-                        }
-                    });
-                })
+                .setPositiveButton(R.string.btn_save, null)
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        editDialog.show();
+        editDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String title = etTitle.getText().toString().trim();
+            String author = etAuthor.getText().toString().trim();
+            boolean isDownloadable = cbDownloadable.isChecked();
+
+            if (title.isEmpty()) {
+                Toasty.warning(this, getString(R.string.toast_title_cannot_be_empty), Toasty.LENGTH_SHORT).show();
+                return;
+            }
+
+            final String oldTitle = livre.getTitre();
+            final String oldAuthor = livre.getAuteur();
+            final boolean oldDownloadable = livre.isDownloadable();
+            livre.setTitre(title);
+            if (!author.isEmpty()) {
+                livre.setAuteur(author);
+            }
+            livre.setDownloadable(isDownloadable);
+
+            editDialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+            LearningRepository learningRepo = new LearningRepository(this);
+            learningRepo.updateLivre(livre, new RepositoryCallback<Livre>() {
+                @Override
+                public void onSuccess(Livre result) {
+                    Toasty.success(LibraryActivity.this, getString(R.string.toast_document_updated_format, isDownloadable ? getString(R.string.yes) : getString(R.string.no)), Toasty.LENGTH_SHORT).show();
+                    viewModel.loadLivres("TOUT", "TOUT");
+                    editDialog.dismiss();
+                }
+
+                @Override
+                public void onError(String message, Exception exception) {
+                    livre.setTitre(oldTitle);
+                    livre.setAuteur(oldAuthor);
+                    livre.setDownloadable(oldDownloadable);
+                    editDialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);
+                    Toasty.error(LibraryActivity.this, message != null ? message : "Echec modification", Toasty.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     private void filterQuestions(String query) {
