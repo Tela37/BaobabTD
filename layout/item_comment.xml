@@ -204,27 +204,15 @@
 
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/ll_post_nombre"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/tvCommentLikesCount"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!-- Nombre de J'aime -->
-
-            <TextView
-                android:id="@+id/tvCommentLikesCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="@string/reactions_zero"
-                android:textColor="@color/grey_555555"
-                android:textSize="12sp" />
-
-        </LinearLayout>
-
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="4dp"
+            android:text="@string/reactions_zero"
+            android:textColor="@color/grey_555555"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tvCommentReportCount"
