@@ -8,8 +8,6 @@ import androidx.core.app.NotificationManagerCompat;
 
 import com.google.firebase.database.FirebaseDatabase;
 
-import td.teladoum.baobab.models.User;
-import td.teladoum.baobab.repositories.UserRepository;
 import td.teladoum.baobab.utils.SessionManager;
 
 public class LikeReceiver extends BroadcastReceiver {
@@ -22,30 +20,13 @@ public class LikeReceiver extends BroadcastReceiver {
 
         SessionManager sessionManager = new SessionManager(context);
         int currentUserId = sessionManager.getUserId();
-        String firebaseUid = sessionManager.getFirebaseUid();
-        if (firebaseUid == null || firebaseUid.isEmpty()) {
-            try {
-                User u = new UserRepository().getUserById(currentUserId);
-                if (u != null) firebaseUid = u.getFirebaseUid();
-            } catch (Exception ignored) {}
-        }
-        if (firebaseUid == null || firebaseUid.isEmpty()) {
-            try {
-                if (com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser() != null) {
-                    firebaseUid = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser().getUid();
-                }
-            } catch (Exception ignored) {}
-        }
-        if (firebaseUid == null || firebaseUid.isEmpty()) {
-            firebaseUid = String.valueOf(currentUserId);
-        }
 
         if (postId != null && currentUserId > 0) {
             FirebaseDatabase.getInstance()
                     .getReference()
                     .child("post_reactions")
                     .child(postId)
-                    .child(firebaseUid)
+                    .child(String.valueOf(currentUserId))
                     .setValue("LIKE");
         }
 

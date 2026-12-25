@@ -891,6 +891,11 @@ public class UserRepository {
                                                     String img = snap.child("profile_image").getValue(String.class);
                                                     if (img != null) u.setProfileImage(img);
                                                 }
+                                                if (u.getCoverImage() == null || u.getCoverImage().trim().isEmpty()) {
+                                                    String cover = snap.child("cover_image").getValue(String.class);
+                                                    if (cover == null) cover = snap.child("coverImage").getValue(String.class);
+                                                    if (cover != null) u.setCoverImage(cover);
+                                                }
                                                 Boolean isVerified = snap.child("is_verified").getValue(Boolean.class);
                                                 if (isVerified == null) isVerified = snap.child("isVerified").getValue(Boolean.class);
                                                 if (isVerified != null) u.setVerified(isVerified);
@@ -932,6 +937,11 @@ public class UserRepository {
             profileImg = doc.getString("profileImage");
         }
         user.setProfileImage(profileImg);
+        String coverImg = doc.getString("cover_image");
+        if (coverImg == null || coverImg.trim().isEmpty()) {
+            coverImg = doc.getString("coverImage");
+        }
+        user.setCoverImage(coverImg);
         user.setProfession(doc.getString("profession"));
         user.setRelationshipStatus(doc.getString("relationship_status"));
         user.setGender(doc.getString("gender"));

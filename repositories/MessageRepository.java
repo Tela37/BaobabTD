@@ -257,6 +257,33 @@ public class MessageRepository {
         return true;
     }
 
+    private String uploadMediaToFirebaseStorage(String localPath, String folder) {
+        if (localPath == null || localPath.trim().isEmpty()) return null;
+        if (localPath.startsWith("http://") || localPath.startsWith("https://") || localPath.startsWith("gs://")) {
+            return localPath;
+        }
+        try {
+            android.net.Uri uri;
+            if (localPath.startsWith("/")) {
+                uri = android.net.Uri.fromFile(new java.io.File(localPath));
+            } else {
+                uri = android.net.Uri.parse(localPath);
+            }
+            com.google.firebase.storage.StorageReference storageRef = com.google.firebase.storage.FirebaseStorage.getInstance().getReference()
+                    .child(folder + "/" + System.currentTimeMillis() + "_" + java.util.UUID.randomUUID().toString() + (folder.contains("video") ? ".mp4" : ".3gp"));
+            
+            com.google.android.gms.tasks.Task<com.google.firebase.storage.UploadTask.TaskSnapshot> uploadTask = storageRef.putFile(uri);
+            com.google.android.gms.tasks.Tasks.await(uploadTask);
+            
+            com.google.android.gms.tasks.Task<android.net.Uri> urlTask = storageRef.getDownloadUrl();
+            android.net.Uri downloadUri = com.google.android.gms.tasks.Tasks.await(urlTask);
+            return downloadUri != null ? downloadUri.toString() : localPath;
+        } catch (Exception e) {
+            android.util.Log.e("MessageRepository", "Failed to upload media to Firebase Storage", e);
+            return localPath;
+        }
+    }
+
     /** Suit la confirmation serveur : une mise en cache locale ne veut pas dire livraison. */
     private void queueMessageForUpload(Message msg) {
         if (msg == null) return;
@@ -265,12 +292,28 @@ public class MessageRepository {
             saveOfflineMessage(context, msg);
             return;
         }
-        FirebaseHelper.getInstance().sendMessageToRealtimeDb(msg.getConversationId(), msg)
-                .addOnSuccessListener(unused -> pendingMessageIds.remove(msg.getId()))
-                .addOnFailureListener(error -> {
-                    android.util.Log.e("MessageRepository", "Envoi Firebase rejete", error);
-                    saveOfflineMessage(context, msg);
-                });
+        new Thread(() -> {
+            try {
+                if (msg.getVideoPath() != null && !msg.getVideoPath().startsWith("http")) {
+                    String remoteVideo = uploadMediaToFirebaseStorage(msg.getVideoPath(), "chat_videos");
+                    if (remoteVideo != null) msg.setVideoPath(remoteVideo);
+                }
+                if (msg.getAudioPath() != null && !msg.getAudioPath().startsWith("http")) {
+                    String remoteAudio = uploadMediaToFirebaseStorage(msg.getAudioPath(), "chat_audios");
+                    if (remoteAudio != null) msg.setAudioPath(remoteAudio);
+                }
+            } catch (Exception ignored) {}
+
+            FirebaseHelper.getInstance().sendMessageToRealtimeDb(msg.getConversationId(), msg)
+                    .addOnSuccessListener(unused -> {
+                        pendingMessageIds.remove(msg.getId());
+                        saveMessagesToRoom(context, messageCache.get(msg.getConversationId()));
+                    })
+                    .addOnFailureListener(error -> {
+                        android.util.Log.e("MessageRepository", "Envoi Firebase rejete", error);
+                        saveOfflineMessage(context, msg);
+                    });
+        }).start();
     }
 
     public static void saveOfflineMessage(Context context, Message msg) {

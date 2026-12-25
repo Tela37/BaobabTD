@@ -673,12 +673,7 @@ public class PostRepository {
     }
 
     public boolean shouldShowPostToUser(Post post, int currentUserId) {
-        if (post == null) return false;
-        if (post.getReportCount() <= 5) return true;
-        if (currentUserId == post.getUserId()) return true;
-        User u = userRepository.getUserById(currentUserId);
-        if (u != null && (u.isAdmin() || userRepository.isSuperAdmin(currentUserId))) return true;
-        return false;
+        return post != null;
     }
 
     public List<Post> getPostsByUserId(int targetUserId, int currentUserId) {
@@ -729,13 +724,15 @@ public class PostRepository {
     public static String getEmojiForReaction(String reaction) {
         if (reaction == null) return "👍";
         String r = reaction.toUpperCase();
+        if (r.equals("LIKE") || r.contains("THUMB") || r.contains("👍")) return "👍";
         if (r.contains("LOVE") || r.contains("❤️")) return "❤️";
         if (r.contains("HAHA") || r.contains("😄") || r.contains("😆")) return "😄";
         if (r.contains("WOW") || r.contains("😮")) return "😮";
         if (r.contains("SAD") || r.contains("😢")) return "😢";
         if (r.contains("ANGRY") || r.contains("😡")) return "😡";
         if (r.contains("CARE") || r.contains("🥰")) return "🥰";
-        return reaction;
+        if (r.equalsIgnoreCase("UNLIKE")) return "";
+        return "👍";
     }
 
     private void enrichPostAuthorData(Post post) {
@@ -793,13 +790,13 @@ public class PostRepository {
     }
 
     private String findCurrentReaction(int postId, int userId) {
+        String numericKey = postId + "_" + userId;
         String uid = getAuthorFirebaseUid(userId);
         String uidKey = postId + "_" + uid;
-        String numericKey = postId + "_" + userId;
-        String value = pendingReactions.get(uidKey);
-        if (value == null) value = pendingReactions.get(numericKey);
-        if (value == null) value = userReactionsMap.get(uidKey);
+        String value = pendingReactions.get(numericKey);
+        if (value == null) value = pendingReactions.get(uidKey);
         if (value == null) value = userReactionsMap.get(numericKey);
+        if (value == null) value = userReactionsMap.get(uidKey);
         return value;
     }
 
@@ -822,17 +819,11 @@ public class PostRepository {
         if (post == null) return;
         String normalized = reactionType == null || reactionType.trim().isEmpty()
                 ? "UNLIKE" : reactionType.trim().toUpperCase(java.util.Locale.ROOT);
-        String firebaseUid = getAuthorFirebaseUid(userId);
-        String canonicalIdentity = firebaseUid != null && !firebaseUid.trim().isEmpty()
-                ? firebaseUid : String.valueOf(userId);
-        String key = postId + "_" + canonicalIdentity;
-        String numericKey = postId + "_" + userId;
+        String key = postId + "_" + userId;
         String previous = findCurrentReaction(postId, userId);
         boolean previouslyActive = previous != null && !previous.trim().isEmpty()
                 && !"UNLIKE".equalsIgnoreCase(previous);
         if (normalized.equalsIgnoreCase(previous)) return;
-        // Numeric aliases from older versions must not inflate the counter.
-        if (!key.equals(numericKey)) userReactionsMap.remove(numericKey);
         userReactionsMap.put(key, normalized);
         boolean active = !"UNLIKE".equalsIgnoreCase(normalized);
         post.setLikedByCurrentUser(active);
@@ -896,30 +887,28 @@ public class PostRepository {
                 int postId = Integer.parseInt(key.substring(0, sep));
                 String userPart = key.substring(sep + 1);
 
-                String firebaseUid = userPart;
+                int userId = 0;
                 if (userPart.matches("\\d+")) {
-                    int userId = Integer.parseInt(userPart);
+                    userId = Integer.parseInt(userPart);
+                } else {
                     try {
-                        User u = new UserRepository().getUserById(userId);
-                        if (u != null && u.getFirebaseUid() != null && !u.getFirebaseUid().isEmpty()) {
-                            firebaseUid = u.getFirebaseUid();
-                        }
+                        User u = new UserRepository().getUserByFirebaseUid(userPart);
+                        if (u != null) userId = u.getId();
                     } catch (Exception ignored) {}
                 }
-                if (firebaseUid == null || firebaseUid.isEmpty() || firebaseUid.matches("\\d+")) {
+                if (userId <= 0) {
                     try {
-                        if (FirebaseHelper.getInstance().getAuth().getCurrentUser() != null) {
-                            firebaseUid = FirebaseHelper.getInstance().getAuth().getCurrentUser().getUid();
-                        }
+                        userId = new td.teladoum.baobab.utils.SessionManager(context).getUserId();
                     } catch (Exception ignored) {}
                 }
-                if (firebaseUid == null || firebaseUid.isEmpty()) {
-                    firebaseUid = userPart;
+                if (userId <= 0) {
+                    inFlightReactions.remove(key);
+                    continue;
                 }
 
                 FirebaseHelper.getInstance().getRealtimeDb().getReference("post_reactions")
                         .child(String.valueOf(postId))
-                        .child(firebaseUid)
+                        .child(String.valueOf(userId))
                         .setValue("UNLIKE".equalsIgnoreCase(reaction) ? null : reaction)
                         .addOnCompleteListener(task -> {
                             inFlightReactions.remove(key);
@@ -1045,6 +1034,21 @@ public class PostRepository {
         pendingReactions.clear();
         inFlightReactions.clear();
         reportsCache.clear();
+    }
+
+    public static List<Post> getReelsPosts() {
+        List<Post> reels = new ArrayList<>();
+        for (Post p : postsCache.values()) {
+            if (p != null && p.getVideoPath() != null && !p.getVideoPath().trim().isEmpty()) {
+                reels.add(p);
+            }
+        }
+        Collections.sort(reels, (p1, p2) -> {
+            String t1 = p1.getCreatedAt() != null ? p1.getCreatedAt() : "";
+            String t2 = p2.getCreatedAt() != null ? p2.getCreatedAt() : "";
+            return -t1.compareTo(t2);
+        });
+        return reels;
     }
 }
 

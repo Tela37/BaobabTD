@@ -46,48 +46,9 @@ public class NotificationHelper {
 
     public static void updateAppBadge(Context context, int totalUnreadCount) {
         if (context == null) return;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
-                    != PackageManager.PERMISSION_GRANTED) {
-                return;
-            }
-        }
-
-        createNotificationChannel(context);
-        NotificationManagerCompat manager = NotificationManagerCompat.from(context);
-
-        if (totalUnreadCount <= 0) {
-            try {
-                manager.cancel(BADGE_NOTIF_ID);
-            } catch (Exception ignored) {}
-            return;
-        }
-
-        Intent intent = new Intent(context, AcceuilActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                context,
-                0,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-        );
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.baobab)
-                .setContentTitle(context.getString(R.string.app_name))
-                .setContentText(context.getString(R.string.notification_unread_format, totalUnreadCount))
-                .setPriority(NotificationCompat.PRIORITY_LOW)
-                .setNumber(totalUnreadCount)
-                .setBadgeIconType(NotificationCompat.BADGE_ICON_SMALL)
-                .setAutoCancel(true)
-                .setContentIntent(pendingIntent);
-
         try {
-            manager.notify(BADGE_NOTIF_ID, builder.build());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+            NotificationManagerCompat.from(context).cancel(BADGE_NOTIF_ID);
+        } catch (Exception ignored) {}
     }
 
     public static void showChatNotification(Context context,

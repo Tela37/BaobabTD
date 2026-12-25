@@ -112,23 +112,69 @@ public class StudyHelpRepository {
         return list;
     }
 
-    public void publishQuestion(int userId, String authorName, String authorAvatar, String title, String content, String category, String imagePath, Runnable onSuccess, Runnable onFailure) {
-        int id = Math.abs((userId + "_" + System.currentTimeMillis() + "_" + Math.random()).hashCode());
-        String createdAt = TimeUtils.getCurrentLocalDateTime();
+    public interface QuestionPublishCallback {
+        void onSuccess(int questionId);
+        void onFailure(Exception error);
+    }
 
-        StudyQuestion question = new StudyQuestion(id, userId, authorName, authorAvatar, title, content, category, imagePath, createdAt);
-        questionCache.put(id, question);
-        saveCachedQuestions(context);
+    public void publishQuestion(int userId, String authorName, String authorAvatar,
+                                String title, String content, String category, String imagePath,
+                                Runnable onSuccess, Runnable onFailure) {
+        publishQuestionWithId(userId, authorName, authorAvatar, title, content, category,
+                imagePath, new QuestionPublishCallback() {
+                    @Override public void onSuccess(int questionId) {
+                        if (onSuccess != null) onSuccess.run();
+                    }
+                    @Override public void onFailure(Exception error) {
+                        if (onFailure != null) onFailure.run();
+                    }
+                });
+    }
 
+    public interface QuestionIdSuccess { void onSuccess(int questionId); }
+
+    public void publishQuestionWithId(int userId, String authorName, String authorAvatar,
+                                      String title, String content, String category, String imagePath,
+                                      QuestionIdSuccess onSuccess, Runnable onFailure) {
+        publishQuestionWithId(userId, authorName, authorAvatar, title, content, category,
+                imagePath, new QuestionPublishCallback() {
+                    @Override public void onSuccess(int questionId) {
+                        if (onSuccess != null) onSuccess.onSuccess(questionId);
+                    }
+                    @Override public void onFailure(Exception error) {
+                        if (onFailure != null) onFailure.run();
+                    }
+                });
+    }
+
+    public void publishQuestionWithId(int userId, String authorName, String authorAvatar,
+                                      String title, String content, String category, String imagePath,
+                                      QuestionPublishCallback callback) {
+        if (userId <= 0 || title == null || title.trim().isEmpty()
+                || content == null || content.trim().isEmpty()) {
+            if (callback != null) callback.onFailure(new IllegalArgumentException("Question invalide"));
+            return;
+        }
+        int id = (java.util.UUID.randomUUID().hashCode() & 0x7fffffff);
+        if (id == 0) id = 1;
+        StudyQuestion question = new StudyQuestion(id, userId, authorName, authorAvatar,
+                title, content, category, imagePath, TimeUtils.getCurrentLocalDateTime());
+        // Le cache local n'est valide qu'apres confirmation du serveur.
         try {
-            DatabaseReference ref = FirebaseHelper.getInstance().getRealtimeDb().getReference("study_help_questions").child(String.valueOf(id));
-            ref.setValue(question).addOnSuccessListener(aVoid -> {
-                if (onSuccess != null) onSuccess.run();
-            }).addOnFailureListener(e -> {
-                if (onSuccess != null) onSuccess.run();
-            });
+            final int questionId = id;
+            FirebaseHelper.getInstance().getRealtimeDb()
+                    .getReference("study_help_questions").child(String.valueOf(questionId))
+                    .setValue(question)
+                    .addOnSuccessListener(unused -> {
+                        questionCache.put(questionId, question);
+                        saveCachedQuestions(context);
+                        if (callback != null) callback.onSuccess(questionId);
+                    })
+                    .addOnFailureListener(error -> {
+                        if (callback != null) callback.onFailure(error);
+                    });
         } catch (Exception e) {
-            if (onSuccess != null) onSuccess.run();
+            if (callback != null) callback.onFailure(e);
         }
     }
 
@@ -144,16 +190,17 @@ public class StudyHelpRepository {
         try {
             DatabaseReference ref = FirebaseHelper.getInstance().getRealtimeDb().getReference("study_help_questions");
             final int finalUserId = currentUserId;
-            ref.addValueEventListener(new ValueEventListener() {
+            ref.addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    Map<Integer, StudyQuestion> previous = new java.util.HashMap<>(questionCache);
                     questionCache.clear();
                     List<com.google.android.gms.tasks.Task<Void>> tasks = new ArrayList<>();
                     for (DataSnapshot snap : snapshot.getChildren()) {
                         try {
                             StudyQuestion q = snap.getValue(StudyQuestion.class);
                             if (q != null && !q.isReported()) {
-                                StudyQuestion cached = questionCache.get(q.getId());
+                                StudyQuestion cached = previous.get(q.getId());
                                 if (cached != null) {
                                     q.setLikedByCurrentUser(cached.isLikedByCurrentUser());
                                     q.setLikesCount(cached.getLikesCount());
@@ -260,7 +307,7 @@ public class StudyHelpRepository {
     private void syncRepliesForCount(int questionId, Runnable onComplete) {
         try {
             DatabaseReference ref = FirebaseHelper.getInstance().getRealtimeDb().getReference("study_help_replies").child(String.valueOf(questionId));
-            ref.addValueEventListener(new ValueEventListener() {
+            ref.addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                     List<StudyReply> replies = new ArrayList<>();
